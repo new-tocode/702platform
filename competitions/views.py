@@ -13,7 +13,11 @@ from django.views.decorators.http import require_POST
 
 from core.permissions import require
 from projects.models import ProjectGroup
-from projects.permissions import can_manage_group, manageable_group_ids
+from projects.permissions import (
+    can_manage_group,
+    can_view_group,
+    manageable_group_ids,
+)
 
 from .forms import CompetitionRegistrationForm
 from .models import Competition, CompetitionRegistration
@@ -75,11 +79,21 @@ def competition_list(request):
     # per-row queries.
     registrations = (
         CompetitionRegistration.objects.select_related("group", "team_leader__profile")
+        .prefetch_related("members__profile")
         .order_by("group__name", "id")
     )
     by_competition = defaultdict(list)
     for registration in registrations:
         by_competition[registration.competition_id].append(registration)
+
+    # 名单对全体成员可见，但项目组详情另有门槛。不能点进去的人只显示组名，
+    # 不给一个必然 403 的链接；判定仍走 projects.permissions.can_view_group。
+    groups = {registration.group_id: registration.group for registration in registrations}
+    viewable_group_ids = {
+        group_id
+        for group_id, group in groups.items()
+        if can_view_group(request.user, group)
+    }
 
     competition_rows = [
         {
@@ -100,6 +114,7 @@ def competition_list(request):
         {
             "competition_rows": competition_rows,
             "manageable_group_ids": manageable_group_ids(request.user),
+            "viewable_group_ids": viewable_group_ids,
         },
     )
 
@@ -142,6 +157,7 @@ def competition_register(request, pk):
                     group=form.cleaned_data["group"],
                     members=form.cleaned_data["members"],
                     team_leader=form.cleaned_data["team_leader"],
+                    advisor=form.cleaned_data.get("advisor", ""),
                     remark=form.cleaned_data.get("remark", ""),
                     actor=request.user,
                     request=request,
@@ -219,6 +235,7 @@ def competition_registration_edit(request, pk):
                     group=form.cleaned_data["group"],
                     members=form.cleaned_data["members"],
                     team_leader=form.cleaned_data["team_leader"],
+                    advisor=form.cleaned_data.get("advisor", ""),
                     remark=form.cleaned_data.get("remark", ""),
                     actor=request.user,
                     instance=registration,

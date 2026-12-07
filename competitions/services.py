@@ -32,6 +32,7 @@ def save_registration(
     members,
     team_leader,
     actor,
+    advisor="",
     remark="",
     instance=None,
     request=None,
@@ -49,15 +50,23 @@ def save_registration(
                     group=group,
                     registered_by=actor,
                     team_leader=team_leader,
+                    advisor=advisor,
                     remark=remark,
                 )
             else:
                 registration = instance
                 registration.group = group
                 registration.team_leader = team_leader
+                registration.advisor = advisor
                 registration.remark = remark
                 registration.save(
-                    update_fields=["group", "team_leader", "remark", "updated_at"]
+                    update_fields=[
+                        "group",
+                        "team_leader",
+                        "advisor",
+                        "remark",
+                        "updated_at",
+                    ]
                 )
             registration.members.set(members)
     except IntegrityError as exc:

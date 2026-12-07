@@ -38,7 +38,7 @@
                   data-registration-form
                   data-group-map="member-group-map"
                   data-group-field="{{ form.group.id_for_label }}"
-                  data-members-field="{{ form.members.id_for_label }}"
+                  data-members-field="{{ form.members.auto_id }}"
                   data-leader-field="{{ form.team_leader.id_for_label }}">
                 {% csrf_token %}
                 {{ form.non_field_errors }}
@@ -50,7 +50,7 @@
                 </div>
 
                 <div class="field">
-                    <label for="{{ form.members.id_for_label }}">{{ form.members.label }}</label>
+                    <label for="{{ form.members.auto_id }}">{{ form.members.label }}</label>
                     {{ form.members }}
                     {% if form.members.help_text %}<p class="help">{{ form.members.help_text }}</p>{% endif %}
                     {{ form.members.errors }}
@@ -61,6 +61,13 @@
                     {{ form.team_leader }}
                     {% if form.team_leader.help_text %}<p class="help">{{ form.team_leader.help_text }}</p>{% endif %}
                     {{ form.team_leader.errors }}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.advisor.id_for_label }}">{{ form.advisor.label }}</label>
+                    {{ form.advisor }}
+                    {% if form.advisor.help_text %}<p class="help">{{ form.advisor.help_text }}</p>{% endif %}
+                    {{ form.advisor.errors }}
                 </div>
 
                 <div class="field">

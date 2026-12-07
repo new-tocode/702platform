@@ -393,6 +393,19 @@ textarea { min-height: 88px; resize: vertical; line-height: 1.7; }
 .markdown-preview-toggle:disabled { cursor: wait; opacity: 0.65; }
 select[multiple] { min-height: 168px; padding: 6px; }
 select[multiple] option { padding: 4px 6px; }
+/* 参赛成员复选列表：触屏上点一次选中、再点一次取消，不依赖 Ctrl/Shift。 */
+.checkbox-list {
+  display: grid; gap: 2px; padding: 8px 10px;
+  border: 1px solid var(--line-2); background: #fff;
+  max-height: 240px; overflow-y: auto;
+}
+.checkbox-list > div > label {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0; padding: 6px 4px; border-radius: 4px;
+  font-size: 13px; font-weight: 400; color: var(--ink); cursor: pointer;
+}
+.checkbox-list > div > label:hover { background: var(--surface-2); }
+.checkbox-list input[type="checkbox"] { margin: 0; width: 16px; height: 16px; flex: none; }
 select:focus, textarea:focus,
 input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus,
 input[type="date"]:focus, input[type="datetime-local"]:focus, input[type="number"]:focus,
