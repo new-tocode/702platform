@@ -73,6 +73,12 @@ class CompetitionRegistration(models.Model):
         verbose_name="竞赛组长",
         help_text="由联系人在所选项目组成员中指定，可以是联系人本人。",
     )
+    advisor = models.CharField(
+        "指导老师",
+        max_length=128,
+        blank=True,
+        help_text="填写参与本次竞赛的指导老师姓名。",
+    )
     members = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
         related_name="competition_registrations",
@@ -95,3 +101,18 @@ class CompetitionRegistration(models.Model):
 
     def __str__(self):
         return f"{self.group} - {self.competition}"
+
+    @property
+    def other_member_names(self):
+        """除了竞赛组长以外的参赛成员姓名，用顿号连接。
+
+        列表页一次展示全部报名行，调用方要 ``prefetch_related("members__profile")``，
+        否则每行会多一次查询。组长单独一列，这里不重复。
+        """
+        names = []
+        for member in self.members.all():
+            if member.pk == self.team_leader_id:
+                continue
+            profile = getattr(member, "profile", None)
+            names.append((profile.full_name.strip() if profile else "") or member.get_username())
+        return "、".join(names)

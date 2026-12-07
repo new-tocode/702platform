@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 702platform\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 20:30+0800\n"
+"POT-Creation-Date: 2026-12-07 19:40+0800\n"
 "PO-Revision-Date: 2026-09-19 18:39\n"
 "Last-Translator: 702platform\n"
 "Language-Team: 702platform\n"
@@ -291,7 +291,7 @@ msgstr "Competitions"
 msgid "查看竞赛信息；项目组联系人可为项目组报名"
 msgstr "View competitions; a group's contact can register that group"
 
-#: competitions/forms.py:18 projects/apps.py:18
+#: competitions/forms.py:25 projects/apps.py:18
 #: templates/accounts/member_home.html:69 templates/competitions/list.html:51
 #: templates/defenses/detail.html:147 templates/projects/group_list.html:4
 #: templates/projects/group_list.html:16 templates/reviews/queue.html:233
@@ -300,75 +300,89 @@ msgstr "View competitions; a group's contact can register that group"
 msgid "项目组"
 msgstr "Project group"
 
-#: competitions/forms.py:20 templates/projects/group_detail.html:148
+#: competitions/forms.py:27 templates/projects/group_detail.html:148
 msgid "参赛成员"
 msgstr "Team members"
 
-#: competitions/forms.py:23
-msgid "只能选择所选项目组中的成员。"
-msgstr "Only members of the selected project group can be chosen."
+#: competitions/forms.py:30
+msgid "点击成员即可选中，再点一次取消选择；只能选择所选项目组中的成员。"
+msgstr ""
+"Click a member to select them; click again to deselect. Only members of the "
+"selected project group can be chosen."
 
-#: competitions/forms.py:26 templates/competitions/list.html:51
-#: templates/competitions/register.html:84
+#: competitions/forms.py:33 templates/competitions/list.html:51
+#: templates/competitions/register.html:91
 #: templates/projects/group_detail.html:148
 msgid "竞赛组长"
 msgstr "Team leader"
 
-#: competitions/forms.py:28
+#: competitions/forms.py:35
 msgid "从所选项目组成员中指定，可以是联系人本人。"
 msgstr ""
 "Chosen from the selected group's members; the contact may lead the team."
 
-#: competitions/forms.py:32 equipment/forms.py:20
+#: competitions/forms.py:39 content/forms.py:92
+#: templates/competitions/list.html:51 templates/content/awards.html:101
+#: templates/projects/group_detail.html:65
+#: templates/projects/group_list.html:71
+msgid "指导老师"
+msgstr "Advisors"
+
+#: competitions/forms.py:41
+msgid "填写参与本次竞赛的指导老师姓名。"
+msgstr "Name of the advisor for this competition entry."
+
+#: competitions/forms.py:45 equipment/forms.py:20
 msgid "备注"
 msgstr "Note"
 
-#: competitions/forms.py:75 competitions/views.py:122
+#: competitions/forms.py:92 competitions/views.py:123
 msgid "该竞赛已关闭报名或已超过报名截止时间。"
 msgstr ""
 "This competition is closed for registration or its deadline has passed."
 
-#: competitions/forms.py:77
+#: competitions/forms.py:94
 msgid "你无权为这个项目组登记报名。"
 msgstr "You cannot register this project group."
 
-#: competitions/forms.py:87 competitions/views.py:150 competitions/views.py:228
+#: competitions/forms.py:104 competitions/views.py:152
+#: competitions/views.py:231
 msgid "该项目组已经登记过这场竞赛，不能重复报名。"
 msgstr "This project group is already registered for this competition."
 
-#: competitions/forms.py:92 competitions/forms.py:120
+#: competitions/forms.py:109 competitions/forms.py:137
 msgid "参赛成员必须属于所选项目组。"
 msgstr "Team members must belong to the selected project group."
 
-#: competitions/forms.py:94 competitions/forms.py:122
+#: competitions/forms.py:111 competitions/forms.py:139
 msgid "竞赛组长必须属于所选项目组。"
 msgstr "The team leader must belong to the selected project group."
 
-#: competitions/forms.py:96
+#: competitions/forms.py:113
 msgid "竞赛组长必须是参赛成员之一。"
 msgstr "The team leader must be one of the team members."
 
-#: competitions/services.py:98
+#: competitions/services.py:107
 msgid "该竞赛已关闭报名或已超过报名截止时间，无法放弃。"
 msgstr ""
 "Registration for this competition is closed or past its deadline, so it "
 "cannot be withdrawn."
 
-#: competitions/views.py:166
+#: competitions/views.py:168
 msgid "竞赛报名登记成功。"
 msgstr "Registration submitted."
 
-#: competitions/views.py:197
+#: competitions/views.py:199
 msgid "该竞赛已关闭报名或已超过报名截止时间，无法修改。"
 msgstr ""
 "This competition is closed for registration or its deadline has passed; it "
 "can no longer be edited."
 
-#: competitions/views.py:230
+#: competitions/views.py:233
 msgid "报名信息已更新。"
 msgstr "Registration updated."
 
-#: competitions/views.py:268
+#: competitions/views.py:271
 msgid "已放弃该竞赛报名。"
 msgstr "Registration withdrawn."
 
@@ -426,12 +440,6 @@ msgstr "Level wording on the certificate"
 #: content/forms.py:91 templates/content/awards.html:105
 msgid "获奖人 / 团队"
 msgstr "Winners / team"
-
-#: content/forms.py:92 templates/content/awards.html:101
-#: templates/projects/group_detail.html:65
-#: templates/projects/group_list.html:71
-msgid "指导老师"
-msgstr "Advisors"
 
 #: content/forms.py:126
 #, python-format
@@ -955,7 +963,7 @@ msgstr "Post updated."
 msgid "编辑帖子"
 msgstr "Edit post"
 
-#: discussion/views.py:191 templates/competitions/register.html:73
+#: discussion/views.py:191 templates/competitions/register.html:80
 #: templates/defenses/detail.html:91
 msgid "保存修改"
 msgstr "Save changes"
@@ -2232,44 +2240,48 @@ msgstr "Team size"
 msgid "已报名项目组"
 msgstr "Registered groups"
 
+#: templates/competitions/list.html:51
+msgid "组员"
+msgstr "Members"
+
 #: templates/competitions/list.html:51 templates/equipment/borrow_list.html:35
 #: templates/equipment/list.html:30 templates/projects/group_manage.html:100
 msgid "操作"
 msgstr "Action"
 
-#: templates/competitions/list.html:68
+#: templates/competitions/list.html:70
 msgid "修改报名信息"
 msgstr "Edit registration"
 
-#: templates/competitions/list.html:71
+#: templates/competitions/list.html:73
 msgid "放弃报名"
 msgstr "Withdraw"
 
-#: templates/competitions/list.html:75
+#: templates/competitions/list.html:77
 msgid "已截止，无法修改"
 msgstr "Deadline passed — cannot edit"
 
-#: templates/competitions/list.html:77
+#: templates/competitions/list.html:79
 msgid "报名未开放，无法修改"
 msgstr "Registration not open — cannot edit"
 
-#: templates/competitions/list.html:93
+#: templates/competitions/list.html:95
 msgid "为项目组登记报名"
 msgstr "Register a project group"
 
-#: templates/competitions/list.html:95
+#: templates/competitions/list.html:97
 msgid "报名开放中，仅项目组联系人可报名。"
 msgstr "Registration is open; only a group's contact can register it."
 
-#: templates/competitions/list.html:98
+#: templates/competitions/list.html:100
 msgid "报名已截止。"
 msgstr "Registration has closed."
 
-#: templates/competitions/list.html:100
+#: templates/competitions/list.html:102
 msgid "报名未开放。"
 msgstr "Registration is not open."
 
-#: templates/competitions/list.html:106
+#: templates/competitions/list.html:108
 msgid "暂时没有竞赛信息。"
 msgstr "No competitions yet."
 
@@ -2296,39 +2308,39 @@ msgstr "Team size %(size)s"
 msgid "登记报名"
 msgstr "Register"
 
-#: templates/competitions/register.html:73
+#: templates/competitions/register.html:80
 msgid "提交报名登记"
 msgstr "Submit registration"
 
-#: templates/competitions/register.html:74
+#: templates/competitions/register.html:81
 msgid "返回竞赛列表"
 msgstr "Back to competitions"
 
-#: templates/competitions/register.html:80
+#: templates/competitions/register.html:87
 msgid "填报说明"
 msgstr "How to fill this in"
 
-#: templates/competitions/register.html:83
+#: templates/competitions/register.html:90
 msgid "可选参赛成员"
 msgstr "Team members"
 
-#: templates/competitions/register.html:83
+#: templates/competitions/register.html:90
 msgid "所选项目组的成员"
 msgstr "Members of the selected group"
 
-#: templates/competitions/register.html:84
+#: templates/competitions/register.html:91
 msgid "须在参赛成员内"
 msgstr "Must be one of the team members"
 
-#: templates/competitions/register.html:85
+#: templates/competitions/register.html:92
 msgid "报名范围"
 msgstr "Which groups"
 
-#: templates/competitions/register.html:85
+#: templates/competitions/register.html:92
 msgid "仅限自己的项目组"
 msgstr "Only groups you manage"
 
-#: templates/competitions/register.html:87
+#: templates/competitions/register.html:94
 msgid "切换项目组后，参赛成员与竞赛组长候选会自动过滤为该组成员。"
 msgstr ""
 "After switching project groups, the member and team-leader choices are "

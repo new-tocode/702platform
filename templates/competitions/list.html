@@ -48,12 +48,18 @@
                     <div class="table-wrap">
                         <table>
                             <thead>
-                                <tr><th>{% translate "项目组" %}</th><th>{% translate "竞赛组长" %}</th><th class="right">{% translate "操作" %}</th></tr>
+                                <tr><th>{% translate "项目组" %}</th><th>{% translate "竞赛组长" %}</th><th>{% translate "组员" %}</th><th>{% translate "指导老师" %}</th><th class="right">{% translate "操作" %}</th></tr>
                             </thead>
                             <tbody>
                                 {% for registration in row.registrations %}
                                     <tr>
-                                        <td><span class="t">{{ registration.group.name }}</span></td>
+                                        <td>
+                                            {% if registration.group_id in viewable_group_ids %}
+                                                <a class="t" href="{% url 'projects:group_detail' registration.group_id %}">{{ registration.group.name }}</a>
+                                            {% else %}
+                                                <span class="t">{{ registration.group.name }}</span>
+                                            {% endif %}
+                                        </td>
                                         <td>
                                             {% if registration.team_leader %}
                                                 {{ registration.team_leader.profile.full_name|default:registration.team_leader.username }}
@@ -61,6 +67,8 @@
                                                 <span class="muted">—</span>
                                             {% endif %}
                                         </td>
+                                        <td>{{ registration.other_member_names|default:"—" }}</td>
+                                        <td>{{ registration.advisor|default:"—" }}</td>
                                         <td class="right">
                                             {% if registration.group_id in manageable_group_ids %}
                                                 {% if row.competition.is_registration_open %}

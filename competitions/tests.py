@@ -87,6 +87,47 @@ class CompetitionAcceptanceTests(TestCase):
             reverse("competitions:register", args=(self.competition.pk,)),
         )
 
+    def test_registration_form_shows_profile_names_and_checkboxes(self):
+        self.leader.profile.full_name = "竞赛组长姓名"
+        self.leader.profile.save(update_fields=["full_name"])
+        self.member.profile.full_name = "参赛成员姓名"
+        self.member.profile.save(update_fields=["full_name"])
+        self.client.force_login(self.leader)
+
+        response = self.client.get(
+            reverse("competitions:register", args=(self.competition.pk,))
+        )
+
+        self.assertEqual(response.status_code, 200)
+        members_html = str(response.context["form"]["members"])
+        leader_html = str(response.context["form"]["team_leader"])
+        self.assertIn("checkbox-list", members_html)
+        self.assertIn('type="checkbox"', members_html)
+        self.assertIn("参赛成员姓名", members_html)
+        self.assertNotIn(self.member.username, members_html)
+        self.assertIn("竞赛组长姓名", leader_html)
+        self.assertNotIn(self.leader.username, leader_html)
+
+    def test_list_shows_member_advisor_and_group_link(self):
+        registration = self._register()
+        registration.advisor = "王老师"
+        registration.save(update_fields=["advisor"])
+        self.leader.profile.full_name = "竞赛组长姓名"
+        self.leader.profile.save(update_fields=["full_name"])
+        self.member.profile.full_name = "参赛成员姓名"
+        self.member.profile.save(update_fields=["full_name"])
+        self.client.force_login(self.member)
+
+        response = self.client.get(reverse("competitions:list"))
+
+        self.assertContains(response, "竞赛组长姓名")
+        self.assertContains(response, "参赛成员姓名")
+        self.assertContains(response, "王老师")
+        self.assertContains(
+            response,
+            reverse("projects:group_detail", args=(self.group.pk,)),
+        )
+
     def test_regular_member_can_view_competitions_without_register_entry(self):
         self.client.force_login(self.member)
 
@@ -141,6 +182,7 @@ class CompetitionAcceptanceTests(TestCase):
                 "group": self.group.pk,
                 "members": [self.leader.pk, self.member.pk],
                 "team_leader": self.leader.pk,
+                "advisor": "张老师",
                 "remark": "按计划参赛。",
             },
         )
@@ -152,6 +194,7 @@ class CompetitionAcceptanceTests(TestCase):
         )
         self.assertEqual(registration.registered_by, self.leader)
         self.assertEqual(registration.team_leader, self.leader)
+        self.assertEqual(registration.advisor, "张老师")
         self.assertEqual(
             set(registration.members.values_list("pk", flat=True)),
             {self.leader.pk, self.member.pk},
@@ -283,6 +326,7 @@ class CompetitionAcceptanceTests(TestCase):
                 "group": self.group.pk,
                 "members": [self.member.pk],
                 "team_leader": self.member.pk,
+                "advisor": "李老师",
                 "remark": "更换参赛成员。",
             },
         )
@@ -290,6 +334,7 @@ class CompetitionAcceptanceTests(TestCase):
         self.assertEqual(response.status_code, 302)
         registration.refresh_from_db()
         self.assertEqual(registration.team_leader, self.member)
+        self.assertEqual(registration.advisor, "李老师")
         self.assertEqual(registration.registered_by, self.leader)
         self.assertEqual(
             set(registration.members.values_list("pk", flat=True)),
@@ -365,6 +410,15 @@ class CompetitionAcceptanceTests(TestCase):
 
         self.assertContains(response, self.group.name)
         self.assertContains(response, self.other_group.name)
+        # 名单公开不等于详情页公开：看不了详情的人只看到组名，不该点到 403。
+        self.assertNotContains(
+            response,
+            reverse("projects:group_detail", args=(self.group.pk,)),
+        )
+        self.assertNotContains(
+            response,
+            reverse("projects:group_detail", args=(self.other_group.pk,)),
+        )
         for registration in (own, other):
             self.assertNotContains(
                 response,

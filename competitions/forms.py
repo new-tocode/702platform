@@ -14,18 +14,31 @@ from .permissions import can_register_group
 User = get_user_model()
 
 
+def _display_name(user):
+    """姓名优先、没填回落账号，与项目组名单的显示口径一致。"""
+    profile = getattr(user, "profile", None)
+    full_name = profile.full_name.strip() if profile else ""
+    return full_name or user.get_username()
+
+
 class CompetitionRegistrationForm(forms.Form):
     group = forms.ModelChoiceField(label=_("项目组"), queryset=ProjectGroup.objects.none())
     members = forms.ModelMultipleChoiceField(
         label=_("参赛成员"),
         queryset=User.objects.none(),
-        widget=forms.SelectMultiple(attrs={"size": 8}),
-        help_text=_("只能选择所选项目组中的成员。"),
+        widget=forms.CheckboxSelectMultiple(attrs={"class": "checkbox-list"}),
+        help_text=_("点击成员即可选中，再点一次取消选择；只能选择所选项目组中的成员。"),
     )
     team_leader = forms.ModelChoiceField(
         label=_("竞赛组长"),
         queryset=User.objects.none(),
         help_text=_("从所选项目组成员中指定，可以是联系人本人。"),
+    )
+    advisor = forms.CharField(
+        max_length=128,
+        label=_("指导老师"),
+        required=False,
+        help_text=_("填写参与本次竞赛的指导老师姓名。"),
     )
     remark = forms.CharField(
         max_length=2000,
@@ -55,11 +68,15 @@ class CompetitionRegistrationForm(forms.Form):
         )
         self.fields["members"].queryset = member_queryset
         self.fields["team_leader"].queryset = member_queryset
+        # 多选框与下拉框都按姓名显示，不把账号名暴露给填表的人。
+        self.fields["members"].label_from_instance = _display_name
+        self.fields["team_leader"].label_from_instance = _display_name
 
         if instance is not None:
             self.fields["group"].initial = instance.group_id
             self.fields["members"].initial = instance.members.values_list("pk", flat=True)
             self.fields["team_leader"].initial = instance.team_leader_id
+            self.fields["advisor"].initial = instance.advisor
             self.fields["remark"].initial = instance.remark
         else:
             # Default the competition team leader to the contact registering it.
