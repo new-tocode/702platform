@@ -167,6 +167,18 @@ class ProjectGroupAdmin(admin.ModelAdmin):
         )
 
     def save_model(self, request, obj, form, change):
+        # 生命周期两格不在表单里（见类 docstring），所以后台保存**不该**把它们写回去：
+        # 整行 save 会带上请求开始那一刻读到的旧值，把并发的中止／解除中止／评审推进
+        # 静默覆盖掉。保存前从库里取回当前值，等于让这两格只由 lifecycle.transition 写。
+        if change:
+            current = (
+                ProjectGroup.objects.filter(pk=obj.pk)
+                .values("status", "status_before_termination")
+                .first()
+            )
+            if current is not None:
+                obj.status = current["status"]
+                obj.status_before_termination = current["status_before_termination"]
         super().save_model(request, obj, form, change)
         record_audit(
             action="projects.group.create" if not change else "projects.group.update",

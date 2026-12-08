@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 702platform\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:59+0800\n"
+"POT-Creation-Date: 2026-12-08 20:06+0800\n"
 "PO-Revision-Date: 2026-09-19 18:39\n"
 "Last-Translator: 702platform\n"
 "Language-Team: 702platform\n"
@@ -1284,7 +1284,7 @@ msgstr "New contact"
 msgid "只能从当前项目组成员中选择。"
 msgstr "Only current members of this group can be chosen."
 
-#: projects/forms.py:140 projects/services.py:362
+#: projects/forms.py:140 projects/services.py:370
 msgid "新联系人必须是该项目组成员。"
 msgstr "The new contact must be a member of this project group."
 
@@ -1335,7 +1335,7 @@ msgstr ""
 "This group's status is “%(status)s”; its members, advisors and project "
 "information can no longer be changed."
 
-#: projects/services.py:87 projects/services.py:189
+#: projects/services.py:87 projects/services.py:197
 msgid "请先登录。"
 msgstr "Please sign in first."
 
@@ -1347,18 +1347,18 @@ msgstr "You are already a member of this project group."
 msgid "你已经提交过申请，请等待联系人审核。"
 msgstr "You have already applied; please wait for the contact to review it."
 
-#: projects/services.py:133 projects/services.py:157 projects/services.py:246
-#: projects/services.py:295
+#: projects/services.py:141 projects/services.py:165 projects/services.py:254
+#: projects/services.py:303
 msgid "该申请已被处理。"
 msgstr "This application has already been handled."
 
-#: projects/services.py:212
+#: projects/services.py:220
 msgid "你已经提交过创建项目组的申请，请等待管理员审核。"
 msgstr ""
 "You have already applied to create a project group; please wait for an "
 "administrator to review it."
 
-#: projects/services.py:341
+#: projects/services.py:349
 msgid "不能移除项目组联系人，请先转让联系人。"
 msgstr "The group contact cannot be removed; transfer the contact role first."
 
@@ -3860,8 +3860,18 @@ msgid "本项目组状态为「%(status)s」"
 msgstr "This group's status is “%(status)s”"
 
 #: templates/projects/group_manage.html:68
-msgid "本项目组状态为「%(status)s」：不能申请任何评审，也不能换人、换指导老师或修改项目信息，入组申请随之停止（已提交的待审申请不能再批准，可以拒绝）。评审记录与项目资料照常可以查看和下载。需要恢复时，请管理员在后台解除中止。"
-msgstr "This group's status is “%(status)s”: it cannot apply for any review, its members, advisors and project information can no longer be changed, and membership applications have stopped (pending ones can no longer be approved, but may be rejected). Review records and project materials remain viewable and downloadable. To restore it, ask an administrator to resume it in the admin backend."
+#, python-format
+msgid ""
+"本项目组状态为「%(status)s」：不能申请任何评审，也不能换人、换指导老师或修改"
+"项目信息，入组申请随之停止（已提交的待审申请不能再批准，可以拒绝）。评审记录"
+"与项目资料照常可以查看和下载。需要恢复时，请管理员在后台解除中止。"
+msgstr ""
+"This group's status is “%(status)s”: it cannot apply for any review, its "
+"members, advisors and project information can no longer be changed, and "
+"membership applications have stopped (pending ones can no longer be "
+"approved, but may be rejected). Review records and project materials remain "
+"viewable and downloadable. To restore it, ask an administrator to resume it "
+"in the admin backend."
 
 #: templates/projects/group_manage.html:103 templates/reviews/queue.html:61
 msgid "拒绝"

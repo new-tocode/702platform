@@ -122,8 +122,16 @@ def apply_to_group(*, group, applicant, message="", request=None):
 
 
 def approve_join_request(*, join_request, actor, request=None):
-    """Approve a pending application and add the applicant to the group."""
+    """Approve a pending application and add the applicant to the group.
+
+    加锁顺序是**组 → 申请**，与 :func:`apply_to_group` 一致：两条路都会碰同一对行
+    （组行与该组的申请行），顺序相反就是经典的死锁写法。原先只锁申请行、靠
+    ``select_related`` 把组行一起带进 ``FOR UPDATE``——那依赖 join 的加锁语义，
+    哪天为了性能去掉 ``select_related``，冻结复查会静默退化成锁外读。
+    """
     with transaction.atomic():
+        # 先锁组：冻结复查因此读的是当前值，中止与批准被排成先后两个状态。
+        ProjectGroup.objects.select_for_update().get(pk=join_request.group_id)
         locked = (
             GroupJoinRequest.objects.select_for_update()
             .select_related("group")

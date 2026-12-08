@@ -293,6 +293,30 @@ class TerminationTests(TestCase):
         self.assertNotContains(response, 'name="status"')
         self.assertNotContains(response, 'name="status_before_termination"')
 
+    def test_an_admin_save_never_clobbers_a_concurrently_changed_status(self):
+        """后台整行保存会带上请求开始那一刻的旧值；两格必须从库里取回，不能被写回去。"""
+        from django.contrib import admin as django_admin
+        from django.test import RequestFactory
+
+        from ..models import ProjectGroup
+
+        # 模拟「管理员打开变更页 → 评审推进 → 他点了保存」：手里那份 obj 仍停在旧状态。
+        self.group.refresh_from_db()
+        stale = ProjectGroup.objects.get(pk=self.group.pk)
+        lifecycle.transition(self.group, lifecycle.EVENT_START)
+        self.assertEqual(stale.status, lifecycle.PENDING_START)
+        stale.description = "后台改的简介。"
+
+        request = RequestFactory().post("/admin/")
+        request.user = self.admin
+        group_admin = django_admin.site._registry[ProjectGroup]
+        # save_model 只把 obj 整行写回（表单对它没意义），正是这里要挡的覆盖。
+        group_admin.save_model(request, stale, None, True)
+
+        self.group.refresh_from_db()
+        self.assertEqual(self.group.status, lifecycle.ACTIVE)
+        self.assertEqual(self.group.description, "后台改的简介。")
+
 
 class FrozenGroupTests(TestCase):
     """冻结范围：已结题与已中止挡掉每一个「改这个组」的写入口。"""
