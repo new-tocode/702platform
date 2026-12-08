@@ -84,12 +84,14 @@ class SubmissionTests(ReviewTestCase):
 
         for review_type, expected in REVIEWER_QUOTA.items():
             with self.subTest(review_type=review_type):
-                submission = self._submit(review_type=review_type)
+                # 状态只向前走，而这里要按类型逐个轮询（立项类要求「待开题」，过程类
+                # 要求「进行中」）——所以每轮用一个新组，组本身不再被状态卡住。
+                group = make_group(f"配额组 {review_type}", leader=self.contact)
+                register_for_competition(group)
+                submission = self._submit(group=group, review_type=review_type)
 
                 self.assertEqual(submission.required_reviewers, expected)
                 self.assertEqual(self.review_tasks(submission).count(), expected)
-                # 收尾，否则下一轮会被「本轮未结束」挡住。
-                self._approve_round(submission)
 
     def test_a_new_round_is_blocked_while_the_previous_one_is_open(self):
         first = self._submit()

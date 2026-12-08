@@ -7,6 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from . import lifecycle
 from .models import REVIEW_TYPE_CHOICES, ReviewTask
 from .services import eligible_holders
+from .types import allowed_review_types
 from .validators import REPLY_HELP_TEXT, validate_reply_file
 
 
@@ -14,7 +15,13 @@ User = get_user_model()
 
 
 class SubmissionForm(forms.Form):
-    """Choose the kind of review a round needs, plus an optional note."""
+    """Choose the kind of review a round needs, plus an optional note.
+
+    传入 ``group`` 时下拉框只剩这个项目组此刻能申请的类型（:mod:`reviews.types`），
+    帮助文字也换成本组此刻的说法。真正拦住非法提交的是
+    :func:`reviews.services.submit_for_review` 里的同一处判定——收窄下拉框只是让
+    页面不给出注定被拒的选项。
+    """
 
     review_type = forms.ChoiceField(
         label=_("评审类型"),
@@ -34,6 +41,21 @@ class SubmissionForm(forms.Form):
             attrs={"rows": 3, "placeholder": _("例如：申请开题、申请参加 XX 竞赛")}
         ),
     )
+
+    def __init__(self, *args, group=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if group is None:
+            return
+        allowed = allowed_review_types(group)
+        self.fields["review_type"].choices = allowed
+        self.fields["review_type"].help_text = _(
+            "项目状态为「%(status)s」时可申请：%(types)s；"
+            "初审通过后需要的评审人数由类型决定：竞赛类 3 人，大创中期、结题 2 人，大创立项 1 人。"
+        ) % {
+            "status": group.get_status_display(),
+            # 标签是惰性译文，join 要的是 str；这里在请求里取值，语言已经定了。
+            "types": "、".join(str(label) for _value, label in allowed),
+        }
 
 
 class DecisionForm(forms.Form):

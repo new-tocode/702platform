@@ -27,6 +27,7 @@ from django.utils.translation import gettext_lazy as _
 
 from core.hashing import FileDigestMixin
 from core.storage import neutral_upload_to, private_storage
+from projects import lifecycle as project_lifecycle
 from projects.models import ProjectGroup
 
 from . import lifecycle
@@ -57,6 +58,16 @@ COMPETITION_REVIEW_TYPES = frozenset(
         REVIEW_TYPE_COMPETITION_NATIONAL,
     }
 )
+
+#: 评审通过后把项目组推进到哪个生命周期事件（``projects.lifecycle``）。
+#: 未列出的类型（竞赛省赛、大创中期）只是中间环节，不改变项目状态。
+#: 判定「能不能推」仍归迁移表：已中止的项目不会被一票敲定拉回「进行中」。
+LIFECYCLE_EVENT_ON_APPROVAL = {
+    REVIEW_TYPE_COMPETITION_PROJECT: project_lifecycle.EVENT_START,
+    REVIEW_TYPE_INNOVATION_START: project_lifecycle.EVENT_START,
+    REVIEW_TYPE_COMPETITION_NATIONAL: project_lifecycle.EVENT_FINISH,
+    REVIEW_TYPE_INNOVATION_FINAL: project_lifecycle.EVENT_FINISH,
+}
 
 #: Reviewers required per submission type; the single place that decides it.
 REVIEWER_QUOTA = {

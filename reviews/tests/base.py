@@ -23,6 +23,8 @@ from ..services import (
     submit_verdict,
     submit_for_review,
 )
+from ..types import REQUIRED_STATUS
+from .factories import group_ready_for
 
 
 #: 两评审人的轮次类型：历史断言（双通过、指定两人）都建立在它上面。
@@ -73,11 +75,32 @@ class ReviewTestCase(TestCase):
 
         ``review_type`` 留空取本类的 ``round_type``；显式传空串是另一回事——
         那正是「没选类型」这条校验要覆盖的情形，所以不能当成没传。
+
+        送审前把组向前推进到该类型要求的状态（``group_ready_for``）：夹具造出来的
+        组默认「待开题」，而过程类（大创中期、结题……）要求「进行中」。**要覆盖
+        「状态不匹配就被拒」的用例自己摆状态、别用它**——那条规则有专门的用例。
+        """
+        chosen_type = self.round_type if review_type is None else review_type
+        target = group or self.group
+        if chosen_type in REQUIRED_STATUS:
+            group_ready_for(target, chosen_type)
+        return submit_for_review(
+            group=target,
+            submitter=self.contact,
+            review_type=chosen_type,
+            message=message,
+        )
+
+    def _submit_directly(self, *, group=None, review_type, message="申请。"):
+        """不经状态准备直接送审——要测的正是「状态不对时被服务层拒掉」。
+
+        :meth:`_open_round` 会先把组推到该类型要求的状态（夹具的便利），所以断言
+        「状态不匹配就被拒」「冻结后一类也申请不了」的用例必须走这一条。
         """
         return submit_for_review(
             group=group or self.group,
             submitter=self.contact,
-            review_type=self.round_type if review_type is None else review_type,
+            review_type=review_type,
             message=message,
         )
 
