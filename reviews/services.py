@@ -27,6 +27,7 @@ from django.utils.translation import gettext_lazy as _
 
 from core.audit import record_audit
 from notices import services as notices_services
+from projects import lifecycle as project_lifecycle
 from projects.models import ProjectGroup
 
 from . import lifecycle
@@ -37,6 +38,7 @@ from . import lifecycle
 from .draw import draw_tasks, eligible_holders, ensure_pool
 from .exceptions import ReviewError
 from .permissions import qualifies_for_stage
+from .types import review_type_refusal
 from .selectors import (
     # PendingTasks / pending_task_summary 在本模块内没用到，但**用例从这里导入**
     # （`reviews.tests` 的几个模块写的是 `from reviews.services import …`）——
@@ -48,7 +50,7 @@ from .selectors import (
 )
 
 from .models import (
-    COMPETITION_REVIEW_TYPES,
+    LIFECYCLE_EVENT_ON_APPROVAL,
     REVIEWER_QUOTA,
     ArchivedReply,
     ReviewTask,
@@ -89,13 +91,6 @@ def submit_for_review(*, group, submitter, review_type, message="", request=None
     """
     if review_type not in REVIEWER_QUOTA:
         raise ReviewError(_("请选择评审类型。"))
-    if (
-        review_type in COMPETITION_REVIEW_TYPES
-        and not group.competition_registrations.exists()
-    ):
-        raise ReviewError(
-            _("本组还没有报名任何竞赛，不能提交竞赛类评审；请先在竞赛页报名后再提交。")
-        )
     if not group.materials:
         raise ReviewError(_("请先上传项目资料，再提交审核。"))
 
@@ -103,7 +98,13 @@ def submit_for_review(*, group, submitter, review_type, message="", request=None
         # Lock the group: without it, two submissions for the same group could
         # both pass the open-round check below and both compute the same next
         # round number, colliding on the (group, round) constraint.
-        ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        locked_group = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        # 「这个组此刻能不能申请这一类」只有一处判定（reviews.types），但必须在**锁内**
+        # 对锁住的那一行判：调用方传进来的 group 是锁之前取的，管理员的中止可能正好落在
+        # 「取组」与「开轮」之间——锁后不重判就等于给已中止／已结题的组开出一轮评审。
+        reason = review_type_refusal(locked_group, review_type)
+        if reason:
+            raise ReviewError(reason)
         open_round = (
             group.submissions.filter(status__in=ProjectSubmission.OPEN_STATUSES)
             .order_by("round")
@@ -224,6 +225,45 @@ def _notify_result_if_settled(submission):
         notices_services.notify_review_result(submission=submission)
 
 
+def _advance_project_status(submission):
+    """一轮通过后，按送审类型推进项目组的生命周期状态。
+
+    「哪一类通过推进一步」由 :data:`reviews.models.LIFECYCLE_EVENT_ON_APPROVAL`
+    给出，「能不能推」仍归 :mod:`projects.lifecycle` 的迁移表。推进是顺路做的：
+    此刻组已经不在允许的出发状态（被管理员中止，或这一段此前已经走过）就什么
+    都不做——评审结论不该把已中止的项目拉回「进行中」，也不该把状态往回拨。
+
+    锁住组行再读状态：管理员的中止／解除中止改的是同一格，交错执行会算出「按
+    旧状态推进」的结果。锁顺序是 submission → task → group，与
+    :func:`submit_for_review` 的 group → 新行不构成环（那边不锁既有轮次）。
+    """
+    event = LIFECYCLE_EVENT_ON_APPROVAL.get(submission.review_type)
+    if event is None:
+        return None
+    group = ProjectGroup.objects.select_for_update().get(pk=submission.group_id)
+    reason = project_lifecycle.transition_refusal(group, event)
+    if reason:
+        logger.info(
+            "reviews.submission.project_status_kept submission_id=%s group_id=%s status=%s event=%s",
+            submission.pk,
+            group.pk,
+            group.status,
+            event,
+        )
+        return None
+    previous_status = group.status
+    project_lifecycle.transition(group, event)
+    logger.info(
+        "reviews.submission.project_status_advanced submission_id=%s group_id=%s event=%s previous_status=%s status=%s",
+        submission.pk,
+        group.pk,
+        event,
+        previous_status,
+        group.status,
+    )
+    return group
+
+
 def _settle_submission(submission):
     """Aggregate verdicts once every assignment is in, then archive if approved.
 
@@ -250,6 +290,7 @@ def _settle_submission(submission):
 
     if submission.status == ProjectSubmission.APPROVED:
         _archive_replies(submission)
+        _advance_project_status(submission)
     return submission
 
 
@@ -480,6 +521,7 @@ def override_review(
 
         if locked.status == ProjectSubmission.APPROVED:
             _archive_replies(locked)
+            _advance_project_status(locked)
 
         # 一票定论：等待中的任务刚被释放，他们的「待办」消息一并撤掉；
         # 结论给项目组联系人写一条结果。

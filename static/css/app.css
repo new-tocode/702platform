@@ -210,6 +210,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
 .spec .v.warn { color: var(--amber); }
 .spec .v.ok { color: var(--cyan); }
 .spec .v.dim { color: var(--ink-3); }
+/* 与 chip- 那一组同源：项目状态的四种语气（待开题／进行中／已结题／已中止）各落一种颜色。
+   评审侧的 `.v` 只用 warn/ok，多出来的 on 类在那里不落地外观——那是有意的既有取舍。 */
+.spec .v.off { color: var(--ink-3); }
+.spec .v.on { color: var(--blue); }
+.spec .v.danger { color: var(--red); }
 
 /* --- 图纸角标：只画对角两处，作为分区标记 --- */
 .frame, .panel, .spec, .reel { position: relative; }
@@ -1141,6 +1146,9 @@ td .empty, .panel-body.tight .empty {
   .brand-code { display: none; }
   .head-row { align-items: flex-start; }
   .spec { grid-template-columns: 1fr 1fr; }
+  /* 两列排布下每行右格都贴着外框线：只去最后一格的右边框（第 2/4 格那条多余竖线
+     就是这么来的），改成按「每行右格」去。项目组详情页的规格条是 6 格，两列正好排满。 */
+  .spec > div:nth-child(2n) { border-right: 0; }
   /* 窄屏放不下并排的两项：回落成一行一项，短字段也跟着占满 */
   .field-row { grid-template-columns: 1fr; }
   .field-short input { max-width: none; }

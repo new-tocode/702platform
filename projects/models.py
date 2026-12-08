@@ -7,6 +7,7 @@ from django.db import models
 from core.hashing import FileDigestMixin
 from core.storage import neutral_upload_to, private_storage
 
+from . import lifecycle
 from .validators import MATERIALS_HELP_TEXT, validate_materials_file
 
 
@@ -42,6 +43,22 @@ class ProjectGroup(FileDigestMixin, models.Model):
         validators=[validate_materials_file],
         help_text=MATERIALS_HELP_TEXT,
     )
+    status = models.CharField(
+        "项目状态",
+        max_length=24,
+        choices=lifecycle.STATUS_CHOICES,
+        default=lifecycle.PENDING_START,
+        help_text="项目组建立后即「待开题」；通过立项评审转「进行中」，通过结题评审转「已结题」；"
+        "管理员可随时中止与解除中止。取值与迁移表见 projects.lifecycle。",
+    )
+    status_before_termination = models.CharField(
+        "中止前的状态",
+        max_length=24,
+        choices=lifecycle.STATUS_CHOICES,
+        blank=True,
+        default="",
+        help_text="仅在「已中止」时有值：解除中止后回到这里记下的状态。",
+    )
     created_at = models.DateTimeField("创建时间", auto_now_add=True)
     updated_at = models.DateTimeField("更新时间", auto_now=True)
 
@@ -49,9 +66,37 @@ class ProjectGroup(FileDigestMixin, models.Model):
         verbose_name = "项目组"
         verbose_name_plural = "项目组"
         ordering = ("name", "id")
+        constraints = [
+            # 「已中止」必须记着中止前的状态，否则解除中止时无状态可回；其余状态下
+            # 这一格必须是空的——两格一起挡住「中止却没记下原状态」与「没中止却残留
+            # 旧状态」两种错法，而它们都绕不过 projects.lifecycle.transition。
+            models.CheckConstraint(
+                condition=(
+                    models.Q(
+                        status=lifecycle.TERMINATED,
+                        status_before_termination__in=lifecycle.RESUMABLE_STATUSES,
+                    )
+                    | models.Q(
+                        status__in=lifecycle.RESUMABLE_STATUSES,
+                        status_before_termination="",
+                    )
+                ),
+                name="project_group_termination_remembers_status",
+            ),
+        ]
 
     def __str__(self):
         return self.name
+
+    @property
+    def is_frozen(self):
+        """业务功能是否被冻结（已结题／已中止）。"""
+        return lifecycle.is_frozen(self.status)
+
+    @property
+    def status_tone(self):
+        """模板语气：``chip-{{ status_tone }}``／``.v.{{ status_tone }}``。"""
+        return lifecycle.STATUS_TONES.get(self.status, "")
 
     @property
     def advisor_names(self):

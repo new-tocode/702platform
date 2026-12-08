@@ -4,6 +4,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 
+from projects import lifecycle as project_lifecycle
 from projects.models import ProjectGroup
 from projects.permissions import manageable_group_ids
 
@@ -53,8 +54,11 @@ class CompetitionRegistrationForm(forms.Form):
         self.instance = instance
         super().__init__(*args, **kwargs)
 
+        # 冻结的组不出现在下拉框里（也进不了报名记录）；改一条已有的报名时那个组
+        # 已经被冻结的情况由 clean 拦下——视图先一步给了同样那句话。
         self.available_groups = (
             ProjectGroup.objects.filter(pk__in=manageable_group_ids(user))
+            .exclude(status__in=project_lifecycle.FROZEN_STATUSES)
             .select_related("leader")
             .order_by("name", "id")
         )
@@ -91,7 +95,16 @@ class CompetitionRegistrationForm(forms.Form):
         if not self.competition.is_registration_open:
             self.add_error(None, _("该竞赛已关闭报名或已超过报名截止时间。"))
         if group and not can_register_group(self.user, group):
-            self.add_error("group", _("你无权为这个项目组登记报名。"))
+            # 冻结与「无权」是两种拒绝：联系人管得了自己的组，只是这个组已经结题
+            # 或中止，句子得说清楚是哪一种。
+            if group.is_frozen:
+                self.add_error(
+                    "group",
+                    _("该项目组状态为「%(status)s」，不能再报名或修改报名。")
+                    % {"status": group.get_status_display()},
+                )
+            else:
+                self.add_error("group", _("你无权为这个项目组登记报名。"))
 
         if group:
             duplicate = CompetitionRegistration.objects.filter(

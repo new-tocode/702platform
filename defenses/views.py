@@ -11,7 +11,7 @@ from django.views.decorators.http import require_POST
 
 from core.permissions import require
 from projects.models import ProjectGroup
-from projects.permissions import can_view_group
+from projects.permissions import can_manage_group, can_view_group
 
 from . import permissions, selectors
 from .forms import DefenseCommentForm, DefenseRequestForm
@@ -101,10 +101,19 @@ def request_create(request, group_pk):
     )
     require(
         request,
-        permissions.can_create_request(request.user, group),
+        can_manage_group(request.user, group),
         "defenses.request.create.denied",
         group_id=group.pk,
     )
+    # 冻结是业务拒绝而不是越权：联系人管得了自己的组，只是这个组已经结题或中止。
+    # 所以这里给一句话再送回项目组页，不让联系人吃一个 403。
+    if group.is_frozen:
+        messages.error(
+            request,
+            _("该项目组状态为「%(status)s」，不能再发起线下模拟答辩申请。")
+            % {"status": group.get_status_display()},
+        )
+        return redirect("projects:group_detail", pk=group.pk)
     form = DefenseRequestForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         try:

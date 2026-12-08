@@ -22,10 +22,14 @@ def can_open_reviews(user):
 
 
 def can_create_request(user, group):
-    """发起申请的人：能管理这个项目组的人（该组联系人，或管理员）。"""
+    """发起申请的人：能管理这个项目组的人（该组联系人，或管理员）。
+
+    已结题／已中止的项目组同样不能发起新申请——那是「改这个组」的业务动作，
+    与换人、换指导老师同一档冻结范围。已有的申请与讨论照常可读、可评论、可关闭。
+    """
     from projects.permissions import can_manage_group
 
-    return can_manage_group(user, group)
+    return can_manage_group(user, group) and not group.is_frozen
 
 
 def can_access_schedule(user):

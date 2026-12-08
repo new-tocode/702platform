@@ -32,6 +32,10 @@
 
     <div class="spec reveal">
         <div>
+            <div class="k">{% translate "项目状态" %}</div>
+            <div class="v text {{ group.status_tone }}">{{ group.get_status_display }}</div>
+        </div>
+        <div>
             <div class="k">{% translate "项目组联系人" %}</div>
             <div class="v mono">{{ group.leader.profile.full_name|default:group.leader.username }}</div>
         </div>
@@ -61,9 +65,18 @@
                 <div class="panel-head"><h2>{% translate "项目组信息" %}</h2></div>
                 <div class="panel-body">
                     <dl class="dl">
+                        <div><dt>{% translate "项目状态" %}</dt><dd>{{ group.get_status_display }}</dd></div>
                         <div><dt>{% translate "学院" %}</dt><dd>{{ group.college|default:"—" }}</dd></div>
                         <div><dt>{% translate "指导老师" %}</dt><dd>{{ group.advisor_names|default:"—" }}</dd></div>
                     </dl>
+                    {# 已结题与已中止对组内业务是同一件事：这一段结束了，读得到、改不了。 #}
+                    {% if group.is_frozen %}
+                        <p class="help">
+                            {% blocktranslate trimmed with status=group.get_status_display %}
+                                本项目组状态为「{{ status }}」：不再接受新成员，不能换人、换指导老师或修改项目信息，也不能申请任何评审。评审记录与项目资料照常可以查看和下载。
+                            {% endblocktranslate %}
+                        </p>
+                    {% endif %}
                 </div>
             </div>
 
@@ -97,7 +110,7 @@
                         <div class="empty">{% translate "本组暂无线下模拟答辩申请。" %}</div>
                     {% endif %}
                     <div class="form-actions">
-                        {% if can_manage %}
+                        {% if can_manage and not group.is_frozen %}
                             <a class="btn btn-primary" href="{% url 'defenses:request_create' group.pk %}">{% translate "申请线下模拟答辩" %}</a>
                         {% endif %}
                         <a class="btn" href="{% url 'defenses:schedule' %}">{% translate "查看全部排期" %}</a>
@@ -355,7 +368,9 @@
                             <div><dt>{% translate "轮次" %}</dt><dd class="mono">R{{ latest_submission.round }}</dd></div>
                             <div><dt>{% translate "评审类型" %}</dt><dd>{{ latest_submission.get_review_type_display|default:"—" }}</dd></div>
                             {% if latest_submission.is_preliminary_pending %}
-                                <div><dt>{% translate "初审" %}</dt><dd class="mono">{% translate "进行中" %}</dd></div>
+                                {# 不用「进行中」：同一页的「项目状态」已经有一个「进行中」， #}
+                                {# 两个格子显示同一个词会让人分不清哪一个说的是项目、哪一个说的是评审。 #}
+                                <div><dt>{% translate "初审" %}</dt><dd class="mono">{% translate "待初审人给意见" %}</dd></div>
                             {% else %}
                                 <div><dt>{% translate "评审进度" %}</dt><dd class="mono">{{ latest_submission.completed_count }} / {{ latest_submission.required_reviewers }}</dd></div>
                             {% endif %}

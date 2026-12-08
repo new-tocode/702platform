@@ -14,6 +14,7 @@ from django.utils.translation import gettext_lazy as _
 from core.audit import record_audit
 from notices import services as notices_services
 
+from . import lifecycle
 from .models import (
     MAX_ADVISORS_PER_GROUP,
     GroupCreateRequest,
@@ -60,16 +61,38 @@ def _advisor_slots(names):
     }
 
 
+def require_unfrozen(group, error_cls):
+    """冻结状态下拒绝一切改组业务：已结题与已中止的项目组不再接受变动。
+
+    冻结只挡「改这个组」，不挡读，也不挡把状态改回去（那是
+    :func:`terminate_group`／:func:`resume_group` 自己的事）。项目资料的上传
+    直接落在视图里（只有一个调用点的「保存 + 一条审计」），所以这一条对外公开，
+    让那条路径也问同一处口径。
+    """
+    if group.is_frozen:
+        raise error_cls(
+            _("该项目组状态为「%(status)s」，不能再修改成员、指导老师与项目信息。")
+            % {"status": group.get_status_display()}
+        )
+
+
 def apply_to_group(*, group, applicant, message="", request=None):
-    """Create (or refresh) a pending application to join a group."""
+    """Create (or refresh) a pending application to join a group.
+
+    冻结判定落在**事务内、锁住组行之后**：调用方传进来的 ``group`` 是取组那一刻的
+    快照，管理员的中止可能正好落在「取组」与「写申请」之间——不重读就会在已中止的组上
+    建出一条永远批不了的待审申请。形状与 :func:`approve_join_request` 一致。
+    """
     if not applicant.is_authenticated:
         raise JoinRequestError(_("请先登录。"))
     if group.members.filter(pk=applicant.pk).exists():
         raise JoinRequestError(_("你已经是该项目组成员。"))
     try:
         with transaction.atomic():
+            locked_group = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+            require_unfrozen(locked_group, JoinRequestError)
             join_request, created = GroupJoinRequest.objects.get_or_create(
-                group=group,
+                group=locked_group,
                 applicant=applicant,
                 status=GroupJoinRequest.PENDING,
                 defaults={"message": message},
@@ -99,8 +122,16 @@ def apply_to_group(*, group, applicant, message="", request=None):
 
 
 def approve_join_request(*, join_request, actor, request=None):
-    """Approve a pending application and add the applicant to the group."""
+    """Approve a pending application and add the applicant to the group.
+
+    加锁顺序是**组 → 申请**，与 :func:`apply_to_group` 一致：两条路都会碰同一对行
+    （组行与该组的申请行），顺序相反就是经典的死锁写法。原先只锁申请行、靠
+    ``select_related`` 把组行一起带进 ``FOR UPDATE``——那依赖 join 的加锁语义，
+    哪天为了性能去掉 ``select_related``，冻结复查会静默退化成锁外读。
+    """
     with transaction.atomic():
+        # 先锁组：冻结复查因此读的是当前值，中止与批准被排成先后两个状态。
+        ProjectGroup.objects.select_for_update().get(pk=join_request.group_id)
         locked = (
             GroupJoinRequest.objects.select_for_update()
             .select_related("group")
@@ -108,6 +139,8 @@ def approve_join_request(*, join_request, actor, request=None):
         )
         if locked.status != GroupJoinRequest.PENDING:
             raise JoinRequestError(_("该申请已被处理。"))
+        # 申请提交之后组才被冻结的情况：批准会改成员名单，所以在这里复查一遍。
+        require_unfrozen(locked.group, JoinRequestError)
         locked.status = GroupJoinRequest.APPROVED
         locked.decided_by = actor
         locked.decided_at = timezone.now()
@@ -311,6 +344,7 @@ def sync_group_membership(*, group, created, actor, request=None):
 
 def remove_group_member(*, group, member, actor, request=None):
     """Remove a member; the current contact must be transferred first."""
+    require_unfrozen(group, GroupManagementError)
     if group.leader_id == member.pk:
         raise GroupManagementError(_("不能移除项目组联系人，请先转让联系人。"))
     with transaction.atomic():
@@ -331,6 +365,7 @@ def transfer_contact(*, group, new_contact, actor, request=None):
     The outgoing contact stays in the member list (``ProjectGroup.save`` only
     ever adds the contact, never removes one).
     """
+    require_unfrozen(group, GroupManagementError)
     if not group.members.filter(pk=new_contact.pk).exists():
         raise GroupManagementError(_("新联系人必须是该项目组成员。"))
     previous_contact_id = group.leader_id
@@ -358,6 +393,7 @@ def update_group_info(*, group, college, advisor_names, actor, request=None):
     it held, and the remaining names close up to slots 0..n-1 — which is what
     keeps the ``(group, sort_order)`` uniqueness constraint satisfiable.
     """
+    require_unfrozen(group, GroupManagementError)
     names = _advisor_names_or_raise(advisor_names, GroupManagementError)
     with transaction.atomic():
         group.college = college
@@ -386,6 +422,7 @@ def update_group_info(*, group, college, advisor_names, actor, request=None):
 
 def update_group_description(*, group, description, actor, request=None):
     """Update a group's public description."""
+    require_unfrozen(group, GroupManagementError)
     group.description = description
     group.save(update_fields=["description", "updated_at"])
     record_audit(
@@ -396,3 +433,60 @@ def update_group_description(*, group, description, actor, request=None):
         request=request,
     )
     return group
+
+
+def _set_lifecycle(group, event, *, actor, action, request):
+    """在组行锁内做一次生命周期迁移，并留一条审计。
+
+    锁住组行再读状态：两位管理员同时点中止／解除中止时，后一个在锁后复查到状态
+    已变，得到「已经处于该状态」那句拒绝，而不是把同一格写两遍。
+    """
+    with transaction.atomic():
+        locked = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        reason = lifecycle.transition_refusal(locked, event)
+        if reason:
+            raise GroupManagementError(reason)
+        previous_status = locked.status
+        lifecycle.transition(locked, event)
+    record_audit(
+        action=action,
+        user=actor,
+        target=locked,
+        detail={"previous_status": previous_status, "status": locked.status},
+        request=request,
+    )
+    logger.info(
+        "%s group_id=%s previous_status=%s status=%s actor_id=%s",
+        action,
+        locked.pk,
+        previous_status,
+        locked.status,
+        actor.pk,
+        extra={"request_id": getattr(request, "request_id", "-")},
+    )
+    return locked
+
+
+def terminate_group(*, group, actor, request=None):
+    """中止项目组：记下此刻的状态并转「已中止」，业务功能随即冻结。
+
+    中止是管理员的兜底动作，任何可恢复状态都能中止；解除时回到这里记下的那个状态。
+    """
+    return _set_lifecycle(
+        group,
+        lifecycle.EVENT_TERMINATE,
+        actor=actor,
+        action="projects.group.terminate",
+        request=request,
+    )
+
+
+def resume_group(*, group, actor, request=None):
+    """解除中止：回到中止前记下的状态，业务功能随之恢复。"""
+    return _set_lifecycle(
+        group,
+        lifecycle.EVENT_RESUME,
+        actor=actor,
+        action="projects.group.resume",
+        request=request,
+    )

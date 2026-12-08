@@ -16,7 +16,13 @@ from notices.selectors import message_rows
 from projects.models import ProjectGroup
 
 from .models import DefenseComment, DefenseRequest
-from .services import add_comment, close_request, create_request, update_request
+from .services import (
+    DefenseError,
+    add_comment,
+    close_request,
+    create_request,
+    update_request,
+)
 
 
 User = get_user_model()
@@ -896,3 +902,97 @@ class DefenseAdminTests(DefenseTestBase):
                 body="绕过视图。",
                 actor=self.reviewer,
             )
+
+
+class FrozenGroupDefenseTests(DefenseTestBase):
+    """已结题／已中止的项目组：不能再发起新申请，已在讨论中的照常。"""
+
+    def setUp(self):
+        super().setUp()
+        from projects import lifecycle as project_lifecycle
+
+        self.project_lifecycle = project_lifecycle
+
+    def _freeze(self):
+        self.project_lifecycle.transition(self.group, self.project_lifecycle.EVENT_TERMINATE)
+        self.group.refresh_from_db()
+
+    def test_a_frozen_group_cannot_open_a_new_request(self):
+        self._freeze()
+        self.client.force_login(self.contact)
+
+        response = self.client.post(
+            reverse("defenses:request_create", args=(self.group.pk,)),
+            {"content": "周三下午两点，社团活动室。"},
+            follow=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "已中止")
+        self.assertFalse(DefenseRequest.objects.filter(group=self.group).exists())
+
+    def test_the_service_refuses_a_group_frozen_after_it_was_fetched(self):
+        """调用方手里的组是快照：中止落在「取组」之后时，锁内那一道要挡住。"""
+        stale_group = ProjectGroup.objects.get(pk=self.group.pk)
+        self._freeze()
+
+        with self.assertRaises(DefenseError) as caught:
+            create_request(
+                group=stale_group,
+                applicant=self.contact,
+                content="周三下午两点，社团活动室。",
+            )
+
+        self.assertIn("已中止", str(caught.exception))
+        self.assertFalse(DefenseRequest.objects.filter(group=self.group).exists())
+
+    def test_the_group_detail_hides_the_create_entry_when_frozen(self):
+        self._freeze()
+        self.client.force_login(self.contact)
+
+        response = self.client.get(
+            reverse("projects:group_detail", args=(self.group.pk,))
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(
+            response, reverse("defenses:request_create", args=(self.group.pk,))
+        )
+
+    def test_an_open_request_can_still_be_discussed_and_closed(self):
+        """冻结挡的是「改这个组」，不是已在进行的答辩协调。"""
+        defense_request, _created = create_request(
+            group=self.group,
+            applicant=self.contact,
+            content="周三下午两点，社团活动室。",
+        )
+        self._freeze()
+        self.client.force_login(self.contact)
+
+        comment = self.client.post(
+            reverse("defenses:comment_create", args=(defense_request.pk,)),
+            {"body": "我可能晚十分钟。"},
+            follow=True,
+        )
+        closed = self.client.post(
+            reverse("defenses:request_close", args=(defense_request.pk,)),
+            follow=True,
+        )
+
+        self.assertEqual(comment.status_code, 200)
+        self.assertEqual(closed.status_code, 200)
+        defense_request.refresh_from_db()
+        self.assertEqual(defense_request.status, DefenseRequest.CLOSED)
+        self.assertTrue(defense_request.comments.exists())
+
+    def test_an_unfrozen_group_can_still_open_a_request(self):
+        """对照组：不冻结时发起入口照常。"""
+        self.client.force_login(self.contact)
+
+        response = self.client.post(
+            reverse("defenses:request_create", args=(self.group.pk,)),
+            {"content": "周三下午两点，社团活动室。"},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(DefenseRequest.objects.filter(group=self.group).exists())

@@ -33,6 +33,10 @@
 
     <div class="spec reveal">
         <div>
+            <div class="k">{% translate "项目状态" %}</div>
+            <div class="v text {{ group.status_tone }}">{{ group.get_status_display }}</div>
+        </div>
+        <div>
             <div class="k">{% translate "待处理申请" %}</div>
             <div class="v {% if join_requests %}warn{% endif %}">{% blocktranslate count counter=join_requests|length %}1<small>条</small>{% plural %}{{ counter }}<small>条</small>{% endblocktranslate %}</div>
         </div>
@@ -51,6 +55,23 @@
             </div>
         </div>
     </div>
+
+    {% if group.is_frozen %}
+        {# 冻结时这一页仍可打开（记录都读得到），但下面所有改动的入口都不该让人白点一次。 #}
+        <div class="panel reveal">
+            <div class="panel-head">
+                <h2>{% blocktranslate with status=group.get_status_display %}本项目组状态为「{{ status }}」{% endblocktranslate %}</h2>
+                <span class="chip chip-{{ group.status_tone }}">{{ group.get_status_display }}</span>
+            </div>
+            <div class="panel-body">
+                <p>
+                    {% blocktranslate trimmed with status=group.get_status_display %}
+                        本项目组状态为「{{ status }}」：不能申请任何评审，也不能换人、换指导老师或修改项目信息，入组申请随之停止（已提交的待审申请不能再批准，可以拒绝）。评审记录与项目资料照常可以查看和下载。需要恢复时，请管理员在后台解除中止。
+                    {% endblocktranslate %}
+                </p>
+            </div>
+        </div>
+    {% endif %}
 
     <div class="split">
         <div class="stack reveal">
@@ -71,10 +92,12 @@
                                     </div>
                                     {% if join_request.message %}<div class="msg">{{ join_request.message|linebreaksbr }}</div>{% endif %}
                                     <div class="btn-row">
-                                        <form method="post" action="{% url 'projects:group_request_decide' group.pk join_request.pk 'approve' %}">
-                                            {% csrf_token %}
-                                            <button class="btn btn-primary btn-sm" type="submit">{% translate "通过" %}</button>
-                                        </form>
+                                        {% if not group.is_frozen %}
+                                            <form method="post" action="{% url 'projects:group_request_decide' group.pk join_request.pk 'approve' %}">
+                                                {% csrf_token %}
+                                                <button class="btn btn-primary btn-sm" type="submit">{% translate "通过" %}</button>
+                                            </form>
+                                        {% endif %}
                                         <form method="post" action="{% url 'projects:group_request_decide' group.pk join_request.pk 'reject' %}">
                                             {% csrf_token %}
                                             <button class="btn btn-sm" type="submit">{% translate "拒绝" %}</button>
@@ -113,6 +136,8 @@
                                     <td class="right">
                                         {% if member.pk == group.leader_id %}
                                             <span class="muted">—</span>
+                                        {% elif group.is_frozen %}
+                                            <span class="muted">{% translate "已冻结" %}</span>
                                         {% else %}
                                             <form method="post" action="{% url 'projects:group_member_remove' group.pk member.pk %}">
                                                 {% csrf_token %}
@@ -140,9 +165,11 @@
                             {{ description_form.description }}
                             {{ description_form.description.errors }}
                         </div>
-                        <div class="form-actions">
-                            <button class="btn btn-primary" type="submit">{% translate "保存介绍" %}</button>
-                        </div>
+                        {% if not group.is_frozen %}
+                            <div class="form-actions">
+                                <button class="btn btn-primary" type="submit">{% translate "保存介绍" %}</button>
+                            </div>
+                        {% endif %}
                     </form>
                 </div>
             </div>
@@ -166,9 +193,11 @@
                             </div>
                         {% endfor %}
                         <p class="help">{% translate "指导老师最多 3 位，留空表示没有这一位；保存后按填写顺序依次排列。" %}</p>
-                        <div class="form-actions">
-                            <button class="btn btn-primary" type="submit">{% translate "保存学院与指导老师" %}</button>
-                        </div>
+                        {% if not group.is_frozen %}
+                            <div class="form-actions">
+                                <button class="btn btn-primary" type="submit">{% translate "保存学院与指导老师" %}</button>
+                            </div>
+                        {% endif %}
                     </form>
                 </div>
             </div>
@@ -204,9 +233,11 @@
                             {% if materials_form.materials.help_text %}<p class="help">{{ materials_form.materials.help_text }}</p>{% endif %}
                             {{ materials_form.materials.errors }}
                         </div>
-                        <div class="form-actions">
-                            <button class="btn btn-sm" type="submit">{% translate "上传 / 更新项目资料" %}</button>
-                        </div>
+                        {% if not group.is_frozen %}
+                            <div class="form-actions">
+                                <button class="btn btn-sm" type="submit">{% translate "上传 / 更新项目资料" %}</button>
+                            </div>
+                        {% endif %}
                     </form>
                 </div>
             </div>
@@ -219,7 +250,15 @@
                     {% endif %}
                 </div>
                 <div class="panel-body">
-                    {% if latest_submission.is_open %}
+                    {% if group.is_frozen %}
+                        {# 冻结优先于「本轮未结束」：已结题／已中止的组一类也申请不了， #}
+                        {# 页面不该给出一张注定被拒的表单。 #}
+                        <p class="help">
+                            {% blocktranslate trimmed with status=group.get_status_display %}
+                                本项目组状态为「{{ status }}」，不能再申请任何评审。
+                            {% endblocktranslate %}
+                        </p>
+                    {% elif latest_submission.is_open %}
                         <p class="help">
                             {% if latest_submission.is_preliminary_pending %}
                                 {% blocktranslate trimmed with round=latest_submission.round required=latest_submission.required_reviewers %}
@@ -250,7 +289,7 @@
                                 {{ submit_form.message }}
                                 <p class="help">
                                     {% translate "提交后先由 1 名初审人初审，通过后才由初审人按所选类型指定评审人；全部评审人通过后，本项目组方案即通过。" %}
-                                    {% translate "竞赛类送审要求本项目组已在竞赛页报名至少一项竞赛。" %}
+                                    {% translate "可申请的评审类型由项目状态与是否报名竞赛共同决定；竞赛类送审要求本项目组已在竞赛页报名至少一项竞赛。" %}
                                     {% translate "初审人与评审人姓名只对本轮提交人可见；超级评审对项目组匿名。提交人可直接私信初审人或评审人。" %}
                                     {% translate "评审人可另附评审回复。" %}
                                 </p>
@@ -267,7 +306,9 @@
             <div class="panel">
                 <div class="panel-head"><h2>{% translate "转让联系人" %}</h2></div>
                 <div class="panel-body">
-                    {% if transfer_form.fields.new_contact.queryset %}
+                    {% if group.is_frozen %}
+                        <p class="muted">{% translate "本项目组已冻结，不能转让联系人。" %}</p>
+                    {% elif transfer_form.fields.new_contact.queryset %}
                         <p class="muted">{% translate "转让后你仍是本项目组的普通成员。" %}</p>
                         <form method="post">
                             {% csrf_token %}

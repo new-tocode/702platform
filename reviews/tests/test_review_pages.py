@@ -21,6 +21,7 @@ from .base import (
     ReviewTestCase,
 )
 from .factories import (
+    group_ready_for,
     make_admin,
     make_group,
     make_preliminary_reviewer,
@@ -148,6 +149,9 @@ class ReviewPagesTests(ReviewTestCase):
 
     def test_contact_submits_and_reviewer_completes_via_views(self):
         """整条链路走视图：提交 → 初审 → 评审。"""
+        # 走视图提交绕开了 _open_round 的状态准备，所以这里自己把组推到「进行中」
+        # ——TWO_REVIEWER_TYPE 是大创中期，只在项目进行中可申请。
+        group_ready_for(self.group, TWO_REVIEWER_TYPE)
         self.client.force_login(self.contact)
         submit_response = self.client.post(
             reverse("projects:group_submit_review", args=(self.group.pk,)),

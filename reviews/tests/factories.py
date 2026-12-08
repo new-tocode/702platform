@@ -9,7 +9,10 @@ from django.contrib.auth import get_user_model
 from django.core.files.base import ContentFile
 from django.core.files.uploadedfile import SimpleUploadedFile
 
+from projects import lifecycle as project_lifecycle
 from projects.models import ProjectGroup
+
+from ..types import REQUIRED_STATUS
 
 
 User = get_user_model()
@@ -63,11 +66,15 @@ def make_admin(username, **flags):
     )
 
 
-def make_group(name, *, leader, members=(), write_materials=True):
+def make_group(name, *, leader, members=(), write_materials=True, status=None):
     """A project group with its materials attached.
 
     ``write_materials=False`` 只记下项目资料的文件名、不写字节：给那些只需要
     「这个组有项目资料」这个事实、从不读它的用例（送审要求项目资料存在，但不校验内容）。
+
+    ``status`` 留空即「待开题」（模型默认值）。送审类型要求组处在对应的生命周期
+    状态（``reviews.types.REQUIRED_STATUS``），所以直接 ``objects.create(status=…)``
+    之外的路可以用 :func:`group_ready_for` 把组摆到那个状态。
     """
     group = ProjectGroup.objects.create(name=name, leader=leader)
     if members:
@@ -77,7 +84,32 @@ def make_group(name, *, leader, members=(), write_materials=True):
     else:
         group.materials.name = "project_proposals/existing.zip"
         group.save(update_fields=["materials"])
+    if status is not None:
+        group.status = status
+        group.save(update_fields=["status", "updated_at"])
     return group
+
+
+def group_ready_for(group, review_type):
+    """把项目组向前推进到能申请 ``review_type`` 的生命周期状态。
+
+    夹具用它满足「状态决定可申请类型」这条规则，而不是在每个 ``setUp`` 里各写一个
+    状态字面量——后者迟早与 ``reviews.types.REQUIRED_STATUS`` 走岔。走的是
+    ``projects.lifecycle.transition``（与评审通过时同一条路），所以夹具造出来的组
+    与真实推进出来的组在两格状态上完全一致。
+
+    **只向前推**：状态不能倒退，要回到更早的阶段由用例自己摆（例如按类型轮询配额
+    的用例每轮把组重置回「待开题」）。推不到就抛错——那说明夹具与规则已经走岔，
+    悄悄放过会让整批用例失去意义。
+    """
+    required = REQUIRED_STATUS[review_type]
+    if group.status == required:
+        return group
+    if required == project_lifecycle.ACTIVE and group.status == project_lifecycle.PENDING_START:
+        return project_lifecycle.transition(group, project_lifecycle.EVENT_START)
+    raise AssertionError(
+        f"{review_type} 要求项目组处于 {required}，而它已在 {group.status}，推不过去。"
+    )
 
 
 def materials_upload(name="reply.zip"):
