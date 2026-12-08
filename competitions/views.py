@@ -212,6 +212,14 @@ def competition_registration_edit(request, pk):
     if not competition.is_registration_open:
         messages.error(request, _("该竞赛已关闭报名或已超过报名截止时间，无法修改。"))
         return redirect("competitions:list")
+    # 冻结是业务拒绝而不是越权：与截止时间同一种形态——一句话 + 302，不是 403。
+    if registration.group.is_frozen:
+        messages.error(
+            request,
+            _("该项目组状态为「%(status)s」，不能再报名或修改报名。")
+            % {"status": registration.group.get_status_display()},
+        )
+        return redirect("competitions:list")
 
     form = CompetitionRegistrationForm(
         user=request.user,
@@ -265,6 +273,15 @@ def competition_registration_withdraw(request, pk):
             extra={"request_id": getattr(request, "request_id", "-")},
         )
         raise PermissionDenied
+
+    # 放弃也是「改这条登记」，所以冻结与截止时间一样拦在前面（见 competitions/permissions）。
+    if registration.group.is_frozen:
+        messages.error(
+            request,
+            _("该项目组状态为「%(status)s」，不能再报名或修改报名。")
+            % {"status": registration.group.get_status_display()},
+        )
+        return redirect("competitions:list")
 
     try:
         withdraw_registration(

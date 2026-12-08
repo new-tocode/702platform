@@ -46,6 +46,7 @@ from .services import (
     reject_create_request,
     reject_join_request,
     remove_group_member,
+    require_unfrozen,
     transfer_contact,
     update_group_description,
     update_group_info,
@@ -213,6 +214,11 @@ def group_detail(request, pk):
 def group_materials_update(request, pk):
     group = get_object_or_404(ProjectGroup, pk=pk)
     _require_group_manager(request, group)
+    try:
+        require_unfrozen(group, GroupManagementError)
+    except GroupManagementError as exc:
+        messages.error(request, str(exc))
+        return redirect("projects:group_manage", pk=group.pk)
 
     form = GroupMaterialsForm(request.POST, request.FILES, instance=group)
     if form.is_valid():
@@ -244,7 +250,7 @@ def group_submit_review(request, pk):
     group = get_object_or_404(ProjectGroup, pk=pk)
     _require_group_manager(request, group)
 
-    form = SubmissionForm(request.POST)
+    form = SubmissionForm(request.POST, group=group)
     if not form.is_valid():
         for field_errors in form.errors.values():
             for error in field_errors:
@@ -420,37 +426,49 @@ def group_manage(request, pk):
         if action == "info":
             info_form = GroupInfoForm(request.POST, instance=group)
             if info_form.is_valid():
-                update_group_info(
-                    group=group,
-                    college=info_form.cleaned_data["college"],
-                    advisor_names=info_form.advisor_names(),
-                    actor=request.user,
-                    request=request,
-                )
-                messages.success(request, _("学院与指导老师已更新。"))
-                return redirect("projects:group_manage", pk=group.pk)
+                try:
+                    update_group_info(
+                        group=group,
+                        college=info_form.cleaned_data["college"],
+                        advisor_names=info_form.advisor_names(),
+                        actor=request.user,
+                        request=request,
+                    )
+                except GroupManagementError as exc:
+                    messages.error(request, str(exc))
+                else:
+                    messages.success(request, _("学院与指导老师已更新。"))
+                    return redirect("projects:group_manage", pk=group.pk)
         elif action == "description":
             description_form = GroupDescriptionForm(request.POST, instance=group)
             if description_form.is_valid():
-                update_group_description(
-                    group=group,
-                    description=description_form.cleaned_data["description"],
-                    actor=request.user,
-                    request=request,
-                )
-                messages.success(request, _("项目组介绍已更新。"))
-                return redirect("projects:group_manage", pk=group.pk)
+                try:
+                    update_group_description(
+                        group=group,
+                        description=description_form.cleaned_data["description"],
+                        actor=request.user,
+                        request=request,
+                    )
+                except GroupManagementError as exc:
+                    messages.error(request, str(exc))
+                else:
+                    messages.success(request, _("项目组介绍已更新。"))
+                    return redirect("projects:group_manage", pk=group.pk)
         elif action == "transfer":
             transfer_form = ContactTransferForm(group, request.POST)
             if transfer_form.is_valid():
-                transfer_contact(
-                    group=group,
-                    new_contact=transfer_form.cleaned_data["new_contact"],
-                    actor=request.user,
-                    request=request,
-                )
-                messages.success(request, _("已转让项目组联系人。"))
-                return redirect("projects:group_manage", pk=group.pk)
+                try:
+                    transfer_contact(
+                        group=group,
+                        new_contact=transfer_form.cleaned_data["new_contact"],
+                        actor=request.user,
+                        request=request,
+                    )
+                except GroupManagementError as exc:
+                    messages.error(request, str(exc))
+                else:
+                    messages.success(request, _("已转让项目组联系人。"))
+                    return redirect("projects:group_manage", pk=group.pk)
 
     join_requests = (
         group.join_requests.filter(status=GroupJoinRequest.PENDING)
@@ -473,7 +491,7 @@ def group_manage(request, pk):
             "transfer_form": transfer_form,
             "info_form": info_form,
             "materials_form": GroupMaterialsForm(instance=group),
-            "submit_form": SubmissionForm(),
+            "submit_form": SubmissionForm(group=group),
             "latest_submission": latest_submission,
         },
     )

@@ -1,0 +1,21 @@
+{% extends "admin/change_form.html" %}
+{% load i18n %}
+
+{# 项目状态只能经 projects.lifecycle.transition 改，所以后台给的是两个动作按钮， #}
+{# 而不是两个下拉框（那两个字段已从表单里排除，见 ProjectGroupAdmin）。 #}
+{% block object-tools-items %}
+  <li>
+    {% if original.status == 'terminated' %}
+      <form method="post" action="{% url 'admin:projects_projectgroup_resume' original.pk %}">
+        {% csrf_token %}
+        <button type="submit">解除中止</button>
+      </form>
+    {% else %}
+      <form method="post" action="{% url 'admin:projects_projectgroup_terminate' original.pk %}">
+        {% csrf_token %}
+        <button type="submit">中止项目</button>
+      </form>
+    {% endif %}
+  </li>
+  {{ block.super }}
+{% endblock %}

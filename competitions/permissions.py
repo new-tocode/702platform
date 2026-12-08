@@ -19,5 +19,10 @@ def is_competition_manager(user):
 
 
 def can_register_group(user, group):
-    """Administrators may register any group; contacts only their own."""
-    return can_manage_group(user, group)
+    """Administrators may register any group; contacts only their own.
+
+    已结题／已中止的项目组不在其中：报名、改报名、放弃都是「改这个组」的业务动作，
+    与换人、换指导老师同一档冻结范围。**后台补录不受此限**——与截止时间同口径，
+    后台是冻结后唯一还能动这条记录的地方。
+    """
+    return can_manage_group(user, group) and not group.is_frozen

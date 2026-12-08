@@ -71,7 +71,10 @@
                                         <td>{{ registration.advisor|default:"—" }}</td>
                                         <td class="right">
                                             {% if registration.group_id in manageable_group_ids %}
-                                                {% if row.competition.is_registration_open %}
+                                                {% if registration.group.is_frozen %}
+                                                    {# 冻结与截止是两种「改不了」：一个看竞赛，一个看项目组。 #}
+                                                    <span class="muted">{% blocktranslate with status=registration.group.get_status_display %}项目组状态为「{{ status }}」，无法修改{% endblocktranslate %}</span>
+                                                {% elif row.competition.is_registration_open %}
                                                     <div class="btn-row btn-row-end">
                                                         <a class="btn btn-sm" href="{% url 'competitions:registration_edit' registration.pk %}">{% translate "修改报名信息" %}</a>
                                                         <form method="post" action="{% url 'competitions:registration_withdraw' registration.pk %}">

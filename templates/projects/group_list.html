@@ -55,6 +55,8 @@
         <div class="panel reveal">
             <div class="panel-head">
                 <h2>{{ row.group.name }}</h2>
+                {# 项目状态与最近一轮的评审状态是两件事，并排各占一枚标记。 #}
+                <span class="chip chip-{{ row.group.status_tone }}">{{ row.group.get_status_display }}</span>
                 {# 最近一轮的状态；没有轮次时 status_label 是空串，不渲染。 #}
                 {% if row.status_label %}
                     <span class="chip chip-{{ row.status_tone }}">{{ row.status_label }}</span>
@@ -97,6 +99,9 @@
                         {% if not row.can_manage %}
                             <span class="chip chip-off">{% translate "已加入" %}</span>
                         {% endif %}
+                    {% elif row.group.is_frozen %}
+                        {# 已结题／已中止的组不再接受新成员：按钮换成一句说明，入口本身由视图与服务层挡住。 #}
+                        <span class="chip chip-off">{% translate "不再接受新成员" %}</span>
                     {% elif row.has_pending %}
                         <span class="chip chip-warn">{% translate "申请审核中" %}</span>
                     {% else %}
