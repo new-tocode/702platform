@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 702platform\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:36+0800\n"
+"POT-Creation-Date: 2026-12-08 15:59+0800\n"
 "PO-Revision-Date: 2026-09-19 18:39\n"
 "Last-Translator: 702platform\n"
 "Language-Team: 702platform\n"
@@ -183,7 +183,7 @@ msgstr "Guest"
 
 #: accounts/selectors.py:59 reviews/lifecycle.py:117
 #: templates/projects/group_detail.html:274
-#: templates/projects/group_detail.html:471
+#: templates/projects/group_detail.html:473
 msgid "评审人"
 msgstr "Reviewer"
 
@@ -194,7 +194,7 @@ msgstr "Preliminary reviewer"
 
 #: accounts/selectors.py:63 templates/accounts/member_home.html:37
 #: templates/projects/group_detail.html:266
-#: templates/projects/group_detail.html:401
+#: templates/projects/group_detail.html:403
 msgid "超级评审"
 msgstr "Super reviewer"
 
@@ -245,8 +245,8 @@ msgstr[1] ""
 "%(count)s more images were not added because the gallery is full (using "
 "%(used)s / %(limit)s MB): %(names)s"
 
-#: accounts/views.py:381 accounts/views.py:402 projects/views.py:412
-#: projects/views.py:532
+#: accounts/views.py:381 accounts/views.py:402 projects/views.py:430
+#: projects/views.py:550
 msgid "未知操作"
 msgstr "Unknown action"
 
@@ -336,13 +336,13 @@ msgstr "Name of the advisor for this competition entry."
 msgid "备注"
 msgstr "Note"
 
-#: competitions/forms.py:96 competitions/views.py:137
+#: competitions/forms.py:96 competitions/views.py:152
 msgid "该竞赛已关闭报名或已超过报名截止时间。"
 msgstr ""
 "This competition is closed for registration or its deadline has passed."
 
-#: competitions/forms.py:103 competitions/views.py:219
-#: competitions/views.py:281
+#: competitions/forms.py:103 competitions/views.py:167
+#: competitions/views.py:246 competitions/views.py:308
 #, python-format
 msgid "该项目组状态为「%(status)s」，不能再报名或修改报名。"
 msgstr ""
@@ -353,8 +353,8 @@ msgstr ""
 msgid "你无权为这个项目组登记报名。"
 msgstr "You cannot register this project group."
 
-#: competitions/forms.py:117 competitions/views.py:166
-#: competitions/views.py:253
+#: competitions/forms.py:117 competitions/views.py:193
+#: competitions/views.py:280
 msgid "该项目组已经登记过这场竞赛，不能重复报名。"
 msgstr "This project group is already registered for this competition."
 
@@ -376,21 +376,21 @@ msgstr ""
 "Registration for this competition is closed or past its deadline, so it "
 "cannot be withdrawn."
 
-#: competitions/views.py:182
+#: competitions/views.py:209
 msgid "竞赛报名登记成功。"
 msgstr "Registration submitted."
 
-#: competitions/views.py:213
+#: competitions/views.py:240
 msgid "该竞赛已关闭报名或已超过报名截止时间，无法修改。"
 msgstr ""
 "This competition is closed for registration or its deadline has passed; it "
 "can no longer be edited."
 
-#: competitions/views.py:255
+#: competitions/views.py:282
 msgid "报名信息已更新。"
 msgstr "Registration updated."
 
-#: competitions/views.py:302
+#: competitions/views.py:329
 msgid "已放弃该竞赛报名。"
 msgstr "Registration withdrawn."
 
@@ -762,7 +762,7 @@ msgstr "A defense request cannot exceed %(limit)s characters."
 msgid "评论不能超过 %(limit)s 字。"
 msgstr "A comment cannot exceed %(limit)s characters."
 
-#: defenses/views.py:113
+#: defenses/services.py:92 defenses/views.py:113
 #, python-format
 msgid "该项目组状态为「%(status)s」，不能再发起线下模拟答辩申请。"
 msgstr ""
@@ -1284,7 +1284,7 @@ msgstr "New contact"
 msgid "只能从当前项目组成员中选择。"
 msgstr "Only current members of this group can be chosen."
 
-#: projects/forms.py:140 projects/services.py:356
+#: projects/forms.py:140 projects/services.py:362
 msgid "新联系人必须是该项目组成员。"
 msgstr "The new contact must be a member of this project group."
 
@@ -1292,13 +1292,13 @@ msgstr "The new contact must be a member of this project group."
 msgid "待开题"
 msgstr "Not yet started"
 
-#: projects/lifecycle.py:27 templates/projects/group_detail.html:371
+#: projects/lifecycle.py:27
 msgid "进行中"
 msgstr "In progress"
 
 #: projects/lifecycle.py:28
 msgid "已结题"
-msgstr "Innovation program — final"
+msgstr "Finished"
 
 #: projects/lifecycle.py:29
 msgid "已中止"
@@ -1335,30 +1335,30 @@ msgstr ""
 "This group's status is “%(status)s”; its members, advisors and project "
 "information can no longer be changed."
 
-#: projects/services.py:82 projects/services.py:183
+#: projects/services.py:87 projects/services.py:189
 msgid "请先登录。"
 msgstr "Please sign in first."
 
-#: projects/services.py:85 projects/views.py:308
+#: projects/services.py:89 projects/views.py:326
 msgid "你已经是该项目组成员。"
 msgstr "You are already a member of this project group."
 
-#: projects/services.py:100
+#: projects/services.py:106
 msgid "你已经提交过申请，请等待联系人审核。"
 msgstr "You have already applied; please wait for the contact to review it."
 
-#: projects/services.py:127 projects/services.py:151 projects/services.py:240
-#: projects/services.py:289
+#: projects/services.py:133 projects/services.py:157 projects/services.py:246
+#: projects/services.py:295
 msgid "该申请已被处理。"
 msgstr "This application has already been handled."
 
-#: projects/services.py:206
+#: projects/services.py:212
 msgid "你已经提交过创建项目组的申请，请等待管理员审核。"
 msgstr ""
 "You have already applied to create a project group; please wait for an "
 "administrator to review it."
 
-#: projects/services.py:335
+#: projects/services.py:341
 msgid "不能移除项目组联系人，请先转让联系人。"
 msgstr "The group contact cannot be removed; transfer the contact role first."
 
@@ -1389,22 +1389,29 @@ msgstr[1] ""
 msgid "项目资料已上传/更新。"
 msgstr "Materials uploaded/updated."
 
-#: projects/views.py:284
+#: projects/views.py:260 reviews/types.py:102
+#, python-format
+msgid "该项目组状态为「%(status)s」，不能再申请任何评审。"
+msgstr ""
+"This group's status is “%(status)s”; it can no longer apply for any review."
+
+#: projects/views.py:302
 msgid "该项目组尚未上传项目资料。"
 msgstr "This project group has not uploaded its materials yet."
 
-#: projects/views.py:315
+#: projects/views.py:333
+#, python-format
 msgid "该项目组状态为「%(status)s」，不再接受新成员。"
 msgstr "This group's status is “%(status)s”; it no longer accepts new members."
 
-#: projects/views.py:334
+#: projects/views.py:352
 #, python-format
 msgid "已提交加入「%(name)s」的申请，请等待联系人审核。"
 msgstr ""
 "Application to join “%(name)s” submitted; please wait for the contact to "
 "review it."
 
-#: projects/views.py:369
+#: projects/views.py:387
 msgid ""
 "已提交创建项目组的申请，等待管理员审核；任一管理员同意后项目组即刻建立，你成"
 "为项目组联系人。"
@@ -1413,39 +1420,39 @@ msgstr ""
 "will review it; the group is created as soon as one approves, and you become "
 "its contact."
 
-#: projects/views.py:401
+#: projects/views.py:419
 #, python-format
 msgid "已通过创建申请，项目组「%(name)s」已建立并出现在项目组列表中。"
 msgstr ""
 "Creation approved: project group “%(name)s” has been created and now appears "
 "in the group list."
 
-#: projects/views.py:410
+#: projects/views.py:428
 #, python-format
 msgid "已拒绝创建「%(name)s」的申请。"
 msgstr "The application to create “%(name)s” was rejected."
 
-#: projects/views.py:449
+#: projects/views.py:467
 msgid "学院与指导老师已更新。"
 msgstr "College and advisors updated."
 
-#: projects/views.py:464
+#: projects/views.py:482
 msgid "项目组介绍已更新。"
 msgstr "Group description updated."
 
-#: projects/views.py:479
+#: projects/views.py:497
 msgid "已转让项目组联系人。"
 msgstr "Group contact transferred."
 
-#: projects/views.py:523
+#: projects/views.py:541
 msgid "已通过该入组申请。"
 msgstr "The join application was approved."
 
-#: projects/views.py:530
+#: projects/views.py:548
 msgid "已拒绝该入组申请。"
 msgstr "The join application was rejected."
 
-#: projects/views.py:552
+#: projects/views.py:570
 #, python-format
 msgid "已将 %(name)s 移出项目组。"
 msgstr "%(name)s has been removed from the project group."
@@ -1478,7 +1485,7 @@ msgstr "%(role)s shortage: %(count)s more needed"
 msgid "当前%(shortfall)s%(closed)s，%(hint)s"
 msgstr "%(shortfall)s%(closed)s — %(hint)s"
 
-#: reviews/draw.py:123 reviews/services.py:134
+#: reviews/draw.py:123 reviews/services.py:135
 msgid "无法提交审核。"
 msgstr "cannot submit for review."
 
@@ -1515,27 +1522,27 @@ msgstr ""
 "review passes: 3 for competitions, 2 for innovation-program midterm and "
 "final, 1 for innovation-program start."
 
-#: reviews/forms.py:70
+#: reviews/forms.py:69
 msgid "评审决定"
 msgstr "Review decision"
 
-#: reviews/forms.py:71
+#: reviews/forms.py:70
 msgid "评审意见"
 msgstr "Review comment"
 
-#: reviews/forms.py:72 reviews/forms.py:117
+#: reviews/forms.py:71 reviews/forms.py:116
 msgid "请说明通过或需要修改的理由。"
 msgstr "Explain why it should be approved or needs revision."
 
-#: reviews/forms.py:97
+#: reviews/forms.py:96
 msgid "初审决定"
 msgstr "Preliminary decision"
 
-#: reviews/forms.py:98
+#: reviews/forms.py:97
 msgid "初审意见"
 msgstr "Preliminary comment"
 
-#: reviews/forms.py:100
+#: reviews/forms.py:99
 msgid ""
 "通过前请指定评审人，通过后由他们进入正式评审；需修改则本轮直接打回项目组，不"
 "分配评审人。"
@@ -1544,13 +1551,13 @@ msgstr ""
 "formal review. If it needs revision, the round goes straight back to the "
 "group with no reviewers assigned."
 
-#: reviews/forms.py:103
+#: reviews/forms.py:102
 msgid "请说明通过或需要修改的理由；打回时项目组会据此修改项目资料。"
 msgstr ""
 "Explain why it should be approved or needs revision; if you send it back, "
 "the group will revise the materials accordingly."
 
-#: reviews/forms.py:120 reviews/validators.py:30
+#: reviews/forms.py:119 reviews/validators.py:30
 #: templates/projects/group_detail.html:347
 msgid "评审回复"
 msgstr "Review reply"
@@ -1565,12 +1572,12 @@ msgstr "Under review"
 
 #: reviews/lifecycle.py:52 reviews/lifecycle.py:103
 #: templates/projects/group_detail.html:235
-#: templates/projects/group_detail.html:371
+#: templates/projects/group_detail.html:373
 msgid "初审"
 msgstr "Preliminary review"
 
-#: reviews/lifecycle.py:62 templates/projects/group_detail.html:447
-#: templates/projects/group_detail.html:498
+#: reviews/lifecycle.py:62 templates/projects/group_detail.html:449
+#: templates/projects/group_detail.html:500
 msgid "待处理"
 msgstr "Pending"
 
@@ -1714,82 +1721,82 @@ msgstr "You already hold a review task this round — submit that one"
 msgid "请选择评审类型。"
 msgstr "Please choose a review type."
 
-#: reviews/services.py:100
+#: reviews/services.py:95
 msgid "请先上传项目资料，再提交审核。"
 msgstr "Upload the project materials before submitting them for review."
 
-#: reviews/services.py:114
+#: reviews/services.py:115
 #, python-format
 msgid "第 %(round)s 轮评审尚未结束，请等本轮出结论后再提交下一轮。"
 msgstr ""
 "Round %(round)s is still under review; wait for its decision before "
 "submitting another round."
 
-#: reviews/services.py:323
+#: reviews/services.py:324
 #, python-format
 msgid "这不是分配给你的%(stage)s任务。"
 msgstr "This %(stage)s task is not assigned to you."
 
-#: reviews/services.py:325
+#: reviews/services.py:326
 #, python-format
 msgid "请选择%(stage)s决定。"
 msgstr "Please choose your %(stage)s decision."
 
-#: reviews/services.py:347
+#: reviews/services.py:348
 #, python-format
 msgid "该%(stage)s任务已经处理过了，无法再次提交。"
 msgstr ""
 "This %(stage)s task has already been handled and cannot be submitted again."
 
-#: reviews/services.py:425 reviews/services.py:429
+#: reviews/services.py:426 reviews/services.py:430
 msgid "所选评审人无效，请重新指定。"
 msgstr "The selected reviewers are invalid; please choose again."
 
-#: reviews/services.py:441
+#: reviews/services.py:442
 msgid "无法通过初审，请稍后重试或联系管理员补充评审人。"
 msgstr ""
 "cannot pass preliminary review; retry later or ask an administrator to add "
 "reviewers."
 
-#: reviews/services.py:444
+#: reviews/services.py:445
 #, python-format
 msgid "请指定 %(count)s 名评审人。"
 msgstr "Please specify %(count)s reviewers."
 
-#: reviews/services.py:451
+#: reviews/services.py:452
 msgid ""
 "所选评审人中有不可用的人选（可能没有资格、已暂停接单，或已在本轮持有任务）。"
 msgstr ""
 "One or more selected reviewers cannot take this round (they may lack the "
 "role, have paused new tasks, or already hold a task on this round)."
 
-#: reviews/services.py:487
+#: reviews/services.py:488
 msgid "请选择评审决定。"
 msgstr "Please choose a review decision."
 
-#: reviews/services.py:493
+#: reviews/services.py:494
 #, python-format
 msgid "无法行使超级评审权：%(reason)s。"
 msgstr "The super reviewer power cannot be used: %(reason)s."
 
-#: reviews/services.py:583
+#: reviews/services.py:584
 #, python-format
 msgid "%(role)s没有变化。"
 msgstr "%(role)s is unchanged."
 
-#: reviews/services.py:587
+#: reviews/services.py:588
 #, python-format
 msgid "提交人不能%(stage)s自己的项目资料。"
 msgstr "The submitter cannot take the %(stage)s task for their own materials."
 
-#: reviews/services.py:589
+#: reviews/services.py:590
 #, python-format
 msgid "该项目组成员不能%(stage)s本组的项目资料。"
 msgstr ""
 "A member of this group cannot take the %(stage)s task for their group's "
 "materials."
 
-#: reviews/services.py:606
+#: reviews/services.py:607
 #, python-format
 msgid ""
 "该账号当前不能接手本轮的%(stage)s（可能没有资格、关掉了接单开关，或已在本轮持"
@@ -1799,39 +1806,37 @@ msgstr ""
 "may lack the role, have switched this stage off, or already hold a task this "
 "round)."
 
-#: reviews/services.py:679
+#: reviews/services.py:680
 #, python-format
 msgid "不认识的评审环节：%(stage)s。"
 msgstr "Unknown review stage: %(stage)s."
 
-#: reviews/services.py:682
+#: reviews/services.py:683
 #, python-format
 msgid "该账号没有%(role)s资格，没有可开关的接单状态。"
 msgstr ""
 "This account does not hold the %(role)s qualification, so there is no "
 "availability switch to change."
 
-#: reviews/services.py:691
+#: reviews/services.py:692
 #, python-format
 msgid "手上还有 %(count)s 件未完成的%(stage)s任务，交掉或改派走之后才能关闭。"
 msgstr ""
 "%(count)s %(stage)s tasks are still open; submit them or have them "
 "reassigned before closing this switch."
 
-#: reviews/types.py:89
-#, python-format
-msgid "该项目组状态为「%(status)s」，不能再申请任何评审。"
-msgstr ""
-"This group's status is “%(status)s”; it can no longer apply for any review."
+#: reviews/types.py:73
+msgid "、"
+msgstr ", "
 
-#: reviews/types.py:95
+#: reviews/types.py:108
 #, python-format
 msgid "项目状态为「%(status)s」时只能申请：%(types)s。"
 msgstr ""
 "While the project status is “%(status)s”, only these review types can be "
 "applied for: %(types)s."
 
-#: reviews/types.py:105
+#: reviews/types.py:117
 msgid "本组还没有报名任何竞赛，不能提交竞赛类评审；请先在竞赛页报名后再提交。"
 msgstr ""
 "This group has not registered for any competition, so it cannot submit a "
@@ -3584,9 +3589,9 @@ msgid "点击下载查看全文"
 msgstr "Click to download the full text"
 
 #: templates/projects/group_detail.html:326
-#: templates/projects/group_detail.html:413
-#: templates/projects/group_detail.html:458
-#: templates/projects/group_detail.html:503
+#: templates/projects/group_detail.html:415
+#: templates/projects/group_detail.html:460
+#: templates/projects/group_detail.html:505
 msgid "下载项目资料"
 msgstr "Download materials"
 
@@ -3620,29 +3625,33 @@ msgid "轮次"
 msgstr "Round"
 
 #: templates/projects/group_detail.html:373
+msgid "待初审人给意见"
+msgstr "Awaiting the preliminary reviewer's opinion"
+
+#: templates/projects/group_detail.html:375
 msgid "评审进度"
 msgstr "Review progress"
 
-#: templates/projects/group_detail.html:375 templates/reviews/queue.html:233
+#: templates/projects/group_detail.html:377 templates/reviews/queue.html:233
 #: templates/reviews/queue.html:298
 msgid "结论"
 msgstr "Decision"
 
-#: templates/projects/group_detail.html:379
+#: templates/projects/group_detail.html:381
 msgid "方案已通过，可按此推进项目。"
 msgstr "The proposal is approved — go ahead with the project."
 
-#: templates/projects/group_detail.html:382
+#: templates/projects/group_detail.html:384
 msgid "请根据评审意见修改项目资料后重新提交。"
 msgstr "Revise the materials according to the review comments and resubmit."
 
-#: templates/projects/group_detail.html:384
+#: templates/projects/group_detail.html:386
 msgid "本轮由初审打回（没有进入评审），请根据初审意见修改项目资料后重新提交。"
 msgstr ""
 "This round was sent back at preliminary review (it never reached the "
 "reviewers); revise the materials accordingly and resubmit."
 
-#: templates/projects/group_detail.html:387
+#: templates/projects/group_detail.html:389
 #, python-format
 msgid "等待初审人给出意见；初审通过后由初审人指定 1 名评审人。"
 msgid_plural ""
@@ -3654,7 +3663,7 @@ msgstr[1] ""
 "Waiting for the preliminary reviewer's decision; once it passes, the "
 "preliminary reviewer assigns %(counter)s reviewers."
 
-#: templates/projects/group_detail.html:389
+#: templates/projects/group_detail.html:391
 #, python-format
 msgid "等待评审人提交意见；1 名评审人全部通过后方案即为通过。"
 msgid_plural "等待评审人提交意见；%(counter)s 名评审人全部通过后方案即为通过。"
@@ -3665,15 +3674,15 @@ msgstr[1] ""
 "Waiting for the reviewers to respond; the proposal is approved once all "
 "%(counter)s reviewers approve."
 
-#: templates/projects/group_detail.html:393
+#: templates/projects/group_detail.html:395
 msgid "尚未提交评审。"
 msgstr "Not submitted for review yet."
 
-#: templates/projects/group_detail.html:402
+#: templates/projects/group_detail.html:404
 msgid "一票决定"
 msgstr "One vote decides"
 
-#: templates/projects/group_detail.html:406
+#: templates/projects/group_detail.html:408
 #, python-format
 msgid ""
 "你的决定会立即敲定第 %(round)s 轮，本轮尚未提交的 1 个任务（初审／评审）会随"
@@ -3690,15 +3699,15 @@ msgstr[1] ""
 "still open this round (preliminary and review) are released right away. "
 "Download the materials first, and attach a review reply if you wish."
 
-#: templates/projects/group_detail.html:436
+#: templates/projects/group_detail.html:438
 msgid "提交超级评审"
 msgstr "Submit super review"
 
-#: templates/projects/group_detail.html:446
+#: templates/projects/group_detail.html:448
 msgid "我的初审"
 msgstr "My preliminary review"
 
-#: templates/projects/group_detail.html:451
+#: templates/projects/group_detail.html:453
 #, python-format
 msgid ""
 "你是第 %(round)s 轮的初审人：请先下载项目资料阅读， 再决定放行还是打回。通过"
@@ -3710,26 +3719,26 @@ msgstr ""
 "choose %(required)s reviewers. If you send it back, the round ends and the "
 "group can revise and resubmit."
 
-#: templates/projects/group_detail.html:474
+#: templates/projects/group_detail.html:476
 #: templates/reviews/reviewer_picker.html:15
 msgid "指定评审人"
 msgstr "Choose reviewers"
 
-#: templates/projects/group_detail.html:477
+#: templates/projects/group_detail.html:479
 #, python-format
 msgid "通过时需恰好指定 %(required)s 名评审人；打回不需要指定。"
 msgstr ""
 "Approval requires exactly %(required)s reviewers; sending it back needs none."
 
-#: templates/projects/group_detail.html:486
+#: templates/projects/group_detail.html:488
 msgid "提交初审"
 msgstr "Submit preliminary decision"
 
-#: templates/projects/group_detail.html:497 templates/reviews/queue.html:16
+#: templates/projects/group_detail.html:499 templates/reviews/queue.html:16
 msgid "我的评审"
 msgstr "My reviews"
 
-#: templates/projects/group_detail.html:501
+#: templates/projects/group_detail.html:503
 msgid ""
 "请先下载本轮项目资料，阅读后填写评审意见与决定；如有需要补充的材料，可作为评"
 "审回复一并上传。"
@@ -3737,7 +3746,7 @@ msgstr ""
 "Download this round's materials, then record your decision and comments; if "
 "you have supporting files, upload them as a review reply."
 
-#: templates/projects/group_detail.html:526
+#: templates/projects/group_detail.html:528
 msgid "完成评审"
 msgstr "Submit review"
 
@@ -3851,17 +3860,8 @@ msgid "本项目组状态为「%(status)s」"
 msgstr "This group's status is “%(status)s”"
 
 #: templates/projects/group_manage.html:68
-#, python-format
-msgid ""
-"本项目组状态为「%(status)s」：不能申请任何评审，也不能换人、换指导老师或修改"
-"项目信息，入组申请随之停止。评审记录与项目资料照常可以查看和下载。需要恢复"
-"时，请管理员在后台解除中止。"
-msgstr ""
-"This group's status is “%(status)s”: it cannot apply for any review, its "
-"members, advisors and project information can no longer be changed, and "
-"membership applications have stopped. Review records and project materials "
-"remain viewable and downloadable. To restore it, ask an administrator to "
-"resume it in the admin backend."
+msgid "本项目组状态为「%(status)s」：不能申请任何评审，也不能换人、换指导老师或修改项目信息，入组申请随之停止（已提交的待审申请不能再批准，可以拒绝）。评审记录与项目资料照常可以查看和下载。需要恢复时，请管理员在后台解除中止。"
+msgstr "This group's status is “%(status)s”: it cannot apply for any review, its members, advisors and project information can no longer be changed, and membership applications have stopped (pending ones can no longer be approved, but may be rejected). Review records and project materials remain viewable and downloadable. To restore it, ask an administrator to resume it in the admin backend."
 
 #: templates/projects/group_manage.html:103 templates/reviews/queue.html:61
 msgid "拒绝"

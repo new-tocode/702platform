@@ -11,6 +11,7 @@
 from django.urls import reverse
 
 from projects import lifecycle as project_lifecycle
+from projects.models import ProjectGroup
 
 from ..forms import SubmissionForm
 from ..models import (
@@ -23,7 +24,7 @@ from ..models import (
     ReviewTask,
     ProjectSubmission,
 )
-from ..services import ReviewError, override_review
+from ..services import ReviewError, override_review, submit_for_review
 from ..types import allowed_review_type_values, review_type_refusal
 from .base import (
     TWO_REVIEWER_TYPE,
@@ -181,6 +182,28 @@ class AllowedReviewTypeTests(ReviewTestCase):
             self._submit_directly(review_type=REVIEW_TYPE_COMPETITION_PROJECT)
 
         self.assertIn("没有报名任何竞赛", str(caught.exception))
+
+    def test_the_service_rejudges_a_group_that_was_frozen_after_it_was_fetched(self):
+        """调用方手里的组是快照：中止落在「取组」之后时，锁内重判要挡住。
+
+        这条挡住的是真实可达的交错——联系人拿着管理页点提交、管理员同时在后台中止。
+        先判后锁（锁后不重判）会让已中止的组拿到一轮「初审中」评审、给初审人发待办消息、
+        占掉「同组同时只有一个未结束轮次」的名额。
+        """
+        stale_group = ProjectGroup.objects.get(pk=self.group.pk)
+        project_lifecycle.transition(self.group, project_lifecycle.EVENT_TERMINATE)
+        self.assertEqual(stale_group.status, project_lifecycle.PENDING_START)
+
+        with self.assertRaises(ReviewError) as caught:
+            submit_for_review(
+                group=stale_group,
+                submitter=self.contact,
+                review_type=REVIEW_TYPE_INNOVATION_START,
+                message="申请立项。",
+            )
+
+        self.assertIn("已中止", str(caught.exception))
+        self.assertFalse(ProjectSubmission.objects.exists())
 
     def test_the_service_accepts_the_kickoff_type_a_pending_group_may_use(self):
         submission = self._submit_directly(review_type=REVIEW_TYPE_INNOVATION_START)

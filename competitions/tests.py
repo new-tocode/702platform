@@ -731,3 +731,165 @@ class AdminDeadlineOverrideAcceptanceTests(TestCase):
         self.assertEqual(response.status_code, 302)
         registration.refresh_from_db()
         self.assertEqual(registration.remark, "截止后改的备注。")
+
+
+class FrozenGroupRegistrationTests(TestCase):
+    """已结题／已中止的项目组：前台三个写入口都拒，后台补录不受限。"""
+
+    def setUp(self):
+        self.admin = User.objects.create_superuser(
+            username="frozen-competition-admin", password="Admin-Password-123!"
+        )
+        self.leader = User.objects.create_user(
+            username="frozen-competition-leader", password="Leader-Password-123!"
+        )
+        self.leader.must_change_password = False
+        self.leader.save(update_fields=["must_change_password"])
+        self.member = User.objects.create_user(
+            username="frozen-competition-member", password="Member-Password-123!"
+        )
+        self.member.must_change_password = False
+        self.member.save(update_fields=["must_change_password"])
+        self.group = ProjectGroup.objects.create(name="冻结报名组", leader=self.leader)
+        self.group.members.add(self.member)
+        self.competition = Competition.objects.create(
+            title="冻结测试竞赛",
+            description="用于冻结口径。",
+            deadline=timezone.now() + timedelta(days=7),
+            team_size="2-5 人",
+            is_open=True,
+            published_by=self.admin,
+        )
+
+    def _freeze(self):
+        from projects import lifecycle as project_lifecycle
+
+        project_lifecycle.transition(self.group, project_lifecycle.EVENT_TERMINATE)
+        self.group.refresh_from_db()
+
+    def _payload(self):
+        return {
+            "group": self.group.pk,
+            "members": [self.leader.pk, self.member.pk],
+            "team_leader": self.leader.pk,
+            "advisor": "张老师",
+            "remark": "冻结后尝试。",
+        }
+
+    def test_registering_a_frozen_group_is_a_business_refusal_not_a_form_error(self):
+        """新建报名入口：冻结的组不在下拉框里，表单只会报「不是有效选项」并渲染 200。
+
+        另两个入口给的都是一句话 + 302，这一入口要同形——否则同一件事三种说法。
+        """
+        self._freeze()
+        self.client.force_login(self.leader)
+
+        response = self.client.post(
+            reverse("competitions:register", args=(self.competition.pk,)),
+            self._payload(),
+            follow=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "已中止")
+        self.assertNotContains(response, "不是一个有效的选项")
+        self.assertFalse(
+            CompetitionRegistration.objects.filter(group=self.group).exists()
+        )
+
+    def test_editing_a_registration_of_a_frozen_group_is_refused(self):
+        registration = CompetitionRegistration.objects.create(
+            competition=self.competition,
+            group=self.group,
+            registered_by=self.leader,
+            team_leader=self.leader,
+        )
+        registration.members.set([self.leader])
+        self._freeze()
+        self.client.force_login(self.leader)
+
+        response = self.client.post(
+            reverse("competitions:registration_edit", args=(registration.pk,)),
+            self._payload(),
+            follow=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "已中止")
+        registration.refresh_from_db()
+        self.assertEqual(registration.advisor, "")
+
+    def test_withdrawing_a_registration_of_a_frozen_group_is_refused(self):
+        registration = CompetitionRegistration.objects.create(
+            competition=self.competition,
+            group=self.group,
+            registered_by=self.leader,
+            team_leader=self.leader,
+        )
+        self._freeze()
+        self.client.force_login(self.leader)
+
+        response = self.client.post(
+            reverse("competitions:registration_withdraw", args=(registration.pk,)),
+            follow=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "已中止")
+        self.assertTrue(CompetitionRegistration.objects.filter(pk=registration.pk).exists())
+
+    def test_the_list_page_says_why_a_frozen_group_cannot_be_changed(self):
+        registration = CompetitionRegistration.objects.create(
+            competition=self.competition,
+            group=self.group,
+            registered_by=self.leader,
+            team_leader=self.leader,
+        )
+        self._freeze()
+        self.client.force_login(self.leader)
+
+        response = self.client.get(reverse("competitions:list"))
+
+        self.assertContains(response, "无法修改")
+        self.assertNotContains(
+            response,
+            reverse("competitions:registration_edit", args=(registration.pk,)),
+        )
+
+    def test_an_unfrozen_group_can_still_register(self):
+        """对照组：不冻结时三个入口照常。"""
+        self.client.force_login(self.leader)
+
+        response = self.client.post(
+            reverse("competitions:register", args=(self.competition.pk,)),
+            self._payload(),
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(
+            CompetitionRegistration.objects.filter(group=self.group).exists()
+        )
+
+    def test_the_backend_can_still_record_a_registration_for_a_frozen_group(self):
+        """后台是冻结后唯一还能补录的入口——与截止时间同口径，是有意设计。"""
+        self._freeze()
+        self.client.force_login(self.admin)
+
+        response = self.client.post(
+            reverse("admin:competitions_competitionregistration_add"),
+            {
+                "competition": self.competition.pk,
+                "group": self.group.pk,
+                "registered_by": self.leader.pk,
+                "team_leader": self.leader.pk,
+                "members": [self.leader.pk],
+                "advisor": "",
+                "remark": "后台补录。",
+                "_save": "保存",
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(
+            CompetitionRegistration.objects.filter(group=self.group).exists()
+        )

@@ -233,6 +233,44 @@ class TerminationTests(TestCase):
         self.assertEqual(self.group.status, lifecycle.TERMINATED)
         self.assertContains(response, "已经处于")
 
+    def test_the_resume_message_names_the_status_it_restored(self):
+        """提示必须说服务返回的那一格：拿调用方手里的旧对象写，会说成「恢复为已中止」。"""
+        lifecycle.transition(self.group, lifecycle.EVENT_START)
+        terminate_group(group=self.group, actor=self.admin)
+        self.client.force_login(self.admin)
+
+        response = self.client.post(
+            reverse("admin:projects_projectgroup_resume", args=(self.group.pk,)),
+            follow=True,
+        )
+
+        self.group.refresh_from_db()
+        self.assertEqual(self.group.status, lifecycle.ACTIVE)
+        self.assertContains(response, "恢复为「进行中」")
+        self.assertNotContains(response, "恢复为「已中止」")
+
+    def test_a_view_only_admin_account_sees_no_terminate_button(self):
+        """只读账号看得到变更页却改不了：给一个点了吃 403 的按钮是骗人。"""
+        from django.contrib.auth import get_user_model
+        from django.contrib.auth.models import Permission
+
+        viewer = get_user_model().objects.create_user(
+            username="terminate-viewer", password="Password-123!", is_staff=True
+        )
+        viewer.must_change_password = False
+        viewer.user_permissions.add(
+            Permission.objects.get(codename="view_projectgroup")
+        )
+        viewer.save()
+        self.client.force_login(viewer)
+
+        response = self.client.get(
+            reverse("admin:projects_projectgroup_change", args=(self.group.pk,))
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, "中止项目")
+
     def test_a_member_without_admin_rights_cannot_terminate(self):
         self.client.force_login(self.leader)
 
@@ -508,6 +546,58 @@ class FrozenGroupTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
+
+    def test_hand_posted_manage_actions_are_refused_for_a_frozen_group(self):
+        """模板隐藏按钮只是展示：手工 POST 三个 action 都要被服务层挡下。"""
+        self._freeze(lifecycle.TERMINATED)
+        self.client.force_login(self.leader)
+
+        for action, payload in (
+            ("description", {"action": "description", "description": "偷改。"}),
+            (
+                "info",
+                {
+                    "action": "info",
+                    "college": "物理学院",
+                    "advisor_1": "王老师",
+                    "advisor_2": "",
+                    "advisor_3": "",
+                },
+            ),
+            ("transfer", {"action": "transfer", "new_contact": self.member.pk}),
+        ):
+            with self.subTest(action=action):
+                response = self.client.post(
+                    reverse("projects:group_manage", args=(self.group.pk,)),
+                    payload,
+                    follow=True,
+                )
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, "已中止")
+        self.group.refresh_from_db()
+        self.assertEqual(self.group.college, "计算机学院")
+        self.assertEqual(self.group.leader_id, self.leader.pk)
+        self.assertNotEqual(self.group.description, "偷改。")
+
+    def test_a_pending_application_can_still_be_rejected_when_frozen(self):
+        """冻结挡批准不挡拒绝：否则联系人手里会留一条永远批不了的待审记录。"""
+        apply_to_group(group=self.group, applicant=self.applicant)
+        join_request = GroupJoinRequest.objects.get(group=self.group)
+        self._freeze(lifecycle.TERMINATED)
+        self.client.force_login(self.leader)
+
+        response = self.client.post(
+            reverse(
+                "projects:group_request_decide",
+                args=(self.group.pk, join_request.pk, "reject"),
+            ),
+            follow=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        join_request.refresh_from_db()
+        self.assertEqual(join_request.status, GroupJoinRequest.REJECTED)
 
     def test_a_frozen_group_still_rejects_a_stranger(self):
         """对照组：冻结没有顺手放宽可见范围。"""
