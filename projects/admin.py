@@ -117,7 +117,11 @@ class ProjectGroupAdmin(admin.ModelAdmin):
         ] + super().get_urls()
 
     def _lifecycle_view(self, request, object_id, *, service, done):
-        """中止／解除中止的共同形状：按变更权限设防，调服务，再回到变更页。"""
+        """中止／解除中止的共同形状：按变更权限设防，调服务，再回到变更页。
+
+        提示文案用**服务返回的那一行**，不是这里取的那份：服务在组行锁内重新取组并改状态，
+        调用方手里的对象仍停在旧状态——解除中止时照着它写提示，会说成「恢复为已中止」。
+        """
         if not self.has_change_permission(request):
             raise PermissionDenied
         group = get_object_or_404(ProjectGroup, pk=object_id)
@@ -126,11 +130,11 @@ class ProjectGroupAdmin(admin.ModelAdmin):
                 reverse("admin:projects_projectgroup_change", args=(group.pk,))
             )
         try:
-            service(group=group, actor=request.user, request=request)
+            updated = service(group=group, actor=request.user, request=request)
         except GroupManagementError as exc:
             self.message_user(request, str(exc), messages.ERROR)
         else:
-            self.message_user(request, done(group), messages.SUCCESS)
+            self.message_user(request, done(updated), messages.SUCCESS)
         return redirect(
             reverse("admin:projects_projectgroup_change", args=(group.pk,))
         )

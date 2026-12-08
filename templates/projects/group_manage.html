@@ -66,7 +66,7 @@
             <div class="panel-body">
                 <p>
                     {% blocktranslate trimmed with status=group.get_status_display %}
-                        本项目组状态为「{{ status }}」：不能申请任何评审，也不能换人、换指导老师或修改项目信息，入组申请随之停止。评审记录与项目资料照常可以查看和下载。需要恢复时，请管理员在后台解除中止。
+                        本项目组状态为「{{ status }}」：不能申请任何评审，也不能换人、换指导老师或修改项目信息，入组申请随之停止（已提交的待审申请不能再批准，可以拒绝）。评审记录与项目资料照常可以查看和下载。需要恢复时，请管理员在后台解除中止。
                     {% endblocktranslate %}
                 </p>
             </div>
@@ -165,11 +165,11 @@
                             {{ description_form.description }}
                             {{ description_form.description.errors }}
                         </div>
-                        <div class="form-actions">
-                            {% if not group.is_frozen %}
+                        {% if not group.is_frozen %}
+                            <div class="form-actions">
                                 <button class="btn btn-primary" type="submit">{% translate "保存介绍" %}</button>
-                            {% endif %}
-                        </div>
+                            </div>
+                        {% endif %}
                     </form>
                 </div>
             </div>
@@ -193,11 +193,11 @@
                             </div>
                         {% endfor %}
                         <p class="help">{% translate "指导老师最多 3 位，留空表示没有这一位；保存后按填写顺序依次排列。" %}</p>
-                        <div class="form-actions">
-                            {% if not group.is_frozen %}
+                        {% if not group.is_frozen %}
+                            <div class="form-actions">
                                 <button class="btn btn-primary" type="submit">{% translate "保存学院与指导老师" %}</button>
-                            {% endif %}
-                        </div>
+                            </div>
+                        {% endif %}
                     </form>
                 </div>
             </div>
@@ -233,11 +233,11 @@
                             {% if materials_form.materials.help_text %}<p class="help">{{ materials_form.materials.help_text }}</p>{% endif %}
                             {{ materials_form.materials.errors }}
                         </div>
-                        <div class="form-actions">
-                            {% if not group.is_frozen %}
+                        {% if not group.is_frozen %}
+                            <div class="form-actions">
                                 <button class="btn btn-sm" type="submit">{% translate "上传 / 更新项目资料" %}</button>
-                            {% endif %}
-                        </div>
+                            </div>
+                        {% endif %}
                     </form>
                 </div>
             </div>

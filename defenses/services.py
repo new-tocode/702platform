@@ -85,6 +85,13 @@ def create_request(*, group, applicant, content, request=None):
 
     with transaction.atomic():
         locked_group = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        # 冻结是业务拒绝：视图已经先判过一遍并给了那句话，这里是锁内的第二道——
+        # 落在「取组」与「创建」之间的中止由它挡下。说清楚是哪一种，别一律 403。
+        if locked_group.is_frozen:
+            raise DefenseError(
+                _("该项目组状态为「%(status)s」，不能再发起线下模拟答辩申请。")
+                % {"status": locked_group.get_status_display()}
+            )
         if not can_create_request(applicant, locked_group):
             raise PermissionDenied
         recent = (

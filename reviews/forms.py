@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from . import lifecycle
 from .models import REVIEW_TYPE_CHOICES, ReviewTask
 from .services import eligible_holders
-from .types import allowed_review_types
+from .types import allowed_review_types, type_list_text
 from .validators import REPLY_HELP_TEXT, validate_reply_file
 
 
@@ -53,8 +53,7 @@ class SubmissionForm(forms.Form):
             "初审通过后需要的评审人数由类型决定：竞赛类 3 人，大创中期、结题 2 人，大创立项 1 人。"
         ) % {
             "status": group.get_status_display(),
-            # 标签是惰性译文，join 要的是 str；这里在请求里取值，语言已经定了。
-            "types": "、".join(str(label) for _value, label in allowed),
+            "types": type_list_text([value for value, _label in allowed]),
         }
 
 

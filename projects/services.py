@@ -77,16 +77,22 @@ def require_unfrozen(group, error_cls):
 
 
 def apply_to_group(*, group, applicant, message="", request=None):
-    """Create (or refresh) a pending application to join a group."""
+    """Create (or refresh) a pending application to join a group.
+
+    冻结判定落在**事务内、锁住组行之后**：调用方传进来的 ``group`` 是取组那一刻的
+    快照，管理员的中止可能正好落在「取组」与「写申请」之间——不重读就会在已中止的组上
+    建出一条永远批不了的待审申请。形状与 :func:`approve_join_request` 一致。
+    """
     if not applicant.is_authenticated:
         raise JoinRequestError(_("请先登录。"))
-    require_unfrozen(group, JoinRequestError)
     if group.members.filter(pk=applicant.pk).exists():
         raise JoinRequestError(_("你已经是该项目组成员。"))
     try:
         with transaction.atomic():
+            locked_group = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+            require_unfrozen(locked_group, JoinRequestError)
             join_request, created = GroupJoinRequest.objects.get_or_create(
-                group=group,
+                group=locked_group,
                 applicant=applicant,
                 status=GroupJoinRequest.PENDING,
                 defaults={"message": message},

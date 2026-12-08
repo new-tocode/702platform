@@ -62,6 +62,19 @@ def _labels(review_types):
     ]
 
 
+def type_list_text(review_types):
+    """把几个评审类型的名字拼成一句话里的列表，**分隔符跟着界面语言走**。
+
+    标签是惰性译文、``join`` 要的是 str，而分隔符本身也是文案：中文用顿号「、」，
+    英文用 ``", "``——写死顿号会让英文页面上出现 ``A、B、C`` 这种中文标点。
+    分隔符自己过一遍 ``gettext``，译文写在 ``.po`` 里；在函数体内取值，语言已经定了
+    （见 ``docs/术语表.md`` 的「惰性译文」）。
+    """
+    return str(_("、")).join(
+        str(label) for _value, label in _labels(review_types)
+    )
+
+
 def allowed_review_types(group):
     """这个项目组此刻能申请的评审类型：``[(取值, 标签), …]``，按 choices 的顺序。
 
@@ -95,8 +108,7 @@ def review_type_refusal(group, review_type):
             "项目状态为「%(status)s」时只能申请：%(types)s。"
         ) % {
             "status": group.get_status_display(),
-            # 标签是惰性译文，join 要的是 str；这里在请求里取值，语言已经定了。
-            "types": "、".join(str(label) for _value, label in _labels(by_status)),
+            "types": type_list_text(by_status),
         }
     if (
         review_type in COMPETITION_REVIEW_TYPES

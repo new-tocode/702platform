@@ -119,6 +119,21 @@ def competition_list(request):
     )
 
 
+def _frozen_group_in(request, form):
+    """POST 里点名的那个项目组若已冻结就返回它，否则 ``None``。
+
+    冻结的组不在表单的组下拉框里，所以按主键直接查——表单校验给不出「冻结」这个原因。
+    查不到（没选组、主键不合法、组不存在）一律返回 ``None``，交回表单按它自己的口径报错。
+    """
+    if request.method != "POST":
+        return None
+    raw = (request.POST.get("group") or "").strip()
+    if not raw.isdigit():
+        return None
+    group = ProjectGroup.objects.filter(pk=int(raw)).first()
+    return group if group is not None and group.is_frozen else None
+
+
 @login_required
 def competition_register(request, pk):
     _require_competition_manager(request)
@@ -142,6 +157,18 @@ def competition_register(request, pk):
         competition=competition,
         data=request.POST or None,
     )
+    # 冻结的组已被排除出表单的组下拉框，所以表单校验只会报「不是一个有效的选项」并把
+    # 页面重渲染成 200——而真正的原因是「这个组已经结束」。另两个入口（修改／放弃）给的
+    # 都是一句话 + 302，这一入口要同形，否则同一件事有三种说法。
+    frozen_group = _frozen_group_in(request, form)
+    if frozen_group is not None:
+        messages.error(
+            request,
+            _("该项目组状态为「%(status)s」，不能再报名或修改报名。")
+            % {"status": frozen_group.get_status_display()},
+        )
+        return redirect("competitions:list")
+
     context = {
         "competition": competition,
         "form": form,

@@ -246,15 +246,33 @@ def group_materials_update(request, pk):
 def group_submit_review(request, pk):
     from reviews.forms import SubmissionForm
     from reviews.services import ReviewError, submit_for_review
+    from reviews.types import review_type_refusal
 
     group = get_object_or_404(ProjectGroup, pk=pk)
     _require_group_manager(request, group)
 
+    # 冻结先于表单校验：冻结的组下拉框是空的，手工 POST（或浏览器里留着冻结前的页面）
+    # 会让 ChoiceField 报「不是一个有效的选项」并把内部取值 innovation_start 露给用户，
+    # 而真正的原因是「这个组已经结束」。先说清楚那一句。
+    if group.is_frozen:
+        messages.error(
+            request,
+            _("该项目组状态为「%(status)s」，不能再申请任何评审。")
+            % {"status": group.get_status_display()},
+        )
+        return redirect("projects:group_detail", pk=group.pk)
+
     form = SubmissionForm(request.POST, group=group)
     if not form.is_valid():
-        for field_errors in form.errors.values():
-            for error in field_errors:
-                messages.error(request, error)
+        # 收窄后的下拉框拒绝了此刻不能申请的类型：那句「不是一个有效的选项」同样露内部
+        # 取值、也没说清原因，所以换成 reviews.types 的那句业务话（与送审服务同一个判定）。
+        reason = review_type_refusal(group, request.POST.get("review_type", ""))
+        if reason:
+            messages.error(request, str(reason))
+        else:
+            for field_errors in form.errors.values():
+                for error in field_errors:
+                    messages.error(request, error)
         return redirect("projects:group_detail", pk=group.pk)
 
     try:

@@ -368,7 +368,9 @@
                             <div><dt>{% translate "轮次" %}</dt><dd class="mono">R{{ latest_submission.round }}</dd></div>
                             <div><dt>{% translate "评审类型" %}</dt><dd>{{ latest_submission.get_review_type_display|default:"—" }}</dd></div>
                             {% if latest_submission.is_preliminary_pending %}
-                                <div><dt>{% translate "初审" %}</dt><dd class="mono">{% translate "进行中" %}</dd></div>
+                                {# 不用「进行中」：同一页的「项目状态」已经有一个「进行中」， #}
+                                {# 两个格子显示同一个词会让人分不清哪一个说的是项目、哪一个说的是评审。 #}
+                                <div><dt>{% translate "初审" %}</dt><dd class="mono">{% translate "待初审人给意见" %}</dd></div>
                             {% else %}
                                 <div><dt>{% translate "评审进度" %}</dt><dd class="mono">{{ latest_submission.completed_count }} / {{ latest_submission.required_reviewers }}</dd></div>
                             {% endif %}

@@ -91,11 +91,6 @@ def submit_for_review(*, group, submitter, review_type, message="", request=None
     """
     if review_type not in REVIEWER_QUOTA:
         raise ReviewError(_("请选择评审类型。"))
-    # 「这个组此刻能不能申请这一类」只有一处判定（reviews.types）：状态是否冻结、
-    # 状态与类型配不配、竞赛类有没有报名，三种拒绝各有各的话。
-    reason = review_type_refusal(group, review_type)
-    if reason:
-        raise ReviewError(reason)
     if not group.materials:
         raise ReviewError(_("请先上传项目资料，再提交审核。"))
 
@@ -103,7 +98,13 @@ def submit_for_review(*, group, submitter, review_type, message="", request=None
         # Lock the group: without it, two submissions for the same group could
         # both pass the open-round check below and both compute the same next
         # round number, colliding on the (group, round) constraint.
-        ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        locked_group = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        # 「这个组此刻能不能申请这一类」只有一处判定（reviews.types），但必须在**锁内**
+        # 对锁住的那一行判：调用方传进来的 group 是锁之前取的，管理员的中止可能正好落在
+        # 「取组」与「开轮」之间——锁后不重判就等于给已中止／已结题的组开出一轮评审。
+        reason = review_type_refusal(locked_group, review_type)
+        if reason:
+            raise ReviewError(reason)
         open_round = (
             group.submissions.filter(status__in=ProjectSubmission.OPEN_STATUSES)
             .order_by("round")
