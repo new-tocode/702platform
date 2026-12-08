@@ -307,6 +307,15 @@ def group_apply(request, pk):
     if group.members.filter(pk=request.user.pk).exists():
         messages.info(request, _("你已经是该项目组成员。"))
         return redirect("projects:group_list")
+    # 冻结的组不发申请表：服务层只在 POST 时拒，GET 给一张注定被拒的表单就是让人白填。
+    # 与列表卡片上的「不再接受新成员」同一句话，两处口径一致。
+    if group.is_frozen:
+        messages.error(
+            request,
+            _("该项目组状态为「%(status)s」，不再接受新成员。")
+            % {"status": group.get_status_display()},
+        )
+        return redirect("projects:group_list")
 
     form = GroupJoinRequestForm(request.POST or None)
     if request.method == "POST" and form.is_valid():

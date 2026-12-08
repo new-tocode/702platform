@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 702platform\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:13+0800\n"
+"POT-Creation-Date: 2026-12-08 15:36+0800\n"
 "PO-Revision-Date: 2026-09-19 18:39\n"
 "Last-Translator: 702platform\n"
 "Language-Team: 702platform\n"
@@ -245,8 +245,8 @@ msgstr[1] ""
 "%(count)s more images were not added because the gallery is full (using "
 "%(used)s / %(limit)s MB): %(names)s"
 
-#: accounts/views.py:381 accounts/views.py:402 projects/views.py:403
-#: projects/views.py:523
+#: accounts/views.py:381 accounts/views.py:402 projects/views.py:412
+#: projects/views.py:532
 msgid "未知操作"
 msgstr "Unknown action"
 
@@ -343,8 +343,11 @@ msgstr ""
 
 #: competitions/forms.py:103 competitions/views.py:219
 #: competitions/views.py:281
+#, python-format
 msgid "该项目组状态为「%(status)s」，不能再报名或修改报名。"
-msgstr "This group's status is “%(status)s”; it can no longer register or change a registration."
+msgstr ""
+"This group's status is “%(status)s”; it can no longer register or change a "
+"registration."
 
 #: competitions/forms.py:107
 msgid "你无权为这个项目组登记报名。"
@@ -760,8 +763,10 @@ msgid "评论不能超过 %(limit)s 字。"
 msgstr "A comment cannot exceed %(limit)s characters."
 
 #: defenses/views.py:113
+#, python-format
 msgid "该项目组状态为「%(status)s」，不能再发起线下模拟答辩申请。"
-msgstr "This group's status is “%(status)s”; it can no longer request a mock defense."
+msgstr ""
+"This group's status is “%(status)s”; it can no longer request a mock defense."
 
 #: defenses/views.py:132
 msgid "已提交线下模拟答辩申请，可在「线下答辩」中查看并讨论。"
@@ -1324,8 +1329,11 @@ msgid "指导老师最多 %(max)s 位。"
 msgstr "A group can have at most %(max)s advisors."
 
 #: projects/services.py:74
+#, python-format
 msgid "该项目组状态为「%(status)s」，不能再修改成员、指导老师与项目信息。"
-msgstr "This group's status is “%(status)s”; its members, advisors and project information can no longer be changed."
+msgstr ""
+"This group's status is “%(status)s”; its members, advisors and project "
+"information can no longer be changed."
 
 #: projects/services.py:82 projects/services.py:183
 msgid "请先登录。"
@@ -1385,14 +1393,18 @@ msgstr "Materials uploaded/updated."
 msgid "该项目组尚未上传项目资料。"
 msgstr "This project group has not uploaded its materials yet."
 
-#: projects/views.py:325
+#: projects/views.py:315
+msgid "该项目组状态为「%(status)s」，不再接受新成员。"
+msgstr "This group's status is “%(status)s”; it no longer accepts new members."
+
+#: projects/views.py:334
 #, python-format
 msgid "已提交加入「%(name)s」的申请，请等待联系人审核。"
 msgstr ""
 "Application to join “%(name)s” submitted; please wait for the contact to "
 "review it."
 
-#: projects/views.py:360
+#: projects/views.py:369
 msgid ""
 "已提交创建项目组的申请，等待管理员审核；任一管理员同意后项目组即刻建立，你成"
 "为项目组联系人。"
@@ -1401,39 +1413,39 @@ msgstr ""
 "will review it; the group is created as soon as one approves, and you become "
 "its contact."
 
-#: projects/views.py:392
+#: projects/views.py:401
 #, python-format
 msgid "已通过创建申请，项目组「%(name)s」已建立并出现在项目组列表中。"
 msgstr ""
 "Creation approved: project group “%(name)s” has been created and now appears "
 "in the group list."
 
-#: projects/views.py:401
+#: projects/views.py:410
 #, python-format
 msgid "已拒绝创建「%(name)s」的申请。"
 msgstr "The application to create “%(name)s” was rejected."
 
-#: projects/views.py:440
+#: projects/views.py:449
 msgid "学院与指导老师已更新。"
 msgstr "College and advisors updated."
 
-#: projects/views.py:455
+#: projects/views.py:464
 msgid "项目组介绍已更新。"
 msgstr "Group description updated."
 
-#: projects/views.py:470
+#: projects/views.py:479
 msgid "已转让项目组联系人。"
 msgstr "Group contact transferred."
 
-#: projects/views.py:514
+#: projects/views.py:523
 msgid "已通过该入组申请。"
 msgstr "The join application was approved."
 
-#: projects/views.py:521
+#: projects/views.py:530
 msgid "已拒绝该入组申请。"
 msgstr "The join application was rejected."
 
-#: projects/views.py:543
+#: projects/views.py:552
 #, python-format
 msgid "已将 %(name)s 移出项目组。"
 msgstr "%(name)s has been removed from the project group."
@@ -1807,8 +1819,10 @@ msgstr ""
 "reassigned before closing this switch."
 
 #: reviews/types.py:89
+#, python-format
 msgid "该项目组状态为「%(status)s」，不能再申请任何评审。"
-msgstr "This group's status is “%(status)s”; it can no longer apply for any review."
+msgstr ""
+"This group's status is “%(status)s”; it can no longer apply for any review."
 
 #: reviews/types.py:95
 #, python-format
@@ -2320,6 +2334,7 @@ msgid "操作"
 msgstr "Action"
 
 #: templates/competitions/list.html:76
+#, python-format
 msgid "项目组状态为「%(status)s」，无法修改"
 msgstr "Group status is “%(status)s”; cannot be changed"
 
@@ -3463,8 +3478,15 @@ msgid "项目组信息"
 msgstr "Group details"
 
 #: templates/projects/group_detail.html:75
-msgid "本项目组状态为「%(status)s」：不再接受新成员，不能换人、换指导老师或修改项目信息，也不能申请任何评审。评审记录与项目资料照常可以查看和下载。"
-msgstr "This group's status is “%(status)s”: it no longer accepts new members, its members, advisors and project information can no longer be changed, and it cannot apply for any review. Review records and project materials remain viewable and downloadable."
+#, python-format
+msgid ""
+"本项目组状态为「%(status)s」：不再接受新成员，不能换人、换指导老师或修改项目"
+"信息，也不能申请任何评审。评审记录与项目资料照常可以查看和下载。"
+msgstr ""
+"This group's status is “%(status)s”: it no longer accepts new members, its "
+"members, advisors and project information can no longer be changed, and it "
+"cannot apply for any review. Review records and project materials remain "
+"viewable and downloadable."
 
 #: templates/projects/group_detail.html:90
 msgid ""
@@ -3824,12 +3846,22 @@ msgid "当前轮次"
 msgstr "Current round"
 
 #: templates/projects/group_manage.html:63
+#, python-format
 msgid "本项目组状态为「%(status)s」"
 msgstr "This group's status is “%(status)s”"
 
 #: templates/projects/group_manage.html:68
-msgid "本项目组状态为「%(status)s」：不能申请任何评审，也不能换人、换指导老师或修改项目信息，入组申请随之停止。评审记录与项目资料照常可以查看和下载。需要恢复时，请管理员在后台解除中止。"
-msgstr "This group's status is “%(status)s”: it cannot apply for any review, its members, advisors and project information can no longer be changed, and membership applications have stopped. Review records and project materials remain viewable and downloadable. To restore it, ask an administrator to resume it in the admin backend."
+#, python-format
+msgid ""
+"本项目组状态为「%(status)s」：不能申请任何评审，也不能换人、换指导老师或修改"
+"项目信息，入组申请随之停止。评审记录与项目资料照常可以查看和下载。需要恢复"
+"时，请管理员在后台解除中止。"
+msgstr ""
+"This group's status is “%(status)s”: it cannot apply for any review, its "
+"members, advisors and project information can no longer be changed, and "
+"membership applications have stopped. Review records and project materials "
+"remain viewable and downloadable. To restore it, ask an administrator to "
+"resume it in the admin backend."
 
 #: templates/projects/group_manage.html:103 templates/reviews/queue.html:61
 msgid "拒绝"
@@ -3891,8 +3923,10 @@ msgid "本轮未结束"
 msgstr "Round in progress"
 
 #: templates/projects/group_manage.html:257
+#, python-format
 msgid "本项目组状态为「%(status)s」，不能再申请任何评审。"
-msgstr "This group's status is “%(status)s”; it can no longer apply for any review."
+msgstr ""
+"This group's status is “%(status)s”; it can no longer apply for any review."
 
 #: templates/projects/group_manage.html:264
 #, python-format

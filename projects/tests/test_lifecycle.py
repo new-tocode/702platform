@@ -422,6 +422,31 @@ class FrozenGroupTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertFalse(GroupJoinRequest.objects.filter(group=self.group).exists())
 
+    def test_the_apply_page_hands_out_no_form_for_a_frozen_group(self):
+        """GET 也不能给一张注定被拒的表单：服务层只在 POST 时拒，页面这一层要自己挡。"""
+        self._freeze(lifecycle.TERMINATED)
+        self.client.force_login(self.applicant)
+
+        response = self.client.get(
+            reverse("projects:group_apply", args=(self.group.pk,)),
+            follow=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'name="message"')
+        self.assertContains(response, "不再接受新成员")
+
+    def test_an_unfrozen_group_still_hands_out_the_apply_form(self):
+        """对照组：没冻结时申请表照常给。"""
+        self.client.force_login(self.applicant)
+
+        response = self.client.get(
+            reverse("projects:group_apply", args=(self.group.pk,))
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="message"')
+
     def test_the_manage_page_hides_every_write_button_when_frozen(self):
         self._freeze(lifecycle.TERMINATED)
         self.client.force_login(self.leader)
