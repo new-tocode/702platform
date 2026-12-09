@@ -533,7 +533,7 @@ class FrozenGroupTests(TestCase):
             response, reverse("projects:group_apply", args=(self.group.pk,))
         )
 
-    def test_the_detail_page_says_why_the_group_is_read_only(self):
+    def test_the_detail_page_is_read_only_for_a_frozen_group(self):
         self._freeze(lifecycle.TERMINATED)
         self.client.force_login(self.leader)
 
@@ -541,7 +541,7 @@ class FrozenGroupTests(TestCase):
             reverse("projects:group_detail", args=(self.group.pk,))
         )
 
-        self.assertContains(response, "不再接受新成员")
+        self.assertNotContains(response, "不再接受新成员")
         self.assertContains(response, "已中止")
 
     def test_a_frozen_group_still_serves_its_materials(self):

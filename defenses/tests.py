@@ -119,7 +119,6 @@ class DefenseRequestCreateTests(DefenseTestBase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, reverse("defenses:detail", args=(existing.pk,)))
-        self.assertContains(response, "本组的线下模拟答辩申请都在这里")
         self.assertNotContains(
             response,
             reverse("defenses:request_create", args=(self.group.pk,)),
@@ -138,8 +137,6 @@ class DefenseRequestCreateTests(DefenseTestBase):
             response,
             reverse("defenses:request_create", args=(self.group.pk,)),
         )
-        self.assertNotContains(response, "需要线下模拟答辩时在这里发起申请")
-        self.assertNotContains(response, "本组的线下模拟答辩申请都在这里")
 
     def test_contact_can_open_the_form_and_see_the_time_and_place_hint(self):
         self._login(self.contact)
@@ -870,7 +867,6 @@ class DefenseCloseTests(DefenseTestBase):
         self.assertIsNone(response.context["edit_form"])
         self.assertIsNone(response.context["comment_form"])
         self.assertFalse(response.context["can_close"])
-        self.assertContains(response, "不能再修改或评论")
 
 
 class DefenseAdminTests(DefenseTestBase):

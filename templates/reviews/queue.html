@@ -14,11 +14,6 @@
         <div class="head-row">
             <div>
                 <h1>{% translate "我的评审" %}</h1>
-                <div class="sub">
-                    {% translate "初审或审阅分配给你的项目资料并给出意见；初审人、评审人与超级评审对项目组一律匿名。" %}
-                    {% if create_requests %}{% translate "项目组创建申请由全体管理员在这里共同处理，任一人同意即通过。" %}{% endif %}
-                    {% if open_rounds %}{% translate "作为超级评审，你还可以看到全部进行中的评审，并对其直接通过或打回。" %}{% endif %}
-                </div>
             </div>
             <div class="head-actions">
                 <a class="btn" href="{% url 'defenses:schedule' %}">{% translate "线下答辩" %}</a>
@@ -33,7 +28,6 @@
                 <span class="count">{{ create_requests|length }} pending</span>
             </div>
             <div class="panel-body">
-                <p class="help">{% translate "任何成员都可以申请创建项目组，申请人为项目组联系人。任一位管理员同意即视为审核通过并即刻建组，其他管理员的这条待办随之消失；拒绝后申请人可修改重交。" %}</p>
                 <div class="queue">
                     {% for item in create_requests %}
                         <div class="qitem">

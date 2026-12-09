@@ -14,7 +14,6 @@
         <div class="head-row">
             <div>
                 <h1>{% translate "竞赛信息" %}</h1>
-                <div class="sub">{% translate "所有成员均可查看各场竞赛的已报名项目组；仅项目组联系人可为自己的项目组报名。" %}</div>
             </div>
         </div>
     </div>
@@ -83,9 +82,9 @@
                                                         </form>
                                                     </div>
                                                 {% elif row.competition.is_open %}
-                                                    <span class="muted">{% translate "已截止，无法修改" %}</span>
+                                                    <span class="muted">{% translate "已截止。" %}</span>
                                                 {% else %}
-                                                    <span class="muted">{% translate "报名未开放，无法修改" %}</span>
+                                                    <span class="muted">{% translate "报名未开放。" %}</span>
                                                 {% endif %}
                                             {% else %}
                                                 <span class="muted">—</span>
@@ -103,7 +102,7 @@
                         {% if can_manage_competitions %}
                             <a class="btn btn-primary btn-sm" href="{% url 'competitions:register' row.competition.pk %}">{% translate "为项目组登记报名" %}</a>
                         {% else %}
-                            <span class="muted">{% translate "报名开放中，仅项目组联系人可报名。" %}</span>
+                            <span class="muted">{% translate "可报名。" %}</span>
                         {% endif %}
                     {% elif row.competition.is_open %}
                         <span class="muted">{% translate "报名已截止。" %}</span>

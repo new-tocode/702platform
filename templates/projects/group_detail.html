@@ -69,14 +69,6 @@
                         <div><dt>{% translate "学院" %}</dt><dd>{{ group.college|default:"—" }}</dd></div>
                         <div><dt>{% translate "指导老师" %}</dt><dd>{{ group.advisor_names|default:"—" }}</dd></div>
                     </dl>
-                    {# 已结题与已中止对组内业务是同一件事：这一段结束了，读得到、改不了。 #}
-                    {% if group.is_frozen %}
-                        <p class="help">
-                            {% blocktranslate trimmed with status=group.get_status_display %}
-                                本项目组状态为「{{ status }}」：不再接受新成员，不能换人、换指导老师或修改项目信息，也不能申请任何评审。评审记录与项目资料照常可以查看和下载。
-                            {% endblocktranslate %}
-                        </p>
-                    {% endif %}
                 </div>
             </div>
 
@@ -86,11 +78,6 @@
                     <span class="count">{{ defense_requests|length }} requests</span>
                 </div>
                 <div class="panel-body">
-                    {% if can_manage %}
-                        <p class="help">{% translate "需要线下模拟答辩时在这里发起申请，写明时间和地点。排期与讨论在「线下答辩」中，申请人可以随时修改正文，直到申请被关闭。" %}</p>
-                    {% else %}
-                        <p class="help">{% translate "本组的线下模拟答辩申请都在这里；打开详情可查看安排与讨论。" %}</p>
-                    {% endif %}
                     {% if defense_requests %}
                         <div class="queue">
                             {% for item in defense_requests %}
@@ -354,7 +341,6 @@
                                 </div>
                             </div>
                         {% empty %}
-                            <div class="empty">{% translate "评审通过后，评审人上传的评审回复会归档到这里。" %}</div>
                         {% endfor %}
                     </div>
                 </div>
@@ -449,13 +435,6 @@
                         <span class="chip chip-warn">{% translate "待处理" %}</span>
                     </div>
                     <div class="panel-body">
-                        <p class="muted">
-                            {% blocktranslate trimmed with round=latest_submission.round required=latest_submission.required_reviewers %}
-                                你是第 {{ round }} 轮的初审人：请先下载项目资料阅读，
-                                再决定放行还是打回。通过前请先指定 {{ required }} 名评审人；
-                                打回则本轮直接结束，项目组修改后可重新提交。
-                            {% endblocktranslate %}
-                        </p>
                         <div class="btn-row">
                             <a class="btn btn-sm" href="{% url 'projects:group_materials_download' group.pk %}">{% translate "下载项目资料" %}</a>
                         </div>
@@ -466,7 +445,6 @@
                             <div class="field">
                                 <span class="field-label">{{ preliminary_form.decision.label }}</span>
                                 <div class="radiogroup">{{ preliminary_form.decision }}</div>
-                                {% if preliminary_form.decision.help_text %}<p class="help">{{ preliminary_form.decision.help_text }}</p>{% endif %}
                                 {{ preliminary_form.decision.errors }}
                             </div>
                             <div class="field">
@@ -476,12 +454,10 @@
                                         {% translate "指定评审人" %} <span class="mono" data-reviewer-count data-required="{{ latest_submission.required_reviewers }}"></span>
                                     </button>
                                 </div>
-                                <p class="help">{% blocktranslate with required=latest_submission.required_reviewers %}通过时需恰好指定 {{ required }} 名评审人；打回不需要指定。{% endblocktranslate %}</p>
                             </div>
                             <div class="field">
                                 <label for="{{ preliminary_form.comment.id_for_label }}">{{ preliminary_form.comment.label }}</label>
                                 {{ preliminary_form.comment }}
-                                {% if preliminary_form.comment.help_text %}<p class="help">{{ preliminary_form.comment.help_text }}</p>{% endif %}
                                 {{ preliminary_form.comment.errors }}
                             </div>
                             <div class="form-actions">
@@ -500,7 +476,6 @@
                         <span class="chip chip-warn">{% translate "待处理" %}</span>
                     </div>
                     <div class="panel-body">
-                        <p class="muted">{% translate "请先下载本轮项目资料，阅读后填写评审意见与决定；如有需要补充的材料，可作为评审回复一并上传。" %}</p>
                         <div class="btn-row">
                             <a class="btn btn-sm" href="{% url 'projects:group_materials_download' group.pk %}">{% translate "下载项目资料" %}</a>
                         </div>

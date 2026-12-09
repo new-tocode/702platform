@@ -18,7 +18,7 @@
         <div class="head-row">
             <div>
                 <h1>{% translate "添加获奖记录" %}</h1>
-                <div class="sub">{% translate "奖项、赛事、年份、层级、级别写法与获奖人必填；指导老师与两类图片可稍后补充。提交后立即显示在历年获奖页面上。" %}</div>
+                <div class="sub">{% translate "添加后可联系管理员修改" %}</div>
             </div>
         </div>
     </div>
@@ -31,7 +31,7 @@
                 <div class="field">
                     <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
                     {{ form.title }}
-                    <p class="help">{% translate "如「数学建模一等奖」，写清奖名与名次。" %}</p>
+                    <p class="help">{% translate "须包括比赛名称、获奖层级及获奖等级" %}</p>
                     {{ form.title.errors }}
                 </div>
                 <div class="field">
@@ -55,13 +55,13 @@
                 <div class="field">
                     <label for="{{ form.level.id_for_label }}">{{ form.level.label }}</label>
                     {{ form.level }}
-                    <p class="help">{% translate "照证书上写，如「省一等奖」「东北赛区一等奖」。这一栏只作展示，不参与判重。" %}</p>
+                    <p class="help">{% translate "照证书上写，如「省一等奖」「东北赛区一等奖」。" %}</p>
                     {{ form.level.errors }}
                 </div>
                 <div class="field">
                     <label for="{{ form.winners.id_for_label }}">{{ form.winners.label }}</label>
                     {{ form.winners }}
-                    <p class="help">{% translate "多位获奖人用顿号分隔；这里填的名字，就是「我的获奖」按姓名搜索时匹配的名字。" %}</p>
+                    <p class="help">{% translate "多位获奖人用逗号分隔，与证书顺序保持一致。" %}</p>
                     {{ form.winners.errors }}
                 </div>
                 <div class="field">

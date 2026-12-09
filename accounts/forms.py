@@ -139,6 +139,8 @@ class ProfileForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # 前台不显示特长字段的填写说明；模型上的 help_text 仍留给后台。
+        self.fields["specialty"].help_text = ""
         if self.instance.pk:
             self.initial["email"] = self.instance.user.email
 

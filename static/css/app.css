@@ -829,7 +829,6 @@ td .empty, .panel-body.tight .empty {
   letter-spacing: 0.18em; color: var(--accent);
 }
 .achievement-card h2 { margin: 14px 0 8px; font-size: 23px; color: var(--ink); }
-.achievement-card p { max-width: 26ch; color: var(--ink-2); font-size: 13px; }
 .achievement-meta {
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   margin-top: auto; padding-top: 18px;
@@ -857,7 +856,6 @@ td .empty, .panel-body.tight .empty {
   padding: 16px 18px;
   border: 1px dashed var(--line-2); background: var(--surface-2);
 }
-.achievement-foot p { margin: 4px 0 0; color: var(--ink-2); font-size: 12px; }
 .achievement-foot .mono { color: var(--ink-3); }
 .achievement-link {
   color: var(--blue); text-decoration: underline; text-underline-offset: 2px;

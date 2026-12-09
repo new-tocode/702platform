@@ -489,8 +489,8 @@ class CompetitionAcceptanceTests(TestCase):
 
         response = self.client.get(reverse("competitions:list"))
 
-        self.assertContains(response, "报名未开放，无法修改")
-        self.assertNotContains(response, "已截止，无法修改")
+        self.assertContains(response, "报名未开放。")
+        self.assertNotContains(response, "已截止。")
         self.assertNotContains(
             response,
             reverse("competitions:registration_edit", args=(registration.pk,)),
@@ -586,7 +586,7 @@ class RegistrationDeadlineAcceptanceTests(TestCase):
         """
         response = self.client.get(reverse("competitions:list"))
 
-        self.assertContains(response, "已截止，无法修改")
+        self.assertContains(response, "已截止。")
         self.assertNotContains(
             response,
             reverse("competitions:registration_edit", args=(self.registration.pk,)),

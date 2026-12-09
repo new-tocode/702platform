@@ -45,7 +45,6 @@
                 <div class="field">
                     <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
                     {{ form.description }}
-                    <p class="help">{% translate "介绍项目组的研究方向、目标或现有成员，供管理员审核时参考。" %}</p>
                     {{ form.description.errors }}
                 </div>
                 <div class="field">
@@ -68,7 +67,7 @@
                     {{ form.advisor_3 }}
                     {{ form.advisor_3.errors }}
                 </div>
-                <p class="help">{% translate "指导老师最多 3 位，留空表示没有这一位；审核通过后也可以在项目组管理页补充。" %}</p>
+                <p class="help">{% translate "最多3位，可留空。" %}</p>
                 <div class="form-actions">
                     <button class="btn btn-primary" type="submit">{% translate "提交申请" %}</button>
                     <a class="btn" href="{% url 'projects:group_list' %}">{% translate "返回项目组列表" %}</a>

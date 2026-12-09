@@ -14,9 +14,7 @@ from core.uploads import validate_archive_upload
 MATERIALS_MAX_BYTES = 500 * 1024 * 1024
 
 #: 项目资料的说明文案：模型字段与上传表单共用，改格式或上限时两处一起跟着变。
-MATERIALS_HELP_TEXT = _(
-    "支持 zip、7z、tgz、tar.gz；由项目组联系人维护，用于提交同行评审。"
-)
+MATERIALS_HELP_TEXT = _("仅支持 zip、7z、tgz、tar.gz。")
 
 
 def validate_materials_file(uploaded_file):

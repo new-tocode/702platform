@@ -84,7 +84,6 @@
                                 <label for="{{ edit_form.content.id_for_label }}">{{ edit_form.content.label }}</label>
                                 {{ edit_form.content }}
                                 {% if edit_form.content.help_text %}<p class="help">{{ edit_form.content.help_text }}</p>{% endif %}
-                                <p class="help">{% translate "保存后会自动在讨论里留下一条「申请者修改了答辩申请」。" %}</p>
                                 {{ edit_form.content.errors }}
                             </div>
                             <div class="form-actions">
@@ -127,11 +126,9 @@
                             {% csrf_token %}
                             <label class="visually-hidden" for="{{ comment_form.body.id_for_label }}">{{ comment_form.body.label }}</label>
                             {{ comment_form.body }}
-                            <p class="help">{% translate "可以讨论时间、地点，或说明自己能不能到场。评论发表后不能修改。" %}</p>
                             <button class="btn btn-primary btn-sm" type="submit">{% translate "发表评论" %}</button>
                         </form>
                     {% elif defense_request.is_closed %}
-                        <p class="help">{% translate "该申请已确定，正文与讨论都已归档，不能再修改或评论。" %}</p>
                     {% else %}
                         <p class="help">{% translate "只有发起项目组的成员、申请人、管理员与持有评审资格的成员可以发表评论。" %}</p>
                     {% endif %}
@@ -164,18 +161,10 @@
                 <div class="panel">
                     <div class="panel-head"><h2>{% translate "关闭申请" %}</h2></div>
                     <div class="panel-body">
-                        <p class="help">{% translate "关闭后申请进入「已确定」，正文与讨论都不能再修改。关闭前请确认时间与地点已经谈妥。" %}</p>
                         <form method="post" action="{% url 'defenses:request_close' defense_request.pk %}" data-confirm="{% translate '关闭后正文与讨论都不能再修改，确定关闭吗？' %}">
                             {% csrf_token %}
                             <button class="btn btn-danger" type="submit">{% translate "关闭申请" %}</button>
                         </form>
-                    </div>
-                </div>
-            {% elif defense_request.is_closed %}
-                <div class="panel">
-                    <div class="panel-head"><h2>{% translate "已归档" %}</h2></div>
-                    <div class="panel-body">
-                        <p class="help">{% translate "这条申请已经确定，正文与讨论保留作记录。需要新的安排时，请让项目组联系人重新发起一条申请。" %}</p>
                     </div>
                 </div>
             {% endif %}

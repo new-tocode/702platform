@@ -13,7 +13,6 @@
 <dialog class="reviewer-picker" data-reviewer-dialog aria-labelledby="reviewer-picker-title">
     <div class="reviewer-picker-body">
         <h2 id="reviewer-picker-title">{% translate "指定评审人" %}</h2>
-        <p class="help">{% translate "通过初审后，由你指定的评审人接手本轮。列表只含当前可接手的人；「已有进行中的评审任务」不影响指定，只是提示他们手上还有活。" %}</p>
         <p class="help" data-reviewer-hint
            data-limit-text="{% blocktranslate with required=latest_submission.required_reviewers %}最多选择 {{ required }} 名评审人{% endblocktranslate %}"></p>
         <div class="reviewer-options">

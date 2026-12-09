@@ -16,14 +16,6 @@
         <div class="head-row">
             <div>
                 <h1>{% blocktranslate with name=group.name %}管理「{{ name }}」{% endblocktranslate %}</h1>
-                <div class="sub">
-                    {% blocktranslate trimmed with contact=group.leader.profile.full_name|default:group.leader.username count counter=members|length %}
-                        项目组联系人 {{ contact }} · 成员 1 人
-                    {% plural %}
-                        项目组联系人 {{ contact }} · 成员 {{ counter }} 人
-                    {% endblocktranslate %}
-                    {% if latest_submission %} · {% blocktranslate with round=latest_submission.round status=latest_submission.get_status_display %}第 {{ round }} 轮 {{ status }}{% endblocktranslate %}{% endif %}
-                </div>
             </div>
             <div class="head-actions">
                 <a class="btn" href="{% url 'projects:group_detail' group.pk %}">{% translate "查看项目组详情" %}</a>
@@ -192,7 +184,6 @@
                                 {{ field.errors }}
                             </div>
                         {% endfor %}
-                        <p class="help">{% translate "指导老师最多 3 位，留空表示没有这一位；保存后按填写顺序依次排列。" %}</p>
                         {% if not group.is_frozen %}
                             <div class="form-actions">
                                 <button class="btn btn-primary" type="submit">{% translate "保存学院与指导老师" %}</button>
@@ -259,40 +250,17 @@
                             {% endblocktranslate %}
                         </p>
                     {% elif latest_submission.is_open %}
-                        <p class="help">
-                            {% if latest_submission.is_preliminary_pending %}
-                                {% blocktranslate trimmed with round=latest_submission.round required=latest_submission.required_reviewers %}
-                                    第 {{ round }} 轮送审正在初审中，等待初审人给出意见；
-                                    初审通过后由初审人指定 {{ required }} 名评审人，
-                                    初审打回则本轮直接结束。
-                                {% endblocktranslate %}
-                            {% else %}
-                                {% blocktranslate trimmed with round=latest_submission.round done=latest_submission.completed_count required=latest_submission.required_reviewers %}
-                                    第 {{ round }} 轮评审尚未结束
-                                    （已审结 {{ done }} / {{ required }}），
-                                    需等本轮出结论后才能提交下一轮。
-                                {% endblocktranslate %}
-                            {% endif %}
-                            {% translate "同一条送审不会被重复提交。" %}
-                        </p>
                     {% else %}
                         <form method="post" action="{% url 'projects:group_submit_review' group.pk %}">
                             {% csrf_token %}
                             <div class="field">
                                 <label for="{{ submit_form.review_type.id_for_label }}">{{ submit_form.review_type.label }}</label>
                                 {{ submit_form.review_type }}
-                                {% if submit_form.review_type.help_text %}<p class="help">{{ submit_form.review_type.help_text }}</p>{% endif %}
                                 {{ submit_form.review_type.errors }}
                             </div>
                             <div class="field">
                                 <label for="{{ submit_form.message.id_for_label }}">{{ submit_form.message.label }}</label>
                                 {{ submit_form.message }}
-                                <p class="help">
-                                    {% translate "提交后先由 1 名初审人初审，通过后才由初审人按所选类型指定评审人；全部评审人通过后，本项目组方案即通过。" %}
-                                    {% translate "可申请的评审类型由项目状态与是否报名竞赛共同决定；竞赛类送审要求本项目组已在竞赛页报名至少一项竞赛。" %}
-                                    {% translate "初审人与评审人姓名只对本轮提交人可见；超级评审对项目组匿名。提交人可直接私信初审人或评审人。" %}
-                                    {% translate "评审人可另附评审回复。" %}
-                                </p>
                                 {{ submit_form.message.errors }}
                             </div>
                             <div class="form-actions">
@@ -309,14 +277,12 @@
                     {% if group.is_frozen %}
                         <p class="muted">{% translate "本项目组已冻结，不能转让联系人。" %}</p>
                     {% elif transfer_form.fields.new_contact.queryset %}
-                        <p class="muted">{% translate "转让后你仍是本项目组的普通成员。" %}</p>
                         <form method="post">
                             {% csrf_token %}
                             <input type="hidden" name="action" value="transfer">
                             <div class="field">
                                 <label for="{{ transfer_form.new_contact.id_for_label }}">{{ transfer_form.new_contact.label }}</label>
                                 {{ transfer_form.new_contact }}
-                                {% if transfer_form.new_contact.help_text %}<p class="help">{{ transfer_form.new_contact.help_text }}</p>{% endif %}
                                 {{ transfer_form.new_contact.errors }}
                             </div>
                             <div class="form-actions">

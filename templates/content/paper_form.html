@@ -18,7 +18,7 @@
         <div class="head-row">
             <div>
                 <h1>{% translate "添加论文" %}</h1>
-                <div class="sub">{% translate "题目、作者、期刊或会议、年份与论文类型必填；收录情况、说明、原文链接与摘要可稍后补充。提交后立即显示在学术论文页面上。" %}</div>
+                <div class="sub">{% translate "添加后可联系管理员修改" %}</div>
             </div>
         </div>
     </div>
@@ -36,7 +36,7 @@
                 <div class="field">
                     <label for="{{ form.authors.id_for_label }}">{{ form.authors.label }}</label>
                     {{ form.authors }}
-                    <p class="help">{% translate "多位作者用顿号分隔；顺序照论文上的署名。" %}</p>
+                    <p class="help">{% translate "多位作者用逗号分隔，与论文中的顺序保持一致。" %}</p>
                     {{ form.authors.errors }}
                 </div>
                 <div class="field">
@@ -60,7 +60,7 @@
                 <div class="field">
                     <label for="{{ form.indexing.id_for_label }}">{{ form.indexing.label }}</label>
                     {{ form.indexing }}
-                    <p class="help">{% translate "不确定就留空，不必为了填满而选「未收录」。" %}</p>
+                    <p class="help">{% translate "不确定可留空。" %}</p>
                     {{ form.indexing.errors }}
                 </div>
                 <div class="field">
@@ -77,7 +77,7 @@
                 <div class="field">
                     <label for="{{ form.abstract.id_for_label }}">{{ form.abstract.label }}</label>
                     {{ form.abstract }}
-                    <p class="help">{% translate "支持 Markdown。摘要会显示在论文列表里。" %}</p>
+                    <p class="help">{% translate "支持 Markdown。" %}</p>
                     {{ form.abstract.errors }}
                 </div>
                 <div class="form-actions">

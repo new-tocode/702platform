@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 702platform\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 20:06+0800\n"
+"POT-Creation-Date: 2026-12-09 16:16+0800\n"
 "PO-Revision-Date: 2026-09-19 18:39\n"
 "Last-Translator: 702platform\n"
 "Language-Team: 702platform\n"
@@ -62,42 +62,42 @@ msgstr "Login locked"
 msgid "邮箱"
 msgstr "Email"
 
-#: accounts/forms.py:190 accounts/models.py:105 accounts/validators.py:40
-#: templates/accounts/profile.html:57
+#: accounts/forms.py:192 accounts/models.py:105 accounts/validators.py:40
+#: templates/accounts/profile.html:56
 msgid "头像"
 msgstr "Avatar"
 
-#: accounts/forms.py:194 accounts/forms.py:221 accounts/services.py:200
+#: accounts/forms.py:196 accounts/forms.py:223 accounts/services.py:200
 #: core/uploads.py:140
 msgid "请选择要上传的图片。"
 msgstr "Please choose an image to upload."
 
-#: accounts/forms.py:212 accounts/models.py:194
+#: accounts/forms.py:214 accounts/models.py:194
 msgid "图像"
 msgstr "Image"
 
-#: accounts/forms.py:233
+#: accounts/forms.py:235
 msgid "当前密码"
 msgstr "Current password"
 
-#: accounts/forms.py:238
+#: accounts/forms.py:240
 msgid "新密码"
 msgstr "New password"
 
-#: accounts/forms.py:243
+#: accounts/forms.py:245
 msgid "确认新密码"
 msgstr "Confirm new password"
 
-#: accounts/forms.py:255
+#: accounts/forms.py:257
 msgid "当前密码不正确。"
 msgstr "The current password is incorrect."
 
-#: accounts/forms.py:263
+#: accounts/forms.py:265
 msgid "两次输入的新密码不一致。"
 msgstr "The two new passwords do not match."
 
-#: accounts/models.py:103 templates/projects/group_detail.html:129
-#: templates/projects/group_manage.html:123
+#: accounts/models.py:103 templates/projects/group_detail.html:116
+#: templates/projects/group_manage.html:115
 msgid "姓名"
 msgstr "Name"
 
@@ -108,7 +108,7 @@ msgstr "Student ID"
 #: accounts/models.py:121 projects/forms.py:98
 #: templates/accounts/member_profile_readonly.html:52
 #: templates/projects/group_detail.html:69
-#: templates/projects/group_list.html:70
+#: templates/projects/group_list.html:66
 msgid "学院"
 msgstr "College"
 
@@ -162,14 +162,14 @@ msgstr "Administrator"
 
 #: accounts/roles.py:16 accounts/selectors.py:67
 #: templates/projects/group_detail.html:39
-#: templates/projects/group_detail.html:137
-#: templates/projects/group_list.html:67
-#: templates/projects/group_manage.html:131
+#: templates/projects/group_detail.html:124
+#: templates/projects/group_list.html:63
+#: templates/projects/group_manage.html:123
 msgid "项目组联系人"
 msgstr "Group contact"
 
 #: accounts/roles.py:17 accounts/selectors.py:70
-#: templates/projects/group_manage.html:44
+#: templates/projects/group_manage.html:36
 msgid "项目组成员"
 msgstr "Group member"
 
@@ -182,19 +182,19 @@ msgid "游客"
 msgstr "Guest"
 
 #: accounts/selectors.py:59 reviews/lifecycle.py:117
-#: templates/projects/group_detail.html:274
-#: templates/projects/group_detail.html:473
+#: templates/projects/group_detail.html:261
+#: templates/projects/group_detail.html:451
 msgid "评审人"
 msgstr "Reviewer"
 
 #: accounts/selectors.py:61 reviews/lifecycle.py:104
-#: templates/projects/group_detail.html:248
+#: templates/projects/group_detail.html:235
 msgid "初审人"
 msgstr "Preliminary reviewer"
 
 #: accounts/selectors.py:63 templates/accounts/member_home.html:37
-#: templates/projects/group_detail.html:266
-#: templates/projects/group_detail.html:403
+#: templates/projects/group_detail.html:253
+#: templates/projects/group_detail.html:389
 msgid "超级评审"
 msgstr "Super reviewer"
 
@@ -292,15 +292,15 @@ msgid "查看竞赛信息；项目组联系人可为项目组报名"
 msgstr "View competitions; a group's contact can register that group"
 
 #: competitions/forms.py:26 projects/apps.py:18
-#: templates/accounts/member_home.html:69 templates/competitions/list.html:51
-#: templates/defenses/detail.html:147 templates/projects/group_list.html:4
-#: templates/projects/group_list.html:16 templates/reviews/queue.html:233
-#: templates/reviews/queue.html:270 templates/reviews/queue.html:298
-#: templates/reviews/queue.html:335
+#: templates/accounts/member_home.html:69 templates/competitions/list.html:50
+#: templates/defenses/detail.html:144 templates/projects/group_list.html:4
+#: templates/projects/group_list.html:16 templates/reviews/queue.html:227
+#: templates/reviews/queue.html:264 templates/reviews/queue.html:292
+#: templates/reviews/queue.html:329
 msgid "项目组"
 msgstr "Project group"
 
-#: competitions/forms.py:28 templates/projects/group_detail.html:161
+#: competitions/forms.py:28 templates/projects/group_detail.html:148
 msgid "参赛成员"
 msgstr "Team members"
 
@@ -310,9 +310,9 @@ msgstr ""
 "Click a member to select them; click again to deselect. Only members of the "
 "selected project group can be chosen."
 
-#: competitions/forms.py:34 templates/competitions/list.html:51
-#: templates/competitions/register.html:91
-#: templates/projects/group_detail.html:161
+#: competitions/forms.py:34 templates/competitions/list.html:50
+#: templates/competitions/register.html:88
+#: templates/projects/group_detail.html:148
 msgid "竞赛组长"
 msgstr "Team leader"
 
@@ -322,9 +322,9 @@ msgstr ""
 "Chosen from the selected group's members; the contact may lead the team."
 
 #: competitions/forms.py:40 content/forms.py:92
-#: templates/competitions/list.html:51 templates/content/awards.html:101
+#: templates/competitions/list.html:50 templates/content/awards.html:101
 #: templates/projects/group_detail.html:70
-#: templates/projects/group_list.html:73
+#: templates/projects/group_list.html:69
 msgid "指导老师"
 msgstr "Advisors"
 
@@ -560,7 +560,7 @@ msgid "见刊年卷期页码、发表日期、录用日期等"
 msgstr ""
 "Publication year/volume/issue/pages, publication date, acceptance date, etc."
 
-#: content/models.py:190 templates/content/achievements.html:60
+#: content/models.py:190 templates/content/achievements.html:57
 #: templates/content/patent_form.html:14 templates/content/patents.html:4
 #: templates/content/patents.html:14 templates/content/patents.html:18
 #: templates/includes/achievement_tabs.html:22
@@ -710,7 +710,7 @@ msgstr "Preview failed. Please try again."
 
 #: defenses/apps.py:17 notices/selectors.py:344
 #: templates/defenses/schedule.html:4 templates/defenses/schedule.html:20
-#: templates/reviews/queue.html:24
+#: templates/reviews/queue.html:19
 msgid "线下答辩"
 msgstr "Offline defenses"
 
@@ -732,11 +732,11 @@ msgstr "Comment"
 msgid "评论内容不能为空。"
 msgstr "A comment cannot be empty."
 
-#: defenses/models.py:48 templates/defenses/schedule.html:39
+#: defenses/models.py:48 templates/defenses/schedule.html:36
 msgid "安排中"
 msgstr "Scheduling"
 
-#: defenses/models.py:49 templates/defenses/schedule.html:73
+#: defenses/models.py:49 templates/defenses/schedule.html:70
 msgid "已确定"
 msgstr "Confirmed"
 
@@ -878,7 +878,7 @@ msgid "标题"
 msgstr "Title"
 
 #: discussion/models.py:54 templates/discussion/space.html:118
-#: templates/discussion/space.html:156 templates/home.html:54
+#: templates/discussion/space.html:156 templates/home.html:53
 #: templates/notices/list.html:36 templates/notices/message_list.html:52
 msgid "置顶"
 msgstr "Pinned"
@@ -977,8 +977,8 @@ msgstr "Post updated."
 msgid "编辑帖子"
 msgstr "Edit post"
 
-#: discussion/views.py:191 templates/competitions/register.html:80
-#: templates/defenses/detail.html:91
+#: discussion/views.py:191 templates/competitions/register.html:77
+#: templates/defenses/detail.html:90
 msgid "保存修改"
 msgstr "Save changes"
 
@@ -1089,7 +1089,7 @@ msgid "仅项目组联系人"
 msgstr "Project contacts only"
 
 #: notices/selectors.py:102 notices/views.py:55 templates/base.html:30
-#: templates/home.html:45 templates/home.html:76
+#: templates/home.html:44 templates/home.html:75
 msgid "公开通知"
 msgstr "Notices"
 
@@ -1103,14 +1103,14 @@ msgid "%(name)s（第 %(round)s 轮）"
 msgstr "%(name)s (round %(round)s)"
 
 #: notices/selectors.py:182 reviews/lifecycle.py:68
-#: templates/projects/group_detail.html:243 templates/reviews/queue.html:76
-#: templates/reviews/queue.html:155
+#: templates/projects/group_detail.html:230 templates/reviews/queue.html:70
+#: templates/reviews/queue.html:149
 msgid "待初审"
 msgstr "Pending preliminary"
 
 #: notices/selectors.py:182 reviews/lifecycle.py:71
-#: templates/projects/group_detail.html:295 templates/reviews/queue.html:82
-#: templates/reviews/queue.html:190
+#: templates/projects/group_detail.html:282 templates/reviews/queue.html:76
+#: templates/reviews/queue.html:184
 msgid "待评审"
 msgstr "Pending review"
 
@@ -1162,8 +1162,8 @@ msgstr "Mention"
 #: templates/notices/direct_detail.html:4
 #: templates/notices/direct_detail.html:12
 #: templates/notices/direct_detail.html:16
-#: templates/projects/group_detail.html:253
-#: templates/projects/group_detail.html:279
+#: templates/projects/group_detail.html:240
+#: templates/projects/group_detail.html:266
 msgid "私信"
 msgstr "Direct message"
 
@@ -1177,7 +1177,7 @@ msgstr "Review"
 msgid "评审结果"
 msgstr "Review result"
 
-#: notices/selectors.py:340 templates/projects/group_manage.html:80
+#: notices/selectors.py:340 templates/projects/group_manage.html:72
 msgid "入组申请"
 msgstr "Join requests"
 
@@ -1193,7 +1193,7 @@ msgstr "Group request"
 msgid "建组结果"
 msgstr "Group result"
 
-#: notices/views.py:56 templates/home.html:60
+#: notices/views.py:56 templates/home.html:59
 msgid "暂时没有公开通知。"
 msgstr "No public notices yet."
 
@@ -1253,8 +1253,8 @@ msgstr "Advisor 2 (optional)"
 msgid "指导老师 3（选填）"
 msgstr "Advisor 3 (optional)"
 
-#: projects/forms.py:80 templates/projects/group_detail.html:204
-#: templates/projects/group_manage.html:158
+#: projects/forms.py:80 templates/projects/group_detail.html:191
+#: templates/projects/group_manage.html:150
 msgid "项目组介绍"
 msgstr "Group description"
 
@@ -1270,9 +1270,9 @@ msgstr "Advisor 2"
 msgid "指导老师 3"
 msgstr "Advisor 3"
 
-#: projects/forms.py:116 projects/validators.py:26
-#: templates/projects/group_detail.html:315
-#: templates/projects/group_manage.html:209
+#: projects/forms.py:116 projects/validators.py:24
+#: templates/projects/group_detail.html:302
+#: templates/projects/group_manage.html:200
 msgid "项目资料"
 msgstr "Materials"
 
@@ -1362,11 +1362,9 @@ msgstr ""
 msgid "不能移除项目组联系人，请先转让联系人。"
 msgstr "The group contact cannot be removed; transfer the contact role first."
 
-#: projects/validators.py:18
-msgid "支持 zip、7z、tgz、tar.gz；由项目组联系人维护，用于提交同行评审。"
-msgstr ""
-"Accepts zip, 7z, tgz and tar.gz archives; maintained by the group contact "
-"and used to submit for peer review."
+#: projects/validators.py:17 reviews/validators.py:21
+msgid "仅支持 zip、7z、tgz、tar.gz。"
+msgstr "Only zip, 7z, tgz, and tar.gz are supported."
 
 #: projects/views.py:73
 #, python-format
@@ -1490,7 +1488,7 @@ msgid "无法提交审核。"
 msgstr "cannot submit for review."
 
 #: reviews/forms.py:27 templates/projects/group_detail.html:47
-#: templates/projects/group_detail.html:369
+#: templates/projects/group_detail.html:355
 msgid "评审类型"
 msgstr "Review type"
 
@@ -1557,8 +1555,8 @@ msgstr ""
 "Explain why it should be approved or needs revision; if you send it back, "
 "the group will revise the materials accordingly."
 
-#: reviews/forms.py:119 reviews/validators.py:30
-#: templates/projects/group_detail.html:347
+#: reviews/forms.py:119 reviews/validators.py:28
+#: templates/projects/group_detail.html:334
 msgid "评审回复"
 msgstr "Review reply"
 
@@ -1571,13 +1569,13 @@ msgid "评审中"
 msgstr "Under review"
 
 #: reviews/lifecycle.py:52 reviews/lifecycle.py:103
-#: templates/projects/group_detail.html:235
-#: templates/projects/group_detail.html:373
+#: templates/projects/group_detail.html:222
+#: templates/projects/group_detail.html:359
 msgid "初审"
 msgstr "Preliminary review"
 
-#: reviews/lifecycle.py:62 templates/projects/group_detail.html:449
-#: templates/projects/group_detail.html:500
+#: reviews/lifecycle.py:62 templates/projects/group_detail.html:435
+#: templates/projects/group_detail.html:476
 msgid "待处理"
 msgstr "Pending"
 
@@ -1586,9 +1584,9 @@ msgid "已完成"
 msgstr "Completed"
 
 #: reviews/lifecycle.py:64 reviews/lifecycle.py:70 reviews/lifecycle.py:73
-#: templates/projects/group_detail.html:240
-#: templates/projects/group_detail.html:292 templates/reviews/queue.html:99
-#: templates/reviews/queue.html:329
+#: templates/projects/group_detail.html:227
+#: templates/projects/group_detail.html:279 templates/reviews/queue.html:93
+#: templates/reviews/queue.html:323
 msgid "已释放"
 msgstr "Released"
 
@@ -1596,7 +1594,7 @@ msgstr "Released"
 msgid "已初审"
 msgstr "Preliminary done"
 
-#: reviews/lifecycle.py:78 templates/projects/group_manage.html:98
+#: reviews/lifecycle.py:78 templates/projects/group_manage.html:90
 msgid "通过"
 msgstr "Approved"
 
@@ -1842,13 +1840,6 @@ msgstr ""
 "This group has not registered for any competition, so it cannot submit a "
 "competition review; register on the competitions page first."
 
-#: reviews/validators.py:22
-msgid ""
-"选填；支持 zip、7z、tgz、tar.gz。请勿在文件属性中保留可识别个人身份的信息。"
-msgstr ""
-"Optional; accepts zip, 7z, tgz and tar.gz archives. Please do not leave "
-"identifying information in the file's properties."
-
 #: reviews/views.py:92
 #, python-format
 msgid "评审回复_R%(round)s%(ext)s"
@@ -1935,7 +1926,7 @@ msgstr "Hello, %(name)s."
 
 #: templates/accounts/member_home.html:20
 #: templates/accounts/member_profile_readonly.html:70
-#: templates/accounts/profile.html:109
+#: templates/accounts/profile.html:107
 msgid "当前身份"
 msgstr "Your role"
 
@@ -1987,7 +1978,7 @@ msgstr "Registered members"
 
 #: templates/accounts/member_home.html:66
 #: templates/projects/group_detail.html:44
-#: templates/projects/group_manage.html:45
+#: templates/projects/group_manage.html:37
 #, python-format
 msgid "1<small>人</small>"
 msgid_plural "%(counter)s<small>人</small>"
@@ -2036,14 +2027,8 @@ msgid "接单状态"
 msgstr "Task availability"
 
 #: templates/accounts/member_home.html:112
-msgid ""
-"关闭后不再被分配到新的初审／评审任务，改派也不会找到你；资格不受影响，随时可"
-"以再打开。手上还有未完成的任务时关不掉。"
-msgstr ""
-"Once closed, you are not assigned new preliminary-review or review tasks and "
-"reassignment will not pick you; your qualification is unaffected and you can "
-"switch it back on at any time. It cannot be closed while you still hold "
-"unfinished tasks."
+msgid "关闭后不再被分配到新的初审／评审任务，可随时重新打开。"
+msgstr "Once closed, you will not be assigned new preliminary or review tasks. You can reopen it at any time."
 
 #: templates/accounts/member_home.html:118
 msgid "接收中"
@@ -2082,11 +2067,11 @@ msgstr "Member Profile"
 
 #: templates/accounts/member_profile_readonly.html:32
 #: templates/discussion/space.html:31 templates/projects/group_detail.html:43
-#: templates/projects/group_detail.html:123
-#: templates/projects/group_detail.html:139
-#: templates/projects/group_list.html:68
-#: templates/projects/group_manage.html:117
-#: templates/projects/group_manage.html:133
+#: templates/projects/group_detail.html:110
+#: templates/projects/group_detail.html:126
+#: templates/projects/group_list.html:64
+#: templates/projects/group_manage.html:109
+#: templates/projects/group_manage.html:125
 msgid "成员"
 msgstr "Members"
 
@@ -2100,12 +2085,12 @@ msgid "这位成员还没有填写个人资料。"
 msgstr "This member has not added any profile details yet."
 
 #: templates/accounts/member_profile_readonly.html:82
-#: templates/accounts/profile.html:124
+#: templates/accounts/profile.html:122
 msgid "暂无其他身份。"
 msgstr "No other roles."
 
 #: templates/accounts/member_profile_readonly.html:90
-#: templates/accounts/profile.html:133
+#: templates/accounts/profile.html:131
 msgid "个人图册"
 msgstr "Personal gallery"
 
@@ -2139,102 +2124,93 @@ msgstr "You stay signed in here; other devices will need to sign in again."
 msgid "保存新密码"
 msgstr "Save new password"
 
-#: templates/accounts/profile.html:21
-msgid "维护姓名、学号、院系与联系方式。"
-msgstr "Keep your name, student ID, college and contact details up to date."
-
-#: templates/accounts/profile.html:47
+#: templates/accounts/profile.html:46
 msgid "保存信息"
 msgstr "Save profile"
 
-#: templates/accounts/profile.html:48 templates/defenses/schedule.html:29
+#: templates/accounts/profile.html:47 templates/defenses/schedule.html:26
 msgid "返回成员中心"
 msgstr "Back to member center"
 
-#: templates/accounts/profile.html:62
+#: templates/accounts/profile.html:61
 msgid "当前头像"
 msgstr "Current avatar"
 
-#: templates/accounts/profile.html:76
+#: templates/accounts/profile.html:75
 msgid "更换头像"
 msgstr "Change avatar"
 
-#: templates/accounts/profile.html:76
+#: templates/accounts/profile.html:75
 msgid "上传头像"
 msgstr "Upload avatar"
 
-#: templates/accounts/profile.html:84
+#: templates/accounts/profile.html:83
 msgid "删除头像"
 msgstr "Delete avatar"
 
-#: templates/accounts/profile.html:95
+#: templates/accounts/profile.html:94
 msgid "我的获奖"
 msgstr "My awards"
 
-#: templates/accounts/profile.html:99
-#, python-format
-msgid "按姓名「%(name)s」到历年获奖里搜索。"
-msgstr "Search the awards page for “%(name)s”."
-
-#: templates/accounts/profile.html:100
+#: templates/accounts/profile.html:98
 msgid "查看我的获奖"
 msgstr "View my awards"
 
-#: templates/accounts/profile.html:102
+#: templates/accounts/profile.html:100
 msgid "先在上面填好姓名，才能按名字找到你的获奖记录。"
 msgstr ""
 "Fill in your name above first — that is what the awards search looks for."
 
-#: templates/accounts/profile.html:135
+#: templates/accounts/profile.html:133
 #, python-format
 msgid "%(counter)s 张 · %(used)s / %(limit)s MB"
 msgid_plural "%(counter)s 张 · %(used)s / %(limit)s MB"
 msgstr[0] "%(counter)s image · %(used)s / %(limit)s MB"
 msgstr[1] "%(counter)s images · %(used)s / %(limit)s MB"
 
-#: templates/accounts/profile.html:143
+#: templates/accounts/profile.html:141
 msgid "加入图册"
 msgstr "Add to gallery"
 
-#: templates/accounts/profile.html:149
+#: templates/accounts/profile.html:147
 #, python-brace-format
 msgid "已选 1 张，合计 {size} MB。"
 msgstr "1 file selected, {size} MB in total."
 
-#: templates/accounts/profile.html:150
+#: templates/accounts/profile.html:148
 #, python-brace-format
 msgid "已选 {count} 张，合计 {size} MB。"
 msgstr "{count} files selected, {size} MB in total."
 
-#: templates/accounts/profile.html:151
+#: templates/accounts/profile.html:149
 #, python-format
 msgid "超过 %(limit)s MB，不会被加入："
 msgstr "Over %(limit)s MB, not added: "
 
-#: templates/accounts/profile.html:154
+#: templates/accounts/profile.html:152
 #, python-format
 msgid "每张不超过 %(per)s MB，图册合计不超过 %(total)s MB。"
 msgstr "Up to %(per)s MB each, %(total)s MB in total."
 
-#: templates/accounts/profile.html:155
+#: templates/accounts/profile.html:153
 msgid "可一次选择多张；上传后可逐张调整顺序与排布。"
 msgstr ""
 "You can pick several at once; after uploading, you can set each image's "
 "order and layout."
 
-#: templates/accounts/profile.html:170
+#: templates/accounts/profile.html:168
 msgid "上移"
 msgstr "Move up"
 
-#: templates/accounts/profile.html:171
+#: templates/accounts/profile.html:169
 msgid "下移"
 msgstr "Move down"
 
-#: templates/accounts/profile.html:181 templates/discussion/space.html:171
+#: templates/accounts/profile.html:179 templates/discussion/space.html:171
 msgid "删除"
 msgstr "Delete"
 
-#: templates/accounts/profile.html:188
+#: templates/accounts/profile.html:186
 msgid "图册还是空的，从上面选一张图开始。"
 msgstr "Your gallery is empty — start by choosing an image above."
 
@@ -2248,7 +2224,7 @@ msgstr "Home"
 
 #: templates/base.html:26 templates/content/about.html:4
 #: templates/content/about.html:12 templates/content/about.html:16
-#: templates/home.html:72
+#: templates/home.html:71
 msgid "社团简介"
 msgstr "About"
 
@@ -2257,19 +2233,19 @@ msgstr "About"
 #: templates/content/achievements.html:17 templates/content/award_form.html:12
 #: templates/content/awards.html:17 templates/content/paper_form.html:12
 #: templates/content/papers.html:12 templates/content/patent_form.html:12
-#: templates/content/patents.html:12 templates/home.html:73
+#: templates/content/patents.html:12 templates/home.html:72
 msgid "社团成果"
 msgstr "Achievements"
 
 #: templates/base.html:28 templates/content/showcase.html:4
 #: templates/content/showcase.html:12 templates/content/showcase.html:16
-#: templates/home.html:74
+#: templates/home.html:73
 msgid "成员风采"
 msgstr "Members"
 
 #: templates/base.html:29 templates/content/page_index.html:4
 #: templates/content/page_index.html:12 templates/content/page_index.html:16
-#: templates/home.html:75
+#: templates/home.html:74
 msgid "更多页面"
 msgstr "Pages"
 
@@ -2289,7 +2265,7 @@ msgstr "Admin"
 msgid "退出"
 msgstr "Log out"
 
-#: templates/base.html:55 templates/home.html:88
+#: templates/base.html:55 templates/home.html:87
 #: templates/registration/login.html:4 templates/registration/login.html:18
 msgid "成员登录"
 msgstr "Member Login"
@@ -2298,84 +2274,74 @@ msgstr "Member Login"
 msgid "账号由管理员统一发放，不开放公开注册"
 msgstr "Accounts are issued by administrators; there is no public sign-up"
 
-#: templates/competitions/list.html:17
-msgid ""
-"所有成员均可查看各场竞赛的已报名项目组；仅项目组联系人可为自己的项目组报名。"
-msgstr ""
-"Any member can see which project groups are registered for each competition; "
-"only a group's contact can register that group."
-
-#: templates/competitions/list.html:27 templates/projects/group_detail.html:169
+#: templates/competitions/list.html:26 templates/projects/group_detail.html:156
 msgid "报名开放中"
 msgstr "Registration open"
 
-#: templates/competitions/list.html:29 templates/projects/group_detail.html:171
+#: templates/competitions/list.html:28 templates/projects/group_detail.html:158
 msgid "报名已截止"
 msgstr "Registration closed"
 
-#: templates/competitions/list.html:31 templates/projects/group_detail.html:173
+#: templates/competitions/list.html:30 templates/projects/group_detail.html:160
 msgid "报名未开放"
 msgstr "Registration not open"
 
-#: templates/competitions/list.html:36
+#: templates/competitions/list.html:35
 msgid "报名截止"
 msgstr "Registration deadline"
 
-#: templates/competitions/list.html:38
+#: templates/competitions/list.html:37
 msgid "人数要求"
 msgstr "Team size"
 
-#: templates/competitions/list.html:47
+#: templates/competitions/list.html:46
 msgid "已报名项目组"
 msgstr "Registered groups"
 
-#: templates/competitions/list.html:51
+#: templates/competitions/list.html:50
 msgid "组员"
 msgstr "Members"
 
-#: templates/competitions/list.html:51 templates/equipment/borrow_list.html:35
-#: templates/equipment/list.html:30 templates/projects/group_manage.html:123
+#: templates/competitions/list.html:50 templates/equipment/borrow_list.html:32
+#: templates/equipment/list.html:29 templates/projects/group_manage.html:115
 msgid "操作"
 msgstr "Action"
 
-#: templates/competitions/list.html:76
+#: templates/competitions/list.html:75
 #, python-format
 msgid "项目组状态为「%(status)s」，无法修改"
 msgstr "Group status is “%(status)s”; cannot be changed"
 
-#: templates/competitions/list.html:79
+#: templates/competitions/list.html:78
 msgid "修改报名信息"
 msgstr "Edit registration"
 
-#: templates/competitions/list.html:82
+#: templates/competitions/list.html:81
 msgid "放弃报名"
 msgstr "Withdraw"
 
-#: templates/competitions/list.html:86
-msgid "已截止，无法修改"
-msgstr "Deadline passed — cannot edit"
-
-#: templates/competitions/list.html:88
-msgid "报名未开放，无法修改"
-msgstr "Registration not open — cannot edit"
-
-#: templates/competitions/list.html:104
-msgid "为项目组登记报名"
-msgstr "Register a project group"
-
-#: templates/competitions/list.html:106
-msgid "报名开放中，仅项目组联系人可报名。"
-msgstr "Registration is open; only a group's contact can register it."
-
-#: templates/competitions/list.html:109
-msgid "报名已截止。"
+#: templates/competitions/list.html:85
+#| msgid "报名已截止。"
+msgid "已截止。"
 msgstr "Registration has closed."
 
-#: templates/competitions/list.html:111
+#: templates/competitions/list.html:87 templates/competitions/list.html:110
 msgid "报名未开放。"
 msgstr "Registration is not open."
 
-#: templates/competitions/list.html:117
+#: templates/competitions/list.html:103
+msgid "为项目组登记报名"
+msgstr "Register a project group"
+
+#: templates/competitions/list.html:105
+msgid "可报名。"
+msgstr "Registration open."
+
+#: templates/competitions/list.html:108
+msgid "报名已截止。"
+msgstr "Registration has closed."
+
+#: templates/competitions/list.html:116
 msgid "暂时没有竞赛信息。"
 msgstr "No competitions yet."
 
@@ -2402,43 +2368,37 @@ msgstr "Team size %(size)s"
 msgid "登记报名"
 msgstr "Register"
 
-#: templates/competitions/register.html:80
+#: templates/competitions/register.html:77
 msgid "提交报名登记"
 msgstr "Submit registration"
 
-#: templates/competitions/register.html:81
+#: templates/competitions/register.html:78
 msgid "返回竞赛列表"
 msgstr "Back to competitions"
 
-#: templates/competitions/register.html:87
+#: templates/competitions/register.html:84
 msgid "填报说明"
 msgstr "How to fill this in"
 
-#: templates/competitions/register.html:90
+#: templates/competitions/register.html:87
 msgid "可选参赛成员"
 msgstr "Team members"
 
-#: templates/competitions/register.html:90
+#: templates/competitions/register.html:87
 msgid "所选项目组的成员"
 msgstr "Members of the selected group"
 
-#: templates/competitions/register.html:91
+#: templates/competitions/register.html:88
 msgid "须在参赛成员内"
 msgstr "Must be one of the team members"
 
-#: templates/competitions/register.html:92
+#: templates/competitions/register.html:89
 msgid "报名范围"
 msgstr "Which groups"
 
-#: templates/competitions/register.html:92
+#: templates/competitions/register.html:89
 msgid "仅限自己的项目组"
 msgstr "Only groups you manage"
-
-#: templates/competitions/register.html:94
-msgid "切换项目组后，参赛成员与竞赛组长候选会自动过滤为该组成员。"
-msgstr ""
-"After switching project groups, the member and team-leader choices are "
-"narrowed to that group."
 
 #: templates/content/about.html:17 templates/content/page_detail.html:17
 #, python-format
@@ -2451,91 +2411,60 @@ msgstr ""
 "The club introduction has not been published yet; an administrator will add "
 "it."
 
-#: templates/content/achievements.html:18
-msgid ""
-"竞赛奖项、学术论文与发明专利，构成社团的技术积累。选择一个分类，查看完整清"
-"单。"
-msgstr ""
-"Competition awards, academic papers, and patents make up the club's body of "
-"work. Choose a category to see the full list."
-
-#: templates/content/achievements.html:26 templates/content/award_form.html:14
+#: templates/content/achievements.html:25 templates/content/award_form.html:14
 #: templates/content/awards.html:4 templates/content/awards.html:19
 #: templates/content/awards.html:23 templates/includes/achievement_tabs.html:12
 msgid "历年获奖"
 msgstr "Awards"
 
 #: templates/content/achievements.html:27
-msgid "从校级到国家级的竞赛奖项，按年份与层级归档。"
-msgstr ""
-"Competition awards from school to national level, archived by year and tier."
-
-#: templates/content/achievements.html:29
 msgid "项记录"
 msgstr "in total"
 
-#: templates/content/achievements.html:32
-#: templates/content/achievements.html:49
-#: templates/content/achievements.html:66
+#: templates/content/achievements.html:30
+#: templates/content/achievements.html:46
+#: templates/content/achievements.html:62
 #, python-format
 msgid "最近 %(year)s"
 msgstr "Latest %(year)s"
 
-#: templates/content/achievements.html:34
-#: templates/content/achievements.html:51
-#: templates/content/achievements.html:68
+#: templates/content/achievements.html:32
+#: templates/content/achievements.html:48
+#: templates/content/achievements.html:64
 msgid "暂无记录"
 msgstr "No records yet"
 
-#: templates/content/achievements.html:38
-#: templates/content/achievements.html:55
-#: templates/content/achievements.html:72
+#: templates/content/achievements.html:36
+#: templates/content/achievements.html:52
+#: templates/content/achievements.html:68
 msgid "查看成果"
 msgstr "View achievements"
 
-#: templates/content/achievements.html:43 templates/content/paper_form.html:14
+#: templates/content/achievements.html:41 templates/content/paper_form.html:14
 #: templates/content/papers.html:4 templates/content/papers.html:14
 #: templates/content/papers.html:18 templates/includes/achievement_tabs.html:17
 msgid "学术论文"
 msgstr "Academic Papers"
 
-#: templates/content/achievements.html:44
-msgid "成员在期刊与会议上发表的论文，含收录情况与原文入口。"
-msgstr ""
-"Papers published by members in journals and conferences, with indexing and "
-"full-text links."
-
-#: templates/content/achievements.html:46
+#: templates/content/achievements.html:43
 msgid "篇论文"
 msgstr "in total"
 
-#: templates/content/achievements.html:61
-msgid "已授权与申请中的专利，记录发明人、专利号与当前状态。"
-msgstr ""
-"Granted and filed patents, with inventors, patent numbers, and current "
-"status."
-
-#: templates/content/achievements.html:63
+#: templates/content/achievements.html:59
 msgid "项专利"
 msgstr "in total"
 
-#: templates/content/achievements.html:79
-msgid "成果由社团成员共同维护；每个分类都可以单独进入，查看完整清单。"
-msgstr ""
-"Achievements are maintained by club members. Each category opens its own "
-"full list."
-
-#: templates/content/achievements.html:83
+#: templates/content/achievements.html:78
 msgid "添加获奖"
 msgstr "Add award"
 
-#: templates/content/achievements.html:84 templates/content/paper_form.html:4
+#: templates/content/achievements.html:79 templates/content/paper_form.html:4
 #: templates/content/paper_form.html:16 templates/content/paper_form.html:20
 #: templates/content/paper_form.html:84 templates/content/papers.html:23
 msgid "添加论文"
 msgstr "Add paper"
 
-#: templates/content/achievements.html:85 templates/content/patent_form.html:4
+#: templates/content/achievements.html:80 templates/content/patent_form.html:4
 #: templates/content/patent_form.html:16 templates/content/patent_form.html:20
 #: templates/content/patent_form.html:72 templates/content/patents.html:23
 msgid "添加专利"
@@ -2546,20 +2475,14 @@ msgstr "Add patent"
 msgid "添加获奖记录"
 msgstr "Add an award"
 
-#: templates/content/award_form.html:21
-msgid ""
-"奖项、赛事、年份、层级、级别写法与获奖人必填；指导老师与两类图片可稍后补充。"
-"提交后立即显示在历年获奖页面上。"
-msgstr ""
-"The award, competition, year, tier, level wording and winners are required; "
-"advisors and the two kinds of images can be added later. It appears on the "
-"awards page as soon as you submit."
+#: templates/content/award_form.html:21 templates/content/paper_form.html:21
+#: templates/content/patent_form.html:21
+msgid "添加后可联系管理员修改"
+msgstr "Contact an administrator to make changes after adding."
 
 #: templates/content/award_form.html:34
-msgid "如「数学建模一等奖」，写清奖名与名次。"
-msgstr ""
-"For example “First prize, mathematical modelling” — name the award and its "
-"rank."
+msgid "须包括比赛名称、获奖层级及获奖等级"
+msgstr "Include the competition name, award tier, and award level."
 
 #: templates/content/award_form.html:51
 msgid "证书上写「东北赛区一等奖」「黑龙江赛区一等奖」的，层级一律选「省级」。"
@@ -2568,19 +2491,17 @@ msgstr ""
 "Heilongjiang Region”, choose “Provincial” as the tier."
 
 #: templates/content/award_form.html:58
-msgid ""
-"照证书上写，如「省一等奖」「东北赛区一等奖」。这一栏只作展示，不参与判重。"
-msgstr ""
+#| msgid ""
+#| "照证书上写，如「省一等奖」「东北赛区一等奖」。这一栏只作展示，不参与判重。"
+msgid "照证书上写，如「省一等奖」「东北赛区一等奖」。"
+msgstr "Copy it from the certificate, e.g. “Provincial First Prize” or “Northeast Region First Prize”."
 "Copy the wording from the certificate, e.g. “First prize, Provincial” or "
 "“First prize, Northeast Region”. It is shown as-is and does not affect "
 "duplicate checking."
 
 #: templates/content/award_form.html:64
-msgid ""
-"多位获奖人用顿号分隔；这里填的名字，就是「我的获奖」按姓名搜索时匹配的名字。"
-msgstr ""
-"Separate multiple winners with a comma. The names you enter here are what "
-"“My awards” searches for."
+msgid "多位获奖人用逗号分隔，与证书顺序保持一致。"
+msgstr "Separate multiple winners with commas, in the same order as the certificate."
 
 #: templates/content/award_form.html:85
 msgid "添加记录"
@@ -2607,12 +2528,12 @@ msgstr "Search awards"
 
 #: templates/content/awards.html:46 templates/content/papers.html:39
 #: templates/content/patents.html:39 templates/discussion/space.html:38
-#: templates/projects/group_list.html:40
+#: templates/projects/group_list.html:36
 msgid "搜索"
 msgstr "Search"
 
 #: templates/content/awards.html:47 templates/content/papers.html:40
-#: templates/content/patents.html:40 templates/projects/group_list.html:41
+#: templates/content/patents.html:40 templates/projects/group_list.html:37
 msgid "清除"
 msgstr "Clear"
 
@@ -2685,18 +2606,10 @@ msgstr[1] "%(counter)s pages"
 msgid "暂时没有更多公开页面。"
 msgstr "No more public pages yet."
 
-#: templates/content/paper_form.html:21
-msgid ""
-"题目、作者、期刊或会议、年份与论文类型必填；收录情况、说明、原文链接与摘要可"
-"稍后补充。提交后立即显示在学术论文页面上。"
-msgstr ""
-"Title, authors, journal or conference, year, and paper type are required. "
-"Indexing, details, full-text link, and abstract can be added later. The "
-"paper appears on the Academic Papers page immediately after submission."
-
 #: templates/content/paper_form.html:39
-msgid "多位作者用顿号分隔；顺序照论文上的署名。"
-msgstr ""
+#| msgid "多位作者用顿号分隔；顺序照论文上的署名。"
+msgid "多位作者用逗号分隔，与论文中的顺序保持一致。"
+msgstr "Separate multiple authors with commas, in the same order as the paper."
 "Separate multiple authors with commas; keep the order used in the paper."
 
 #: templates/content/paper_form.html:45
@@ -2704,18 +2617,16 @@ msgid "期刊全名，或会议的名称与届次。"
 msgstr "Full journal name, or the conference name and edition."
 
 #: templates/content/paper_form.html:63
-msgid "不确定就留空，不必为了填满而选「未收录」。"
-msgstr ""
-"Leave it blank if unsure; there is no need to choose \"Not indexed\" just to "
-"fill the field."
+msgid "不确定可留空。"
+msgstr "Leave it blank if unsure."
 
 #: templates/content/paper_form.html:69
 msgid "可填 DOI（10.xxxx/…），也可填 https:// 开头的原文地址。"
 msgstr "Enter a DOI (10.xxxx/…) or a full-text URL starting with https://."
 
-#: templates/content/paper_form.html:80
-msgid "支持 Markdown。摘要会显示在论文列表里。"
-msgstr "Markdown is supported. The abstract appears in the paper list."
+#: templates/content/paper_form.html:80 templates/content/patent_form.html:68
+msgid "支持 Markdown。"
+msgstr "Markdown is supported."
 
 #: templates/content/paper_form.html:85
 msgid "返回学术论文"
@@ -2749,32 +2660,19 @@ msgstr "No papers yet."
 msgid "论文分页"
 msgstr "Paper pagination"
 
-#: templates/content/patent_form.html:21
-msgid ""
-"名称、发明人、专利号、年份、类型与当前状态必填；简介可稍后补充。提交后立即显"
-"示在发明专利页面上。"
-msgstr ""
-"Title, inventors, patent number, year, type, and status are required. The "
-"summary can be added later. The patent appears on the Patents page "
-"immediately after submission."
-
 #: templates/content/patent_form.html:39
-msgid "多位发明人用顿号分隔；顺序照专利文件上的署名。"
-msgstr ""
+#| msgid "多位发明人用顿号分隔；顺序照专利文件上的署名。"
+msgid "多位发明人用逗号分隔，与专利文件上的顺序保持一致。"
+msgstr "Separate multiple inventors with commas, in the same order as the patent document."
 "Separate multiple inventors with commas; keep the order used in the patent "
 "document."
 
 #: templates/content/patent_form.html:45
-msgid "已授权的填专利号，审查中的填申请号；空格会在保存时去掉。"
-msgstr ""
+#| msgid "已授权的填专利号，审查中的填申请号；空格会在保存时去掉。"
+msgid "已授权的填专利号，审查中的填申请号。"
+msgstr "Enter the patent number if granted, or the application number if under examination."
 "Enter the patent number once granted, or the application number while under "
 "review; spaces are removed on save."
-
-#: templates/content/patent_form.html:68
-msgid "支持 Markdown。可写技术方向、应用场景或授权进展。"
-msgstr ""
-"Markdown is supported. Describe the technical area, use cases, or grant "
-"progress."
 
 #: templates/content/patent_form.html:73
 msgid "返回发明专利"
@@ -2829,7 +2727,7 @@ msgstr "No member profiles yet."
 msgid "%(name)s · 线下模拟答辩"
 msgstr "%(name)s · offline mock defense"
 
-#: templates/defenses/detail.html:24 templates/projects/group_detail.html:85
+#: templates/defenses/detail.html:24 templates/projects/group_detail.html:77
 msgid "线下模拟答辩"
 msgstr "Offline mock defense"
 
@@ -2852,11 +2750,11 @@ msgstr "Back to offline defenses"
 msgid "查看项目组"
 msgstr "View project group"
 
-#: templates/defenses/detail.html:44 templates/equipment/borrow_list.html:33
+#: templates/defenses/detail.html:44 templates/equipment/borrow_list.html:30
 msgid "状态"
 msgstr "Status"
 
-#: templates/defenses/detail.html:54 templates/defenses/detail.html:154
+#: templates/defenses/detail.html:54 templates/defenses/detail.html:151
 msgid "申请人"
 msgstr "Applicant"
 
@@ -2868,93 +2766,59 @@ msgstr "Confirmed at"
 msgid "最终版本"
 msgstr "Final version"
 
-#: templates/defenses/detail.html:87
-msgid "保存后会自动在讨论里留下一条「申请者修改了答辩申请」。"
-msgstr ""
-"Saving adds an “Applicant edited the defense request” entry to the "
-"discussion automatically."
-
-#: templates/defenses/detail.html:100
+#: templates/defenses/detail.html:99
 msgid "讨论"
 msgstr "Discussion"
 
-#: templates/defenses/detail.html:111
+#: templates/defenses/detail.html:110
 msgid "修改记录"
 msgstr "Edit record"
 
-#: templates/defenses/detail.html:115
+#: templates/defenses/detail.html:114
 msgid "申请者修改了答辩申请"
 msgstr "Applicant edited the defense request"
 
-#: templates/defenses/detail.html:121
+#: templates/defenses/detail.html:120
 msgid "还没有讨论。"
 msgstr "No discussion yet."
 
-#: templates/defenses/detail.html:130
-msgid "可以讨论时间、地点，或说明自己能不能到场。评论发表后不能修改。"
-msgstr ""
-"Discuss the time, the place, or whether you can attend. Comments cannot be "
-"edited after posting."
-
-#: templates/defenses/detail.html:131 templates/discussion/space.html:184
+#: templates/defenses/detail.html:129 templates/discussion/space.html:184
 msgid "发表评论"
 msgstr "Post comment"
 
-#: templates/defenses/detail.html:134
-msgid "该申请已确定，正文与讨论都已归档，不能再修改或评论。"
-msgstr ""
-"This request is confirmed. Its text and discussion are archived; no further "
-"edits or comments."
-
-#: templates/defenses/detail.html:136
+#: templates/defenses/detail.html:133
 msgid "只有发起项目组的成员、申请人、管理员与持有评审资格的成员可以发表评论。"
 msgstr ""
 "Only members of the requesting project group, the applicant, administrators, "
 "and review-qualified members may comment."
 
-#: templates/defenses/detail.html:144
+#: templates/defenses/detail.html:141
 msgid "参与信息"
 msgstr "Participants"
 
-#: templates/defenses/detail.html:155
+#: templates/defenses/detail.html:152
 msgid "最后更新"
 msgstr "Last updated"
 
-#: templates/defenses/detail.html:157
+#: templates/defenses/detail.html:154
 msgid "关闭人"
 msgstr "Closed by"
 
-#: templates/defenses/detail.html:165 templates/defenses/detail.html:170
+#: templates/defenses/detail.html:162 templates/defenses/detail.html:166
 msgid "关闭申请"
 msgstr "Close request"
 
-#: templates/defenses/detail.html:167
-msgid ""
-"关闭后申请进入「已确定」，正文与讨论都不能再修改。关闭前请确认时间与地点已经"
-"谈妥。"
-msgstr ""
-"Closing moves the request to “Confirmed” and freezes its text and "
-"discussion. Make sure the time and place are settled first."
-
-#: templates/defenses/detail.html:168
+#: templates/defenses/detail.html:164
 msgid "关闭后正文与讨论都不能再修改，确定关闭吗？"
 msgstr "The text and discussion cannot be changed after closing. Close it?"
 
-#: templates/defenses/detail.html:176
+#: templates/defenses/detail.html:172
 msgid "已归档"
 msgstr "Archived"
 
-#: templates/defenses/detail.html:178
-msgid ""
-"这条申请已经确定，正文与讨论保留作记录。需要新的安排时，请让项目组联系人重新"
-"发起一条申请。"
-msgstr ""
-"This request is confirmed; its text and discussion are kept as a record. For "
-"a new arrangement, ask the project-group contact to open a new request."
-
 #: templates/defenses/request_form.html:4
 #: templates/defenses/request_form.html:18
-#: templates/projects/group_detail.html:114
+#: templates/projects/group_detail.html:101
 msgid "申请线下模拟答辩"
 msgstr "Request an offline mock defense"
 
@@ -2973,7 +2837,7 @@ msgstr "Back to group"
 
 #: templates/defenses/request_form.html:41
 #: templates/projects/group_apply.html:34
-#: templates/projects/group_create_request.html:73
+#: templates/projects/group_create_request.html:72
 msgid "提交申请"
 msgstr "Submit application"
 
@@ -2984,50 +2848,40 @@ msgstr "Submit application"
 msgid "取消"
 msgstr "Cancel"
 
-#: templates/defenses/schedule.html:22
-msgid ""
-"项目组的线下模拟答辩安排都在这里。申请关闭前，发起项目组的成员与评审人可以在"
-"详情里讨论时间与地点；关闭后进入「已确定」，只保留最终正文与完整讨论。"
-msgstr ""
-"Every project group’s offline mock-defense arrangement is listed here. "
-"Before a request is closed, members of the requesting group and reviewers "
-"can discuss its time and place in the detail page; once closed it moves to "
-"“Confirmed” and keeps only the final text and the full discussion."
-
-#: templates/defenses/schedule.html:27
+#: templates/defenses/schedule.html:24
 msgid "返回评审"
 msgstr "Back to reviews"
 
-#: templates/defenses/schedule.html:54 templates/defenses/schedule.html:88
+#: templates/defenses/schedule.html:51 templates/defenses/schedule.html:85
 #, python-format
 msgid "申请人 %(applicant)s"
 msgstr "Applicant %(applicant)s"
 
-#: templates/defenses/schedule.html:55
+#: templates/defenses/schedule.html:52
 #, python-format
 msgid "1 条讨论"
 msgid_plural "%(counter)s 条讨论"
 msgstr[0] "1 comment"
 msgstr[1] "%(counter)s comments"
 
-#: templates/defenses/schedule.html:58 templates/projects/group_list.html:92
+#: templates/defenses/schedule.html:55 templates/projects/group_list.html:88
 msgid "查看详情"
 msgstr "View details"
 
-#: templates/defenses/schedule.html:63
+#: templates/defenses/schedule.html:60
 msgid "暂无安排中的答辩申请。"
 msgstr "No requests are being scheduled."
 
-#: templates/defenses/schedule.html:89
+#: templates/defenses/schedule.html:86
 #, python-format
 msgid "确定于 %(closed)s"
 msgstr "Confirmed %(closed)s"
 
-#: templates/defenses/schedule.html:92
+#: templates/defenses/schedule.html:89
 msgid "查看记录"
 msgstr "View record"
 
-#: templates/defenses/schedule.html:97
+#: templates/defenses/schedule.html:94
 msgid "暂无已确定的答辩安排。"
 msgstr "No confirmed defense arrangements yet."
 
@@ -3160,27 +3014,23 @@ msgstr "Record an equipment loan"
 msgid "登记借用：%(name)s"
 msgstr "Record loan: %(name)s"
 
-#: templates/equipment/borrow_form.html:17
-msgid "提交后库存立即扣减，归还时回补。"
-msgstr "Stock is deducted on submit and restored on return."
-
-#: templates/equipment/borrow_form.html:24 templates/equipment/list.html:29
+#: templates/equipment/borrow_form.html:23 templates/equipment/list.html:28
 msgid "可借 / 总数"
 msgstr "Available / total"
 
-#: templates/equipment/borrow_form.html:28 templates/equipment/list.html:28
+#: templates/equipment/borrow_form.html:27 templates/equipment/list.html:27
 msgid "分类"
 msgstr "Category"
 
-#: templates/equipment/borrow_form.html:29
+#: templates/equipment/borrow_form.html:28
 msgid "未分类"
 msgstr "Uncategorized"
 
-#: templates/equipment/borrow_form.html:47
+#: templates/equipment/borrow_form.html:46
 msgid "提交借用登记"
 msgstr "Submit loan record"
 
-#: templates/equipment/borrow_form.html:48
+#: templates/equipment/borrow_form.html:47
 msgid "返回设备列表"
 msgstr "Back to equipment"
 
@@ -3192,57 +3042,43 @@ msgstr "All borrowing records"
 msgid "我的借用记录"
 msgstr "My borrowing records"
 
-#: templates/equipment/borrow_list.html:18
-msgid "管理员可代成员登记归还。"
-msgstr "Administrators can record returns on behalf of members."
-
-#: templates/equipment/borrow_list.html:18
-msgid "只显示你自己的借用记录；归还后库存回补。"
-msgstr "Only your own records are shown; stock is restored on return."
-
-#: templates/equipment/borrow_list.html:29 templates/equipment/list.html:27
+#: templates/equipment/borrow_list.html:26 templates/equipment/list.html:26
 msgid "设备"
 msgstr "Equipment"
 
-#: templates/equipment/borrow_list.html:30
+#: templates/equipment/borrow_list.html:27
 msgid "借用人"
 msgstr "Borrower"
 
-#: templates/equipment/borrow_list.html:31
+#: templates/equipment/borrow_list.html:28
 msgid "借用日期"
 msgstr "Borrowed"
 
-#: templates/equipment/borrow_list.html:32
+#: templates/equipment/borrow_list.html:29
 msgid "计划归还"
 msgstr "Due back"
 
-#: templates/equipment/borrow_list.html:34
+#: templates/equipment/borrow_list.html:31
 msgid "实际归还"
 msgstr "Returned"
 
-#: templates/equipment/borrow_list.html:59
+#: templates/equipment/borrow_list.html:56
 msgid "登记归还"
 msgstr "Record return"
 
-#: templates/equipment/borrow_list.html:71
+#: templates/equipment/borrow_list.html:68
 msgid "暂无借用记录。"
 msgstr "No borrowing records yet."
 
-#: templates/equipment/list.html:17
-msgid "项目组成员可登记借用；库存以登记时的可用数量为准。"
-msgstr ""
-"Project group members can borrow; stock is checked when the record is "
-"submitted."
-
-#: templates/equipment/list.html:44
+#: templates/equipment/list.html:43
 msgid "登记借用"
 msgstr "Borrow"
 
-#: templates/equipment/list.html:46
+#: templates/equipment/list.html:45
 msgid "当前没有可借数量"
 msgstr "None available"
 
-#: templates/equipment/list.html:55
+#: templates/equipment/list.html:54
 msgid "暂时没有可用设备。"
 msgstr "No equipment available yet."
 
@@ -3250,47 +3086,41 @@ msgstr "No equipment available yet."
 msgid "公开门户"
 msgstr "Public portal"
 
-#: templates/home.html:13
-msgid "项目组立项与送审、竞赛报名、设备借用与通知发布，都在这里完成。"
-msgstr ""
-"Project group creation and review, competition registration, equipment loans "
-"and notices — all in one place."
-
-#: templates/home.html:19
+#: templates/home.html:18
 msgid "社团影像"
 msgstr "Club photos"
 
-#: templates/home.html:24 templates/home.html:28
+#: templates/home.html:23 templates/home.html:27
 msgid "下一张"
 msgstr "Next"
 
-#: templates/home.html:27
+#: templates/home.html:26
 msgid "上一张"
 msgstr "Previous"
 
-#: templates/home.html:44
+#: templates/home.html:43
 msgid "日期"
 msgstr "Date"
 
-#: templates/home.html:46 templates/notices/list.html:28
+#: templates/home.html:45 templates/notices/list.html:28
 msgid "范围"
 msgstr "Scope"
 
-#: templates/home.html:69
+#: templates/home.html:68
 msgid "了解社团"
 msgstr "About the club"
 
-#: templates/home.html:82
+#: templates/home.html:81
 msgid "成员入口"
 msgstr "Member access"
 
-#: templates/home.html:84
+#: templates/home.html:83
 msgid "账号由管理员统一发放，不开放公开注册；首次登录需先修改初始密码。"
 msgstr ""
 "Accounts are issued by administrators; there is no public sign-up. The "
 "initial password must be changed at first sign-in."
 
-#: templates/home.html:86
+#: templates/home.html:85
 msgid "进入成员中心"
 msgstr "Go to member center"
 
@@ -3403,13 +3233,13 @@ msgid "项目组联系人 %(contact)s · 审核通过后即成为项目组成员
 msgstr "Contact %(contact)s · you become a member once approved."
 
 #: templates/projects/group_apply.html:35
-#: templates/projects/group_create_request.html:74
+#: templates/projects/group_create_request.html:73
 msgid "返回项目组列表"
 msgstr "Back to project groups"
 
 #: templates/projects/group_create_request.html:4
 #: templates/projects/group_create_request.html:16
-#: templates/projects/group_list.html:26
+#: templates/projects/group_list.html:22
 msgid "申请创建项目组"
 msgstr "Apply to create a project group"
 
@@ -3432,21 +3262,11 @@ msgstr ""
 "waiting for an administrator. Submitting again updates that request instead "
 "of creating a second one."
 
-#: templates/projects/group_create_request.html:48
-msgid "介绍项目组的研究方向、目标或现有成员，供管理员审核时参考。"
-msgstr ""
-"Describe the group's topic, goals or current members to help the "
-"administrator reviewing it."
-
-#: templates/projects/group_create_request.html:71
-msgid ""
-"指导老师最多 3 位，留空表示没有这一位；审核通过后也可以在项目组管理页补充。"
-msgstr ""
-"At most 3 advisors; leave a slot blank to omit it. They can also be added "
-"later on the group's management page."
+#: templates/projects/group_create_request.html:70
+msgid "最多3位，可留空。"
+msgstr "Up to 3; may be left blank."
 
 #: templates/projects/group_detail.html:18
-#: templates/projects/group_manage.html:20
 #, python-format
 msgid "项目组联系人 %(contact)s · 成员 1 人"
 msgid_plural "项目组联系人 %(contact)s · 成员 %(counter)s 人"
@@ -3454,13 +3274,13 @@ msgstr[0] "Contact %(contact)s · 1 member"
 msgstr[1] "Contact %(contact)s · %(counter)s members"
 
 #: templates/projects/group_detail.html:27
-#: templates/projects/group_list.html:95
+#: templates/projects/group_list.html:91
 msgid "管理项目组"
 msgstr "Manage group"
 
 #: templates/projects/group_detail.html:35
 #: templates/projects/group_detail.html:68
-#: templates/projects/group_manage.html:36
+#: templates/projects/group_manage.html:28
 msgid "项目状态"
 msgstr "Project status"
 
@@ -3469,12 +3289,12 @@ msgid "最近送审"
 msgstr "Latest submission"
 
 #: templates/projects/group_detail.html:55
-#: templates/projects/group_manage.html:52
+#: templates/projects/group_manage.html:44
 msgid "方案结论"
 msgstr "Decision"
 
 #: templates/projects/group_detail.html:57
-#: templates/projects/group_manage.html:54
+#: templates/projects/group_manage.html:46
 msgid "未提交"
 msgstr "Not submitted"
 
@@ -3482,71 +3302,45 @@ msgstr "Not submitted"
 msgid "项目组信息"
 msgstr "Group details"
 
-#: templates/projects/group_detail.html:75
-#, python-format
-msgid ""
-"本项目组状态为「%(status)s」：不再接受新成员，不能换人、换指导老师或修改项目"
-"信息，也不能申请任何评审。评审记录与项目资料照常可以查看和下载。"
-msgstr ""
-"This group's status is “%(status)s”: it no longer accepts new members, its "
-"members, advisors and project information can no longer be changed, and it "
-"cannot apply for any review. Review records and project materials remain "
-"viewable and downloadable."
-
-#: templates/projects/group_detail.html:90
-msgid ""
-"需要线下模拟答辩时在这里发起申请，写明时间和地点。排期与讨论在「线下答辩」"
-"中，申请人可以随时修改正文，直到申请被关闭。"
-msgstr ""
-"Start a request here when your group needs an offline mock defense, stating "
-"the time and place. Scheduling and discussion happen under “Offline "
-"defenses”, and the applicant can edit the text until the request is closed."
-
-#: templates/projects/group_detail.html:92
-msgid "本组的线下模拟答辩申请都在这里；打开详情可查看安排与讨论。"
-msgstr ""
-"This group’s offline mock-defense requests are listed here; open one to view "
-"the schedule and discussion."
-
-#: templates/projects/group_detail.html:110
+#: templates/projects/group_detail.html:97
 msgid "本组暂无线下模拟答辩申请。"
 msgstr "This group has no offline mock-defense requests yet."
 
-#: templates/projects/group_detail.html:116
+#: templates/projects/group_detail.html:103
 msgid "查看全部排期"
 msgstr "View all schedules"
 
-#: templates/projects/group_detail.html:129
-#: templates/projects/group_manage.html:123
+#: templates/projects/group_detail.html:116
+#: templates/projects/group_manage.html:115
 msgid "角色"
 msgstr "Role"
 
-#: templates/projects/group_detail.html:144
-#: templates/projects/group_manage.html:150
+#: templates/projects/group_detail.html:131
+#: templates/projects/group_manage.html:142
 msgid "暂无成员。"
 msgstr "No members yet."
 
-#: templates/projects/group_detail.html:153
+#: templates/projects/group_detail.html:140
 msgid "竞赛报名"
 msgstr "Competition registrations"
 
-#: templates/projects/group_detail.html:161
+#: templates/projects/group_detail.html:148
 msgid "竞赛"
 msgstr "Competition"
 
-#: templates/projects/group_detail.html:161
+#: templates/projects/group_detail.html:148
 msgid "报名状态"
 msgstr "Registration status"
 
-#: templates/projects/group_detail.html:194
+#: templates/projects/group_detail.html:181
 msgid "该项目组尚未报名任何竞赛。"
 msgstr "This project group has not registered for any competition yet."
 
-#: templates/projects/group_detail.html:213
+#: templates/projects/group_detail.html:200
 msgid "评审记录"
 msgstr "Review history"
 
-#: templates/projects/group_detail.html:228
+#: templates/projects/group_detail.html:215
 #, python-format
 msgid "需 1 名评审人 · 已审结 %(done)s · 提交人 %(by)s"
 msgid_plural "需 %(counter)s 名评审人 · 已审结 %(done)s · 提交人 %(by)s"
@@ -3554,104 +3348,98 @@ msgstr[0] "1 reviewer needed · %(done)s decided · submitted by %(by)s"
 msgstr[1] ""
 "%(counter)s reviewers needed · %(done)s decided · submitted by %(by)s"
 
-#: templates/projects/group_detail.html:241
+#: templates/projects/group_detail.html:228
 msgid "本轮已由超级评审敲定，该初审任务随之结束"
 msgstr ""
 "A super reviewer settled this round, so this preliminary task is closed"
 
-#: templates/projects/group_detail.html:268
+#: templates/projects/group_detail.html:255
 #, python-format
 msgid "评审人 %(number)s"
 msgstr "Reviewer %(number)s"
 
-#: templates/projects/group_detail.html:287
+#: templates/projects/group_detail.html:274
 msgid "下载评审回复"
 msgstr "Download review reply"
 
-#: templates/projects/group_detail.html:293
+#: templates/projects/group_detail.html:280
 msgid "本轮已由超级评审敲定，该评审任务随之结束"
 msgstr "A super reviewer settled this round, so this review task is closed"
 
-#: templates/projects/group_detail.html:300
+#: templates/projects/group_detail.html:287
 msgid "评审任务"
 msgstr "Review tasks"
 
-#: templates/projects/group_detail.html:300
+#: templates/projects/group_detail.html:287
 msgid "暂无"
 msgstr "None"
 
-#: templates/projects/group_detail.html:306
+#: templates/projects/group_detail.html:293
 msgid "暂无评审记录。"
 msgstr "No review history yet."
 
-#: templates/projects/group_detail.html:322
+#: templates/projects/group_detail.html:309
 msgid "点击下载查看全文"
 msgstr "Click to download the full text"
 
-#: templates/projects/group_detail.html:326
-#: templates/projects/group_detail.html:415
-#: templates/projects/group_detail.html:460
-#: templates/projects/group_detail.html:505
+#: templates/projects/group_detail.html:313
+#: templates/projects/group_detail.html:401
+#: templates/projects/group_detail.html:439
+#: templates/projects/group_detail.html:480
 msgid "下载项目资料"
 msgstr "Download materials"
 
-#: templates/projects/group_detail.html:330
-#: templates/projects/group_manage.html:226
+#: templates/projects/group_detail.html:317
+#: templates/projects/group_manage.html:217
 msgid "尚未上传项目资料。"
 msgstr "No materials uploaded yet."
 
-#: templates/projects/group_detail.html:337
+#: templates/projects/group_detail.html:324
 msgid "评审回复归档"
 msgstr "Archived review replies"
 
-#: templates/projects/group_detail.html:351
+#: templates/projects/group_detail.html:338
 msgid "下载"
 msgstr "Download"
 
-#: templates/projects/group_detail.html:357
-msgid "评审通过后，评审人上传的评审回复会归档到这里。"
-msgstr ""
-"Once a round is approved, the review replies uploaded by reviewers are "
-"archived here."
-
-#: templates/projects/group_detail.html:364
+#: templates/projects/group_detail.html:350
 msgid "方案状态"
 msgstr "Proposal status"
 
-#: templates/projects/group_detail.html:368 templates/reviews/queue.html:233
-#: templates/reviews/queue.html:270 templates/reviews/queue.html:298
-#: templates/reviews/queue.html:335
+#: templates/projects/group_detail.html:354 templates/reviews/queue.html:227
+#: templates/reviews/queue.html:264 templates/reviews/queue.html:292
+#: templates/reviews/queue.html:329
 msgid "轮次"
 msgstr "Round"
 
-#: templates/projects/group_detail.html:373
+#: templates/projects/group_detail.html:359
 msgid "待初审人给意见"
 msgstr "Awaiting the preliminary reviewer's opinion"
 
-#: templates/projects/group_detail.html:375
+#: templates/projects/group_detail.html:361
 msgid "评审进度"
 msgstr "Review progress"
 
-#: templates/projects/group_detail.html:377 templates/reviews/queue.html:233
-#: templates/reviews/queue.html:298
+#: templates/projects/group_detail.html:363 templates/reviews/queue.html:227
+#: templates/reviews/queue.html:292
 msgid "结论"
 msgstr "Decision"
 
-#: templates/projects/group_detail.html:381
+#: templates/projects/group_detail.html:367
 msgid "方案已通过，可按此推进项目。"
 msgstr "The proposal is approved — go ahead with the project."
 
-#: templates/projects/group_detail.html:384
+#: templates/projects/group_detail.html:370
 msgid "请根据评审意见修改项目资料后重新提交。"
 msgstr "Revise the materials according to the review comments and resubmit."
 
-#: templates/projects/group_detail.html:386
+#: templates/projects/group_detail.html:372
 msgid "本轮由初审打回（没有进入评审），请根据初审意见修改项目资料后重新提交。"
 msgstr ""
 "This round was sent back at preliminary review (it never reached the "
 "reviewers); revise the materials accordingly and resubmit."
 
-#: templates/projects/group_detail.html:389
+#: templates/projects/group_detail.html:375
 #, python-format
 msgid "等待初审人给出意见；初审通过后由初审人指定 1 名评审人。"
 msgid_plural ""
@@ -3663,7 +3451,7 @@ msgstr[1] ""
 "Waiting for the preliminary reviewer's decision; once it passes, the "
 "preliminary reviewer assigns %(counter)s reviewers."
 
-#: templates/projects/group_detail.html:391
+#: templates/projects/group_detail.html:377
 #, python-format
 msgid "等待评审人提交意见；1 名评审人全部通过后方案即为通过。"
 msgid_plural "等待评审人提交意见；%(counter)s 名评审人全部通过后方案即为通过。"
@@ -3674,15 +3462,15 @@ msgstr[1] ""
 "Waiting for the reviewers to respond; the proposal is approved once all "
 "%(counter)s reviewers approve."
 
-#: templates/projects/group_detail.html:395
+#: templates/projects/group_detail.html:381
 msgid "尚未提交评审。"
 msgstr "Not submitted for review yet."
 
-#: templates/projects/group_detail.html:404
+#: templates/projects/group_detail.html:390
 msgid "一票决定"
 msgstr "One vote decides"
 
-#: templates/projects/group_detail.html:408
+#: templates/projects/group_detail.html:394
 #, python-format
 msgid ""
 "你的决定会立即敲定第 %(round)s 轮，本轮尚未提交的 1 个任务（初审／评审）会随"
@@ -3699,124 +3487,87 @@ msgstr[1] ""
 "still open this round (preliminary and review) are released right away. "
 "Download the materials first, and attach a review reply if you wish."
 
-#: templates/projects/group_detail.html:438
+#: templates/projects/group_detail.html:424
 msgid "提交超级评审"
 msgstr "Submit super review"
 
-#: templates/projects/group_detail.html:448
+#: templates/projects/group_detail.html:434
 msgid "我的初审"
 msgstr "My preliminary review"
 
-#: templates/projects/group_detail.html:453
-#, python-format
-msgid ""
-"你是第 %(round)s 轮的初审人：请先下载项目资料阅读， 再决定放行还是打回。通过"
-"前请先指定 %(required)s 名评审人； 打回则本轮直接结束，项目组修改后可重新提"
-"交。"
-msgstr ""
-"You are the preliminary reviewer for round %(round)s: download the materials "
-"first, then decide whether to pass them or send them back. Before approving, "
-"choose %(required)s reviewers. If you send it back, the round ends and the "
-"group can revise and resubmit."
-
-#: templates/projects/group_detail.html:476
+#: templates/projects/group_detail.html:454
 #: templates/reviews/reviewer_picker.html:15
 msgid "指定评审人"
 msgstr "Choose reviewers"
 
-#: templates/projects/group_detail.html:479
-#, python-format
-msgid "通过时需恰好指定 %(required)s 名评审人；打回不需要指定。"
-msgstr ""
-"Approval requires exactly %(required)s reviewers; sending it back needs none."
-
-#: templates/projects/group_detail.html:488
+#: templates/projects/group_detail.html:464
 msgid "提交初审"
 msgstr "Submit preliminary decision"
 
-#: templates/projects/group_detail.html:499 templates/reviews/queue.html:16
+#: templates/projects/group_detail.html:475 templates/reviews/queue.html:16
 msgid "我的评审"
 msgstr "My reviews"
 
 #: templates/projects/group_detail.html:503
-msgid ""
-"请先下载本轮项目资料，阅读后填写评审意见与决定；如有需要补充的材料，可作为评"
-"审回复一并上传。"
-msgstr ""
-"Download this round's materials, then record your decision and comments; if "
-"you have supporting files, upload them as a review reply."
-
-#: templates/projects/group_detail.html:528
 msgid "完成评审"
 msgstr "Submit review"
 
-#: templates/projects/group_list.html:19
-#, python-format
-msgid "共 1 个项目组。所有成员都看得到全部项目组，都能申请加入。"
-msgid_plural ""
-"共 %(counter)s 个项目组。所有成员都看得到全部项目组，都能申请加入。"
-msgstr[0] ""
-"1 project group. Every member can see them all and apply to join any of them."
-msgstr[1] ""
-"%(counter)s project groups. Every member can see them all and apply to join "
-"any of them."
-
-#: templates/projects/group_list.html:24
+#: templates/projects/group_list.html:20
 msgid "创建申请审核中"
 msgstr "Creation request under review"
 
-#: templates/projects/group_list.html:37
+#: templates/projects/group_list.html:33
 msgid "搜索组名、联系人、成员或指导老师"
 msgstr "Search by group name, contact, member or advisor"
 
-#: templates/projects/group_list.html:38
+#: templates/projects/group_list.html:34
 msgid "搜索项目组"
 msgstr "Search project groups"
 
-#: templates/projects/group_list.html:47 templates/projects/group_list.html:49
+#: templates/projects/group_list.html:43 templates/projects/group_list.html:45
 msgid "我的项目组"
 msgstr "My project groups"
 
-#: templates/projects/group_list.html:68
+#: templates/projects/group_list.html:64
 #, python-format
 msgid "1 人"
 msgid_plural "%(counter)s 人"
 msgstr[0] "1 member"
 msgstr[1] "%(counter)s members"
 
-#: templates/projects/group_list.html:81
+#: templates/projects/group_list.html:77
 msgid "成员名单"
 msgstr "Member list"
 
-#: templates/projects/group_list.html:86
+#: templates/projects/group_list.html:82
 msgid "暂无成员"
 msgstr "No members"
 
-#: templates/projects/group_list.html:100
+#: templates/projects/group_list.html:96
 msgid "已加入"
 msgstr "Joined"
 
-#: templates/projects/group_list.html:104
+#: templates/projects/group_list.html:100
 msgid "不再接受新成员"
 msgstr "No longer accepting members"
 
-#: templates/projects/group_list.html:106
+#: templates/projects/group_list.html:102
 msgid "申请审核中"
 msgstr "Application under review"
 
-#: templates/projects/group_list.html:108
+#: templates/projects/group_list.html:104
 msgid "申请加入"
 msgstr "Apply to join"
 
-#: templates/projects/group_list.html:115
+#: templates/projects/group_list.html:111
 msgid "没有匹配的项目组。"
 msgstr "No project groups match your search."
 
-#: templates/projects/group_list.html:117
+#: templates/projects/group_list.html:113
 msgid "你还没有加入任何项目组。"
 msgstr "You have not joined any project group yet."
 
-#: templates/projects/group_list.html:119
+#: templates/projects/group_list.html:115
 msgid "暂时没有项目组。"
 msgstr "No project groups yet."
 
@@ -3830,36 +3581,31 @@ msgstr "Manage %(name)s"
 msgid "管理「%(name)s」"
 msgstr "Manage “%(name)s”"
 
-#: templates/projects/group_manage.html:25
-#, python-format
-msgid "第 %(round)s 轮 %(status)s"
-msgstr "Round %(round)s · %(status)s"
-
-#: templates/projects/group_manage.html:29
+#: templates/projects/group_manage.html:21
 msgid "查看项目组详情"
 msgstr "View group details"
 
-#: templates/projects/group_manage.html:40
+#: templates/projects/group_manage.html:32
 msgid "待处理申请"
 msgstr "Pending applications"
 
-#: templates/projects/group_manage.html:41
+#: templates/projects/group_manage.html:33
 #, python-format
 msgid "1<small>条</small>"
 msgid_plural "%(counter)s<small>条</small>"
 msgstr[0] "1<small>application</small>"
 msgstr[1] "%(counter)s<small>applications</small>"
 
-#: templates/projects/group_manage.html:48
+#: templates/projects/group_manage.html:40
 msgid "当前轮次"
 msgstr "Current round"
 
-#: templates/projects/group_manage.html:63
+#: templates/projects/group_manage.html:55
 #, python-format
 msgid "本项目组状态为「%(status)s」"
 msgstr "This group's status is “%(status)s”"
 
-#: templates/projects/group_manage.html:68
+#: templates/projects/group_manage.html:60
 #, python-format
 msgid ""
 "本项目组状态为「%(status)s」：不能申请任何评审，也不能换人、换指导老师或修改"
@@ -3873,144 +3619,78 @@ msgstr ""
 "viewable and downloadable. To restore it, ask an administrator to resume it "
 "in the admin backend."
 
-#: templates/projects/group_manage.html:103 templates/reviews/queue.html:61
+#: templates/projects/group_manage.html:95 templates/reviews/queue.html:55
 msgid "拒绝"
 msgstr "Reject"
 
-#: templates/projects/group_manage.html:109
+#: templates/projects/group_manage.html:101
 msgid "暂无待审核申请。"
 msgstr "No pending applications."
 
-#: templates/projects/group_manage.html:140
+#: templates/projects/group_manage.html:132
 msgid "已冻结"
 msgstr "Frozen"
 
-#: templates/projects/group_manage.html:144
+#: templates/projects/group_manage.html:136
 msgid "移出"
 msgstr "Remove"
 
-#: templates/projects/group_manage.html:170
+#: templates/projects/group_manage.html:162
 msgid "保存介绍"
 msgstr "Save description"
 
-#: templates/projects/group_manage.html:179
+#: templates/projects/group_manage.html:171
 msgid "学院与指导老师"
 msgstr "College and advisors"
 
-#: templates/projects/group_manage.html:180
+#: templates/projects/group_manage.html:172
 msgid "指导老师最多 3 位"
 msgstr "At most 3 advisors"
 
-#: templates/projects/group_manage.html:195
-msgid "指导老师最多 3 位，留空表示没有这一位；保存后按填写顺序依次排列。"
-msgstr ""
-"At most 3 advisors; leave a slot blank to omit it. Saved advisors are listed "
-"in the order you fill them in."
-
-#: templates/projects/group_manage.html:198
+#: templates/projects/group_manage.html:189
 msgid "保存学院与指导老师"
 msgstr "Save college and advisors"
 
-#: templates/projects/group_manage.html:218
+#: templates/projects/group_manage.html:209
 msgid "不超过 500 MB"
 msgstr "up to 500 MB"
 
-#: templates/projects/group_manage.html:222
+#: templates/projects/group_manage.html:213
 msgid "下载当前项目资料"
 msgstr "Download current materials"
 
-#: templates/projects/group_manage.html:238
+#: templates/projects/group_manage.html:229
 msgid "上传 / 更新项目资料"
 msgstr "Upload / update materials"
 
-#: templates/projects/group_manage.html:247
-#: templates/projects/group_manage.html:299
+#: templates/projects/group_manage.html:238
+#: templates/projects/group_manage.html:267
 msgid "提交审核"
 msgstr "Submit for review"
 
-#: templates/projects/group_manage.html:249
+#: templates/projects/group_manage.html:240
 msgid "本轮未结束"
 msgstr "Round in progress"
 
-#: templates/projects/group_manage.html:257
+#: templates/projects/group_manage.html:248
 #, python-format
 msgid "本项目组状态为「%(status)s」，不能再申请任何评审。"
 msgstr ""
 "This group's status is “%(status)s”; it can no longer apply for any review."
 
-#: templates/projects/group_manage.html:264
-#, python-format
-msgid ""
-"第 %(round)s 轮送审正在初审中，等待初审人给出意见； 初审通过后由初审人指定 "
-"%(required)s 名评审人， 初审打回则本轮直接结束。"
-msgstr ""
-"Round %(round)s is in preliminary review, waiting for that reviewer's "
-"decision. If it passes, the preliminary reviewer assigns %(required)s "
-"reviewers; if it is sent back, the round ends."
-
-#: templates/projects/group_manage.html:270
-#, python-format
-msgid ""
-"第 %(round)s 轮评审尚未结束 （已审结 %(done)s / %(required)s）， 需等本轮出结"
-"论后才能提交下一轮。"
-msgstr ""
-"Round %(round)s is still under review (%(done)s / %(required)s decided); you "
-"can submit the next round once this one has a decision."
-
-#: templates/projects/group_manage.html:276
-msgid "同一条送审不会被重复提交。"
-msgstr "The same submission is never sent twice."
-
-#: templates/projects/group_manage.html:291
-msgid ""
-"提交后先由 1 名初审人初审，通过后才由初审人按所选类型指定评审人；全部评审人通"
-"过后，本项目组方案即通过。"
-msgstr ""
-"After submission one preliminary reviewer looks at it; once it passes, that "
-"reviewer assigns reviewers according to the type you chose, and the proposal "
-"is approved when all of them approve."
-
-#: templates/projects/group_manage.html:292
-msgid ""
-"可申请的评审类型由项目状态与是否报名竞赛共同决定；竞赛类送审要求本项目组已在"
-"竞赛页报名至少一项竞赛。"
-msgstr ""
-"Which review types can be applied for depends on both the project status and "
-"whether the group has registered for a competition; competition reviews "
-"require this group to have registered for at least one competition on the "
-"competitions page."
-
-#: templates/projects/group_manage.html:293
-msgid ""
-"初审人与评审人姓名只对本轮提交人可见；超级评审对项目组匿名。提交人可直接私信"
-"初审人或评审人。"
-msgstr ""
-"The preliminary reviewer's and the assigned reviewers' names are visible "
-"only to this round's submitter; super reviewers remain anonymous to the "
-"group. The submitter can message the preliminary reviewer or any assigned "
-"reviewer directly."
-
-#: templates/projects/group_manage.html:294
-msgid "评审人可另附评审回复。"
-msgstr "Reviewers may attach a review reply."
-
-#: templates/projects/group_manage.html:307
+#: templates/projects/group_manage.html:275
 msgid "转让联系人"
 msgstr "Transfer contact"
 
-#: templates/projects/group_manage.html:310
+#: templates/projects/group_manage.html:278
 msgid "本项目组已冻结，不能转让联系人。"
 msgstr "This group is frozen; the contact role cannot be transferred."
 
-#: templates/projects/group_manage.html:312
-msgid "转让后你仍是本项目组的普通成员。"
-msgstr "After transferring, you remain an ordinary member of this group."
-
-#: templates/projects/group_manage.html:323
+#: templates/projects/group_manage.html:289
 msgid "转让"
 msgstr "Transfer"
 
-#: templates/projects/group_manage.html:327
+#: templates/projects/group_manage.html:293
 msgid "暂无可转让的成员。"
 msgstr "No member to transfer to."
 
@@ -4022,187 +3702,147 @@ msgstr "Accounts are issued by administrators; there is no self sign-up."
 msgid "登录"
 msgstr "Log in"
 
-#: templates/reviews/queue.html:18
-msgid ""
-"初审或审阅分配给你的项目资料并给出意见；初审人、评审人与超级评审对项目组一律"
-"匿名。"
-msgstr ""
-"Run preliminary reviews or review the materials assigned to you and give "
-"your decision; preliminary reviewers, reviewers and super reviewers are all "
-"anonymous to the group."
-
-#: templates/reviews/queue.html:19
-msgid "项目组创建申请由全体管理员在这里共同处理，任一人同意即通过。"
-msgstr ""
-"Creation requests are handled here by all administrators together; the first "
-"approval settles it."
-
-#: templates/reviews/queue.html:20
-msgid "作为超级评审，你还可以看到全部进行中的评审，并对其直接通过或打回。"
-msgstr ""
-"As a super reviewer you also see every round in progress and can approve or "
-"send it back directly."
-
-#: templates/reviews/queue.html:32
+#: templates/reviews/queue.html:27
 msgid "创建项目组申请"
 msgstr "Project group creation requests"
 
-#: templates/reviews/queue.html:36
-msgid ""
-"任何成员都可以申请创建项目组，申请人为项目组联系人。任一位管理员同意即视为审"
-"核通过并即刻建组，其他管理员的这条待办随之消失；拒绝后申请人可修改重交。"
-msgstr ""
-"Any member can apply to create a project group, and the applicant becomes "
-"its contact. One administrator's approval creates the group immediately and "
-"clears the item from the other administrators' queues; after a rejection the "
-"applicant can revise and resubmit."
-
-#: templates/reviews/queue.html:50
+#: templates/reviews/queue.html:44
 #, python-format
 msgid "指导老师 %(advisors)s"
 msgstr "Advisors %(advisors)s"
 
-#: templates/reviews/queue.html:57
+#: templates/reviews/queue.html:51
 msgid "同意"
 msgstr "Approve"
 
-#: templates/reviews/queue.html:77 templates/reviews/queue.html:83
-#: templates/reviews/queue.html:89 templates/reviews/queue.html:95
-#: templates/reviews/queue.html:100
+#: templates/reviews/queue.html:71 templates/reviews/queue.html:77
+#: templates/reviews/queue.html:83 templates/reviews/queue.html:89
+#: templates/reviews/queue.html:94
 #, python-format
 msgid "1<small>份</small>"
 msgid_plural "%(counter)s<small>份</small>"
 msgstr[0] "1<small>proposal</small>"
 msgstr[1] "%(counter)s<small>proposals</small>"
 
-#: templates/reviews/queue.html:88
+#: templates/reviews/queue.html:82
 msgid "已完成初审"
 msgstr "Completed preliminary"
 
-#: templates/reviews/queue.html:94
+#: templates/reviews/queue.html:88
 msgid "已完成评审"
 msgstr "Completed reviews"
 
-#: templates/reviews/queue.html:110
+#: templates/reviews/queue.html:104
 msgid "全部进行中"
 msgstr "All in progress"
 
-#: templates/reviews/queue.html:127
+#: templates/reviews/queue.html:121
 #, python-format
 msgid "需 1 名评审人 · 已审结 %(done)s"
 msgid_plural "需 %(counter)s 名评审人 · 已审结 %(done)s"
 msgstr[0] "1 reviewer needed · %(done)s decided"
 msgstr[1] "%(counter)s reviewers needed · %(done)s decided"
 
-#: templates/reviews/queue.html:131
+#: templates/reviews/queue.html:125
 msgid "不可行使"
 msgstr "Cannot use"
 
-#: templates/reviews/queue.html:132
+#: templates/reviews/queue.html:126
 #, python-format
 msgid "超级评审不可行使：%(reason)s。"
 msgstr "The super reviewer power cannot be used: %(reason)s."
 
-#: templates/reviews/queue.html:137
+#: templates/reviews/queue.html:131
 msgid "查看项目资料"
 msgstr "View materials"
 
-#: templates/reviews/queue.html:137
+#: templates/reviews/queue.html:131
 msgid "查看项目资料并决定"
 msgstr "View materials and decide"
 
-#: templates/reviews/queue.html:143
+#: templates/reviews/queue.html:137
 msgid "当前没有进行中的评审。"
 msgstr "No rounds in progress."
 
-#: templates/reviews/queue.html:172
+#: templates/reviews/queue.html:166
 #, python-format
 msgid "通过后需 1 名评审人"
 msgid_plural "通过后需 %(counter)s 名评审人"
 msgstr[0] "1 reviewer needed after approval"
 msgstr[1] "%(counter)s reviewers needed after approval"
 
-#: templates/reviews/queue.html:175
+#: templates/reviews/queue.html:169
 msgid "进入项目组详情并初审"
 msgstr "Open the group and review"
 
-#: templates/reviews/queue.html:180
+#: templates/reviews/queue.html:174
 msgid "暂无待初审的项目资料。"
 msgstr "No materials awaiting preliminary review."
 
-#: templates/reviews/queue.html:207
+#: templates/reviews/queue.html:201
 #, python-format
 msgid "需 1 名评审人"
 msgid_plural "需 %(counter)s 名评审人"
 msgstr[0] "1 reviewer needed"
 msgstr[1] "%(counter)s reviewers needed"
 
-#: templates/reviews/queue.html:210
+#: templates/reviews/queue.html:204
 msgid "进入项目组详情并评审"
 msgstr "Open the group and review"
 
-#: templates/reviews/queue.html:215
+#: templates/reviews/queue.html:209
 msgid "暂无待评审的项目资料。"
 msgstr "No materials awaiting review."
 
-#: templates/reviews/queue.html:227
+#: templates/reviews/queue.html:221
 msgid "已完成的初审"
 msgstr "Completed preliminary reviews"
 
-#: templates/reviews/queue.html:254
+#: templates/reviews/queue.html:248
 msgid "暂无已完成的初审。"
 msgstr "No completed preliminary reviews."
 
-#: templates/reviews/queue.html:264
+#: templates/reviews/queue.html:258
 msgid "已释放的初审"
 msgstr "Released preliminary reviews"
 
-#: templates/reviews/queue.html:277
+#: templates/reviews/queue.html:271
 msgid "本轮已由超级评审敲定，无需再初审"
 msgstr "A super reviewer settled this round; no preliminary review needed"
 
-#: templates/reviews/queue.html:292
+#: templates/reviews/queue.html:286
 msgid "已完成的评审"
 msgstr "Completed reviews"
 
-#: templates/reviews/queue.html:319
+#: templates/reviews/queue.html:313
 msgid "暂无已完成的评审。"
 msgstr "No completed reviews."
 
-#: templates/reviews/queue.html:342
+#: templates/reviews/queue.html:336
 msgid "本轮已由超级评审敲定，无需再审"
 msgstr "A super reviewer settled this round; no review needed"
 
-#: templates/reviews/reviewer_picker.html:16
-msgid ""
-"通过初审后，由你指定的评审人接手本轮。列表只含当前可接手的人；「已有进行中的"
-"评审任务」不影响指定，只是提示他们手上还有活。"
-msgstr ""
-"Your chosen reviewers take over this round once you approve. The list only "
-"contains people who can take it now; “has an ongoing review task” does not "
-"block selection, it just shows they already have work in hand."
-
-#: templates/reviews/reviewer_picker.html:18
+#: templates/reviews/reviewer_picker.html:17
 #, python-format
 msgid "最多选择 %(required)s 名评审人"
 msgstr "Choose at most %(required)s reviewers"
 
-#: templates/reviews/reviewer_picker.html:28
+#: templates/reviews/reviewer_picker.html:27
 msgid "已有进行中的评审任务"
 msgstr "Has an ongoing review task"
 
-#: templates/reviews/reviewer_picker.html:30
+#: templates/reviews/reviewer_picker.html:29
 msgid "空闲"
 msgstr "Available"
 
-#: templates/reviews/reviewer_picker.html:34
+#: templates/reviews/reviewer_picker.html:33
 msgid "暂无简介"
 msgstr "No bio yet"
 
-#: templates/reviews/reviewer_picker.html:39
+#: templates/reviews/reviewer_picker.html:38
 msgid "当前没有可指定的评审人。"
 msgstr "No reviewers are available to choose right now."
 
-#: templates/reviews/reviewer_picker.html:43
+#: templates/reviews/reviewer_picker.html:42
 msgid "完成选择"
 msgstr "Done"

@@ -14,9 +14,6 @@
         <div class="head-row">
             <div>
                 <h1>{% if user.is_staff %}{% translate "全部借用记录" %}{% else %}{% translate "我的借用记录" %}{% endif %}</h1>
-                <div class="sub">
-                    {% if user.is_staff %}{% translate "管理员可代成员登记归还。" %}{% else %}{% translate "只显示你自己的借用记录；归还后库存回补。" %}{% endif %}
-                </div>
             </div>
         </div>
     </div>
