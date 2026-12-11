@@ -16,11 +16,13 @@ from notices import services as notices_services
 
 from . import lifecycle
 from .models import (
+    MANUAL_MEMBER_NAME_MAX_LENGTH,
     MAX_ADVISORS_PER_GROUP,
     GroupCreateRequest,
     GroupJoinRequest,
     ProjectAdvisor,
     ProjectGroup,
+    ProjectGroupManualMember,
 )
 
 
@@ -355,6 +357,53 @@ def remove_group_member(*, group, member, actor, request=None):
         user=actor,
         target=group,
         detail={"member_id": member.pk},
+        request=request,
+    )
+    return group
+
+
+def add_manual_member(*, group, name, actor, request=None):
+    """Record a member by name only; no account is created or looked up.
+
+    The name is deliberately not compared with existing members or with other
+    manually added names: duplicates are allowed, and a person who later gets
+    an account is not linked to this row.
+    """
+    name = (name or "").strip()
+    if not name:
+        raise GroupManagementError(_("请输入成员姓名。"))
+    if len(name) > MANUAL_MEMBER_NAME_MAX_LENGTH:
+        raise GroupManagementError(
+            _("成员姓名最多 %(max)s 个字符。")
+            % {"max": MANUAL_MEMBER_NAME_MAX_LENGTH}
+        )
+    require_unfrozen(group, GroupManagementError)
+    with transaction.atomic():
+        member = ProjectGroupManualMember.objects.create(group=group, name=name)
+    record_audit(
+        action="projects.member.add_manual",
+        user=actor,
+        target=group,
+        detail={"manual_member_id": member.pk, "name": name},
+        request=request,
+    )
+    return member
+
+
+def remove_manual_member(*, group, member, actor, request=None):
+    """Remove one manually added name; the row must belong to ``group``."""
+    require_unfrozen(group, GroupManagementError)
+    if member.group_id != group.pk:
+        raise GroupManagementError(_("该成员不属于此项目组。"))
+    with transaction.atomic():
+        member_id = member.pk
+        name = member.name
+        member.delete()
+    record_audit(
+        action="projects.member.remove_manual",
+        user=actor,
+        target=group,
+        detail={"manual_member_id": member_id, "name": name},
         request=request,
     )
     return group

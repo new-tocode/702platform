@@ -170,6 +170,10 @@ class ProjectAdvisor(models.Model):
         return f"{self.group.name} · {self.name}"
 
 
+#: 手动添加成员姓名的上限；表单与服务都从这里取，避免三处各写一个数字。
+MANUAL_MEMBER_NAME_MAX_LENGTH = 128
+
+
 class ProjectGroupManualMember(models.Model):
     """A member recorded by name only — no account, no permissions.
 
@@ -187,7 +191,7 @@ class ProjectGroupManualMember(models.Model):
         related_name="manual_members",
         verbose_name="项目组",
     )
-    name = models.CharField("姓名", max_length=128)
+    name = models.CharField("姓名", max_length=MANUAL_MEMBER_NAME_MAX_LENGTH)
     created_at = models.DateTimeField("添加时间", auto_now_add=True)
 
     class Meta:
