@@ -71,11 +71,16 @@
 
                 <h3 class="minor-head">{% translate "成员名单" %}</h3>
                 <p class="member-line">
-                    {% for member in row.group.members.all %}
-                        <span class="member">{{ member.profile.full_name|default:member.username }}</span>
-                    {% empty %}
+                    {% if row.group.members.all or row.group.manual_members.all %}
+                        {% for member in row.group.members.all %}
+                            <span class="member">{{ member.profile.full_name|default:member.username }}</span>
+                        {% endfor %}
+                        {% for member in row.group.manual_members.all %}
+                            <span class="member">{{ member.name }}</span>
+                        {% endfor %}
+                    {% else %}
                         <span class="muted">{% translate "暂无成员" %}</span>
-                    {% endfor %}
+                    {% endif %}
                 </p>
 
                 <div class="btn-row">

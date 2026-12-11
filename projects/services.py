@@ -16,11 +16,13 @@ from notices import services as notices_services
 
 from . import lifecycle
 from .models import (
+    MANUAL_MEMBER_NAME_MAX_LENGTH,
     MAX_ADVISORS_PER_GROUP,
     GroupCreateRequest,
     GroupJoinRequest,
     ProjectAdvisor,
     ProjectGroup,
+    ProjectGroupManualMember,
 )
 
 
@@ -355,6 +357,62 @@ def remove_group_member(*, group, member, actor, request=None):
         user=actor,
         target=group,
         detail={"member_id": member.pk},
+        request=request,
+    )
+    return group
+
+
+def add_manual_member(*, group, name, actor, request=None):
+    """Record a member by name only; no account is created or looked up.
+
+    The name is deliberately not compared with existing members or with other
+    manually added names: duplicates are allowed, and a person who later gets
+    an account is not linked to this row.
+    """
+    name = (name or "").strip()
+    if not name:
+        raise GroupManagementError(_("请输入成员姓名。"))
+    if len(name) > MANUAL_MEMBER_NAME_MAX_LENGTH:
+        raise GroupManagementError(
+            _("成员姓名最多 %(max)s 个字符。")
+            % {"max": MANUAL_MEMBER_NAME_MAX_LENGTH}
+        )
+    with transaction.atomic():
+        # 冻结判定必须在锁内重做：视图拿到的 group 只是快照，管理员的中止／
+        # 结题可能正好落在「取组」与「写入」之间。
+        locked = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        require_unfrozen(locked, GroupManagementError)
+        member = ProjectGroupManualMember.objects.create(group=locked, name=name)
+    record_audit(
+        action="projects.member.add_manual",
+        user=actor,
+        target=group,
+        detail={"manual_member_id": member.pk, "name": name},
+        request=request,
+    )
+    return member
+
+
+def remove_manual_member(*, group, member, actor, request=None):
+    """Remove one manually added name; the row must belong to ``group``."""
+    with transaction.atomic():
+        # 同上：在组行锁内复查冻结，避免刚被中止／结题的组还能删名单。
+        locked = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        require_unfrozen(locked, GroupManagementError)
+        if member.group_id != locked.pk:
+            raise GroupManagementError(_("该成员不属于此项目组。"))
+        member_id = member.pk
+        name = member.name
+        deleted, _ = ProjectGroupManualMember.objects.filter(
+            pk=member.pk, group=locked
+        ).delete()
+        if not deleted:
+            raise GroupManagementError(_("该成员已不在名单中。"))
+    record_audit(
+        action="projects.member.remove_manual",
+        user=actor,
+        target=group,
+        detail={"manual_member_id": member_id, "name": name},
         request=request,
     )
     return group

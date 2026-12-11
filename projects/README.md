@@ -1,7 +1,8 @@
 # projects 模块
 
 > 项目组：组本身、联系人（由 `leader` 计算）、指导老师、入组申请、建组申请，以及项目资料的校验、上传与取件。
-> 不做评审本身（轮次、任务、结论、评审回复与归档都在 `reviews`），不存任何联系人／成员身份；
+> 不做评审本身（轮次、任务、结论、评审回复与归档都在 `reviews`），不存任何联系人／账号成员身份
+> （管理页手工添加的无账号姓名是唯一例外，见下，不构成身份）；
 > `reviews`、`competitions`、`equipment`、`notices`、`accounts` 都来问它的 `permissions`／`selectors` 取口径。
 
 **什么时候看**：改项目组成员关系、指导老师槽位、入组／建组申请流程，或回答「谁能看、谁能管这个项目组」时。
@@ -16,7 +17,7 @@
 | 详情页上的「竞赛报名」区块（本组报了哪几场竞赛） | `competitions`。`projects.views.group_detail` 在函数体内局部 import `competitions.panels.group_detail_context` 装配它，与评审那一半同理 |
 | 评审资格判定，以及「凭评审身份能不能看这个组」 | `reviews.permissions`（`has_review_claim`）。`can_view_group` 只委托这一次，不在本模块重写 |
 | 教师账号、把指导老师关联成用户 | 不做：指导老师是纯文本姓名，没有可指向的账号 |
-| 存联系人／成员身份（auth 用户组、独立 membership 表） | 不做：身份由 `ProjectGroup.leader` / `.members` 计算；后台只给只读名册，不给分配入口 |
+| 存联系人／成员身份（auth 用户组、独立 membership 表） | 不做：身份由 `ProjectGroup.leader` / `.members` 计算；后台只给只读名册，不给分配入口。唯一例外是管理页手工添加的无账号姓名（`ProjectGroupManualMember`）——只是名册文本，不是身份，也不指向任何用户 |
 | 「谁算管理员」 | `core.permissions.is_admin`。`can_decide_group_create_requests` 只是业务语义名，函数体委托过去 |
 | 受保护件的 HTTP 响应 | `core.downloads.serve_file`。本模块判权限后调用，并把 `group.sha256` 附上响应头 |
 | 消息的呈现与去向 | `notices`。本模块只在服务里调 `notices.services` 写事件消息 |
@@ -69,8 +70,16 @@
   这是 `(group, sort_order)` 唯一约束在编辑时始终可满足的原因；保留空洞或乱序写入会撞约束。
 - **申请状态只有一个写入点**：`services` 里那四个 `approve_*/reject_*` 函数，全部在事务内先
   `select_for_update()` 再复查 `pending`。后台对两张申请表是 `ReadOnlyAdminMixin`，只能看。
+- **手工姓名不是成员身份**：`ProjectGroupManualMember` 只供名单展示；`members`、`is_project_member`、
+  评审资格、竞赛报名成员候选、设备借用仍只认 `auth.User`。手工姓名不产生通知，也不能成为联系人。
+- **手工姓名的增删只在管理页服务里**：`add_manual_member` / `remove_manual_member` 都在事务内
+  锁住组行、复查 `require_unfrozen`；不查重（同组重名允许），也不与账号成员比对。移除按
+  `(group, pk)` 取行，跨组或已删除的行不泄露存在性，只提示「已不在名单中」。
+- **人数与名单同口径**：列表卡片的 `member_count`、详情页与管理页的人数都是「账号成员 + 手工姓名」；
+  `search_groups` 也匹配手工姓名，页面上看得见就搜得着。
 - **唯一真相源清单**：联系人身份 → `ProjectGroup.leader`；指导老师上限 → `MAX_ADVISORS_PER_GROUP`；
-  轮次与任务状态 → `reviews.lifecycle.transition()`（不属于本模块）。
+  手工姓名长度 → `MANUAL_MEMBER_NAME_MAX_LENGTH`；轮次与任务状态 → `reviews.lifecycle.transition()`
+  （不属于本模块）。
 - **锁的是申请行，不是组行**：两个人同时点通过，第二个在锁后复查到状态已变，得到「该申请已被处理」。
   入组与建组两条路都是这个形状（**真并发没有用例**，见下）。
 
@@ -79,7 +88,7 @@
 - **冻结挡不住后台补录**：与截止时间同口径——`can_register_group` 拦的是前台三入口，
   `CompetitionRegistrationAdminForm` 不问冻结，后台仍能为已结题／已中止的组补录报名。
   这是有意的：报给主办方的档案要由人处理，别顺手在后台表单里「补齐」这道校验。
-- **「改这个组」的范围是逐条列的**：换人、换指导老师、改项目信息（含介绍与项目资料）、
+- **「改这个组」的范围是逐条列的**：换人、增删手工姓名、换指导老师、改项目信息（含介绍与项目资料）、
   申请入组、送审、竞赛报名、新建线下答辩申请。设备借用、发帖这类**不属于某个组**的动作
   不在冻结范围内——被移出组的人仍要能还设备，这条既有约定不受影响。
 - **存量项目组的状态靠迁移回填**：`projects/0014` 按已通过的轮次**顺序**重放（立项类推到
@@ -97,6 +106,9 @@
   「管理员或本组成员」，不是 `can_view_group`；评审人凭任务能打开详情页，但列表不会因此多出链接。
 - **「联系人恒为成员」没有数据库约束**：只靠 `ProjectGroup.save()` 与后台 `sync_group_membership()`
   两处补偿。`QuerySet.update()`、直接 `members.remove(leader)`、或任何跳过 `save()` 的写入都会破坏它。
+- **后台「项目组成员」名册只列账号成员**：手工姓名只能在管理页增删，后台没有编辑入口（管理员本来
+  就能开管理页）。后台项目组列表的「成员数」仍是 `members.count()`，不把手工姓名算进去。
+- **同组重名没有数据库约束**：这是刻意的，添加时不比对；重复行会并排列在名单里，逐条移除。
 - **提高指导老师上限要动迁移**：`GroupCreateRequest.advisor_1..3` 是三个固定列，
   `GroupCreateRequestForm` / `GroupInfoForm` 也各自显式声明三个字段；常量之外这些地方都要跟着改。
 - **详情页的「竞赛报名」区块不另判可见性**：能打开详情页的人就看得到本组报了哪些竞赛
@@ -119,3 +131,6 @@
 
 - **为什么建组申请用三个固定列**（`advisor_1..3`）而不是子表：申请不是项目组，不为临时草稿建子表；
   代价是把上限提到 3 以上要动迁移。
+- **为什么无账号姓名用子表，而不是塞进 `ProjectGroup` 的 JSON／文本**：删除要按行定位，JSON 列表
+  删一个名字得整份重写，两人同时增删会互相覆盖；子表一行一个名字，URL 里也有稳定的行 ID。
+  也不做成「人员模型 + M2M」：这些姓名不指向账号，没有可复用的身份。

@@ -170,6 +170,42 @@ class ProjectAdvisor(models.Model):
         return f"{self.group.name} · {self.name}"
 
 
+#: 手动添加成员姓名的上限；表单与服务都从这里取，避免三处各写一个数字。
+MANUAL_MEMBER_NAME_MAX_LENGTH = 128
+
+
+class ProjectGroupManualMember(models.Model):
+    """A member recorded by name only — no account, no permissions.
+
+    Project-group membership itself lives in :attr:`ProjectGroup.members`, which
+    can only point at users. Some groups also include people who have no account
+    on the platform; the contact (or an administrator) writes their names here
+    so the roster stays complete. Only roster display, member counts and group
+    search read this table; review eligibility, competition registration and
+    equipment borrowing keep asking ``members``, so a name added here grants no
+    access.
+    """
+
+    group = models.ForeignKey(
+        ProjectGroup,
+        on_delete=models.CASCADE,
+        related_name="manual_members",
+        verbose_name="项目组",
+    )
+    name = models.CharField("姓名", max_length=MANUAL_MEMBER_NAME_MAX_LENGTH)
+    created_at = models.DateTimeField("添加时间", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "手动添加的成员"
+        verbose_name_plural = "手动添加的成员"
+        # 添加顺序即页面顺序；重复姓名是允许的（不做与账号成员或彼此的比对），
+        # 因此不设唯一约束。
+        ordering = ("created_at", "id")
+
+    def __str__(self):
+        return f"{self.group.name} · {self.name}"
+
+
 class GroupJoinRequest(models.Model):
     """A membership application awaiting review by the group's contact."""
 

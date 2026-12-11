@@ -34,7 +34,7 @@
         </div>
         <div>
             <div class="k">{% translate "项目组成员" %}</div>
-            <div class="v">{% blocktranslate count counter=members|length %}1<small>人</small>{% plural %}{{ counter }}<small>人</small>{% endblocktranslate %}</div>
+            <div class="v">{% blocktranslate count counter=member_total %}1<small>人</small>{% plural %}{{ counter }}<small>人</small>{% endblocktranslate %}</div>
         </div>
         <div>
             <div class="k">{% translate "当前轮次" %}</div>
@@ -107,7 +107,7 @@
             <div class="panel">
                 <div class="panel-head">
                     <h2>{% translate "成员" %}</h2>
-                    <span class="count">{{ members|length }} members</span>
+                    <span class="count">{{ member_total }} members</span>
                 </div>
                 <div class="panel-body tight">
                     <table>
@@ -115,35 +115,69 @@
                             <tr><th>{% translate "姓名" %}</th><th>{% translate "角色" %}</th><th class="right">{% translate "操作" %}</th></tr>
                         </thead>
                         <tbody>
-                            {% for member in members %}
-                                <tr>
-                                    <td>{{ member.profile.full_name|default:member.username }}</td>
-                                    <td>
-                                        {% if member.pk == group.leader_id %}
-                                            <span class="chip chip-on">{% translate "项目组联系人" %}</span>
-                                        {% else %}
-                                            <span class="chip chip-off">{% translate "成员" %}</span>
-                                        {% endif %}
-                                    </td>
-                                    <td class="right">
-                                        {% if member.pk == group.leader_id %}
-                                            <span class="muted">—</span>
-                                        {% elif group.is_frozen %}
-                                            <span class="muted">{% translate "已冻结" %}</span>
-                                        {% else %}
-                                            <form method="post" action="{% url 'projects:group_member_remove' group.pk member.pk %}">
-                                                {% csrf_token %}
-                                                <button class="btn btn-danger btn-sm" type="submit">{% translate "移出" %}</button>
-                                            </form>
-                                        {% endif %}
-                                    </td>
-                                </tr>
-                            {% empty %}
+                            {% if members or manual_members %}
+                                {% for member in members %}
+                                    <tr>
+                                        <td>{{ member.profile.full_name|default:member.username }}</td>
+                                        <td>
+                                            {% if member.pk == group.leader_id %}
+                                                <span class="chip chip-on">{% translate "项目组联系人" %}</span>
+                                            {% else %}
+                                                <span class="chip chip-off">{% translate "成员" %}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="right">
+                                            {% if member.pk == group.leader_id %}
+                                                <span class="muted">—</span>
+                                            {% elif group.is_frozen %}
+                                                <span class="muted">{% translate "已冻结" %}</span>
+                                            {% else %}
+                                                <form method="post" action="{% url 'projects:group_member_remove' group.pk member.pk %}">
+                                                    {% csrf_token %}
+                                                    <button class="btn btn-danger btn-sm" type="submit">{% translate "移出" %}</button>
+                                                </form>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                {% for member in manual_members %}
+                                    <tr>
+                                        <td>{{ member.name }}</td>
+                                        <td><span class="chip chip-off">{% translate "成员（无账号）" %}</span></td>
+                                        <td class="right">
+                                            {% if group.is_frozen %}
+                                                <span class="muted">{% translate "已冻结" %}</span>
+                                            {% else %}
+                                                <form method="post" action="{% url 'projects:group_manual_member_remove' group.pk member.pk %}">
+                                                    {% csrf_token %}
+                                                    <button class="btn btn-danger btn-sm" type="submit">{% translate "移除" %}</button>
+                                                </form>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
                                 <tr><td colspan="3"><div class="empty">{% translate "暂无成员。" %}</div></td></tr>
-                            {% endfor %}
+                            {% endif %}
                         </tbody>
                     </table>
                 </div>
+                {% if not group.is_frozen %}
+                    <div class="panel-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="manual_member_add">
+                            <div class="field">
+                                <label for="{{ manual_member_form.name.id_for_label }}">{{ manual_member_form.name.label }}</label>
+                                {{ manual_member_form.name }}
+                                {{ manual_member_form.name.errors }}
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn btn-primary btn-sm" type="submit">{% translate "添加成员" %}</button>
+                            </div>
+                        </form>
+                    </div>
+                {% endif %}
             </div>
 
             <div class="panel">

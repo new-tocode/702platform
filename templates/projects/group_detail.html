@@ -15,7 +15,7 @@
             <div>
                 <h1>{{ group.name }}</h1>
                 <div class="sub">
-                    {% blocktranslate trimmed with contact=group.leader.profile.full_name|default:group.leader.username count counter=group.members.all|length %}
+                    {% blocktranslate trimmed with contact=group.leader.profile.full_name|default:group.leader.username count counter=member_total %}
                         项目组联系人 {{ contact }} · 成员 1 人
                     {% plural %}
                         项目组联系人 {{ contact }} · 成员 {{ counter }} 人
@@ -41,7 +41,7 @@
         </div>
         <div>
             <div class="k">{% translate "成员" %}</div>
-            <div class="v">{% blocktranslate count counter=group.members.all|length %}1<small>人</small>{% plural %}{{ counter }}<small>人</small>{% endblocktranslate %}</div>
+            <div class="v">{% blocktranslate count counter=member_total %}1<small>人</small>{% plural %}{{ counter }}<small>人</small>{% endblocktranslate %}</div>
         </div>
         <div>
             <div class="k">{% translate "评审类型" %}</div>
@@ -108,7 +108,7 @@
             <div class="panel">
                 <div class="panel-head">
                     <h2>{% translate "成员" %}</h2>
-                    <span class="count">{{ group.members.all|length }} members</span>
+                    <span class="count">{{ member_total }} members</span>
                 </div>
                 <div class="panel-body tight">
                     <table>
@@ -116,20 +116,28 @@
                             <tr><th>{% translate "姓名" %}</th><th>{% translate "角色" %}</th></tr>
                         </thead>
                         <tbody>
-                            {% for member in group.members.all %}
-                                <tr>
-                                    <td>{{ member.profile.full_name|default:member.username }}</td>
-                                    <td>
-                                        {% if member.pk == group.leader_id %}
-                                            <span class="chip chip-on">{% translate "项目组联系人" %}</span>
-                                        {% else %}
-                                            <span class="chip chip-off">{% translate "成员" %}</span>
-                                        {% endif %}
-                                    </td>
-                                </tr>
-                            {% empty %}
+                            {% if group.members.all or manual_members %}
+                                {% for member in group.members.all %}
+                                    <tr>
+                                        <td>{{ member.profile.full_name|default:member.username }}</td>
+                                        <td>
+                                            {% if member.pk == group.leader_id %}
+                                                <span class="chip chip-on">{% translate "项目组联系人" %}</span>
+                                            {% else %}
+                                                <span class="chip chip-off">{% translate "成员" %}</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                {% for member in manual_members %}
+                                    <tr>
+                                        <td>{{ member.name }}</td>
+                                        <td><span class="chip chip-off">{% translate "成员（无账号）" %}</span></td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
                                 <tr><td colspan="2"><div class="empty">{% translate "暂无成员。" %}</div></td></tr>
-                            {% endfor %}
+                            {% endif %}
                         </tbody>
                     </table>
                 </div>
