@@ -598,9 +598,13 @@ def group_member_remove(request, pk, user_pk):
 def group_manual_member_remove(request, pk, member_pk):
     group = get_object_or_404(ProjectGroup, pk=pk)
     _require_group_manager(request, group)
-    member = get_object_or_404(
-        ProjectGroupManualMember, pk=member_pk, group=group
-    )
+    member = ProjectGroupManualMember.objects.filter(
+        pk=member_pk, group=group
+    ).first()
+    if member is None:
+        # 双击或另一位管理员已删掉同一行：回到名单，不送 404 页。
+        messages.info(request, _("该成员已不在名单中。"))
+        return redirect("projects:group_manage", pk=group.pk)
     name = member.name
 
     try:

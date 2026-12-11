@@ -40,8 +40,10 @@ class ManualMemberViewTests(ProjectViewTestCase):
         )
 
         page = self.client.get(reverse("projects:group_manage", args=(self.group.pk,)))
+        self.assertEqual(page.context["member_total"], 3)
         self.assertContains(page, "王五")
         self.assertContains(page, "成员（无账号）")
+        self.assertContains(page, "添加成员")
 
         response = self._remove(member)
 
@@ -96,8 +98,26 @@ class ManualMemberViewTests(ProjectViewTestCase):
 
         response = self._remove(other)
 
-        self.assertEqual(response.status_code, 404)
+        # 既不删别组的行，也不告诉对方这一行是否存在。
+        self.assertEqual(response.status_code, 302)
         self.assertTrue(ProjectGroupManualMember.objects.filter(pk=other.pk).exists())
+
+    def test_removing_an_already_deleted_row_is_idempotent(self):
+        member = ProjectGroupManualMember.objects.create(
+            group=self.group, name="王五"
+        )
+        member_pk = member.pk
+        member.delete()
+
+        self.client.force_login(self.leader)
+        response = self.client.post(
+            reverse(
+                "projects:group_manual_member_remove",
+                args=(self.group.pk, member_pk),
+            )
+        )
+
+        self.assertEqual(response.status_code, 302)
 
     def test_empty_and_overlong_names_are_rejected(self):
         response = self._add("   ")
@@ -123,6 +143,8 @@ class ManualMemberViewTests(ProjectViewTestCase):
                 group=self.group, name="赵六"
             ).exists()
         )
+        self.assertNotContains(response, "添加成员")
+        self.assertEqual(response.context["member_total"], 3)
 
         response = self._remove(member)
         self.assertEqual(response.status_code, 302)
@@ -144,4 +166,7 @@ class ManualMemberViewTests(ProjectViewTestCase):
         rows = listing.context["group_rows"]
         self.assertEqual([row["group"].name for row in rows], ["机器人组"])
         self.assertEqual(rows[0]["group"].member_count, 3)
-        self.assertContains(listing, "王五")
+        # 带 q 的页面会把关键字回显在搜索框里，所以另发一个不带 q 的请求，
+        # 只认成员名单里的那一行。
+        listing = self.client.get(reverse("projects:group_list"))
+        self.assertContains(listing, '<span class="member">王五</span>', html=False)

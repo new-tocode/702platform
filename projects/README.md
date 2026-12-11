@@ -72,9 +72,9 @@
   `select_for_update()` 再复查 `pending`。后台对两张申请表是 `ReadOnlyAdminMixin`，只能看。
 - **手工姓名不是成员身份**：`ProjectGroupManualMember` 只供名单展示；`members`、`is_project_member`、
   评审资格、竞赛报名成员候选、设备借用仍只认 `auth.User`。手工姓名不产生通知，也不能成为联系人。
-- **手工姓名的增删只在管理页服务里**：`add_manual_member` / `remove_manual_member` 都先
-  `require_unfrozen`；不查重（同组重名允许），也不与账号成员比对。移除按 `(group, pk)` 取行，
-  跨组删除是 404。
+- **手工姓名的增删只在管理页服务里**：`add_manual_member` / `remove_manual_member` 都在事务内
+  锁住组行、复查 `require_unfrozen`；不查重（同组重名允许），也不与账号成员比对。移除按
+  `(group, pk)` 取行，跨组或已删除的行不泄露存在性，只提示「已不在名单中」。
 - **人数与名单同口径**：列表卡片的 `member_count`、详情页与管理页的人数都是「账号成员 + 手工姓名」；
   `search_groups` 也匹配手工姓名，页面上看得见就搜得着。
 - **唯一真相源清单**：联系人身份 → `ProjectGroup.leader`；指导老师上限 → `MAX_ADVISORS_PER_GROUP`；

@@ -180,9 +180,10 @@ class ProjectGroupManualMember(models.Model):
     Project-group membership itself lives in :attr:`ProjectGroup.members`, which
     can only point at users. Some groups also include people who have no account
     on the platform; the contact (or an administrator) writes their names here
-    so the roster stays complete. Nothing else in the platform reads this table:
-    review eligibility, competition registration and equipment borrowing all
-    keep asking ``members``, so a name added here grants no access.
+    so the roster stays complete. Only roster display, member counts and group
+    search read this table; review eligibility, competition registration and
+    equipment borrowing keep asking ``members``, so a name added here grants no
+    access.
     """
 
     group = models.ForeignKey(

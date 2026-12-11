@@ -1379,6 +1379,11 @@ msgstr "Member names can be at most %(max)s characters."
 msgid "该成员不属于此项目组。"
 msgstr "This member does not belong to this project group."
 
+#: projects/services.py:410
+#: projects/views.py:606
+msgid "该成员已不在名单中。"
+msgstr "This member is no longer on the roster."
+
 #: projects/services.py:553
 msgid "未知的项目状态。"
 msgstr "Unknown project status."

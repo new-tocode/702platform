@@ -377,9 +377,12 @@ def add_manual_member(*, group, name, actor, request=None):
             _("成员姓名最多 %(max)s 个字符。")
             % {"max": MANUAL_MEMBER_NAME_MAX_LENGTH}
         )
-    require_unfrozen(group, GroupManagementError)
     with transaction.atomic():
-        member = ProjectGroupManualMember.objects.create(group=group, name=name)
+        # 冻结判定必须在锁内重做：视图拿到的 group 只是快照，管理员的中止／
+        # 结题可能正好落在「取组」与「写入」之间。
+        locked = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        require_unfrozen(locked, GroupManagementError)
+        member = ProjectGroupManualMember.objects.create(group=locked, name=name)
     record_audit(
         action="projects.member.add_manual",
         user=actor,
@@ -392,13 +395,19 @@ def add_manual_member(*, group, name, actor, request=None):
 
 def remove_manual_member(*, group, member, actor, request=None):
     """Remove one manually added name; the row must belong to ``group``."""
-    require_unfrozen(group, GroupManagementError)
-    if member.group_id != group.pk:
-        raise GroupManagementError(_("该成员不属于此项目组。"))
     with transaction.atomic():
+        # 同上：在组行锁内复查冻结，避免刚被中止／结题的组还能删名单。
+        locked = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        require_unfrozen(locked, GroupManagementError)
+        if member.group_id != locked.pk:
+            raise GroupManagementError(_("该成员不属于此项目组。"))
         member_id = member.pk
         name = member.name
-        member.delete()
+        deleted, _ = ProjectGroupManualMember.objects.filter(
+            pk=member.pk, group=locked
+        ).delete()
+        if not deleted:
+            raise GroupManagementError(_("该成员已不在名单中。"))
     record_audit(
         action="projects.member.remove_manual",
         user=actor,
