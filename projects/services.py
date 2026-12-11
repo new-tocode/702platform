@@ -65,7 +65,8 @@ def require_unfrozen(group, error_cls):
     """冻结状态下拒绝一切改组业务：已结题与已中止的项目组不再接受变动。
 
     冻结只挡「改这个组」，不挡读，也不挡把状态改回去（那是
-    :func:`terminate_group`／:func:`resume_group` 自己的事）。项目资料的上传
+    :func:`terminate_group`／:func:`resume_group`／:func:`set_group_status`
+    自己的事）。项目资料的上传
     直接落在视图里（只有一个调用点的「保存 + 一条审计」），所以这一条对外公开，
     让那条路径也问同一处口径。
     """
@@ -490,3 +491,39 @@ def resume_group(*, group, actor, request=None):
         action="projects.group.resume",
         request=request,
     )
+
+
+def set_group_status(*, group, status, actor, request=None):
+    """后台管理员把项目组置到四个状态之一。
+
+    与评审推进的 :func:`terminate_group` / :func:`resume_group` 不同，这里允许
+    回退——例如把已结题拨回进行中。它是显式的管理动作，审计里记下前后两格。
+    锁住组行后重判，两位管理员同时提交时后者拿到「已经处于该状态」而不是按旧值再写。
+    """
+    if status not in {value for value, _label in lifecycle.STATUS_CHOICES}:
+        raise GroupManagementError(_("未知的项目状态。"))
+    with transaction.atomic():
+        locked = ProjectGroup.objects.select_for_update().get(pk=group.pk)
+        if locked.status == status:
+            raise GroupManagementError(
+                _("项目组已经处于「%(status)s」状态。")
+                % {"status": locked.get_status_display()}
+            )
+        previous_status = locked.status
+        lifecycle.set_status(locked, status)
+    record_audit(
+        action="projects.group.set_status",
+        user=actor,
+        target=locked,
+        detail={"previous_status": previous_status, "status": locked.status},
+        request=request,
+    )
+    logger.info(
+        "projects.group.set_status group_id=%s previous_status=%s status=%s actor_id=%s",
+        locked.pk,
+        previous_status,
+        locked.status,
+        actor.pk,
+        extra={"request_id": getattr(request, "request_id", "-")},
+    )
+    return locked

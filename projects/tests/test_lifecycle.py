@@ -205,52 +205,94 @@ class TerminationTests(TestCase):
 
     # --- 后台入口 -----------------------------------------------------------
 
-    def test_admin_terminates_and_resumes_through_the_backend(self):
+    def test_admin_sets_the_status_through_the_backend(self):
         self.client.force_login(self.admin)
-        url = reverse("admin:projects_projectgroup_terminate", args=(self.group.pk,))
+        url = reverse("admin:projects_projectgroup_set_status", args=(self.group.pk,))
 
-        response = self.client.post(url)
+        response = self.client.post(url, {"status": lifecycle.TERMINATED})
 
         self.assertEqual(response.status_code, 302)
         self.group.refresh_from_db()
         self.assertEqual(self.group.status, lifecycle.TERMINATED)
+        self.assertEqual(
+            self.group.status_before_termination, lifecycle.PENDING_START
+        )
 
-        resume_url = reverse("admin:projects_projectgroup_resume", args=(self.group.pk,))
-        self.client.post(resume_url)
+        # 从「已中止」直接改到「进行中」：清空中止前那一格，不再回到旧值。
+        self.client.post(url, {"status": lifecycle.ACTIVE})
+
+        self.group.refresh_from_db()
+        self.assertEqual(self.group.status, lifecycle.ACTIVE)
+        self.assertEqual(self.group.status_before_termination, "")
+
+    def test_admin_can_move_a_finished_group_back_to_active(self):
+        """下拉框允许回退——与评审推进的「状态只向前走」是两条规则。"""
+        lifecycle.transition(self.group, lifecycle.EVENT_START)
+        lifecycle.transition(self.group, lifecycle.EVENT_FINISH)
+        self.client.force_login(self.admin)
+        url = reverse("admin:projects_projectgroup_set_status", args=(self.group.pk,))
+
+        self.client.post(url, {"status": lifecycle.ACTIVE})
+
+        self.group.refresh_from_db()
+        self.assertEqual(self.group.status, lifecycle.ACTIVE)
+        self.assertEqual(self.group.status_before_termination, "")
+
+    def test_an_unknown_status_is_refused(self):
+        self.client.force_login(self.admin)
+        url = reverse("admin:projects_projectgroup_set_status", args=(self.group.pk,))
+
+        response = self.client.post(url, {"status": "not-a-status"}, follow=True)
 
         self.group.refresh_from_db()
         self.assertEqual(self.group.status, lifecycle.PENDING_START)
+        self.assertContains(response, "未知的项目状态")
+
+    def test_setting_the_current_status_is_refused(self):
+        self.client.force_login(self.admin)
+        url = reverse("admin:projects_projectgroup_set_status", args=(self.group.pk,))
+
+        response = self.client.post(
+            url, {"status": lifecycle.PENDING_START}, follow=True
+        )
+
+        self.group.refresh_from_db()
+        self.assertEqual(self.group.status, lifecycle.PENDING_START)
+        self.assertContains(response, "已经处于「待开题」")
 
     def test_the_backend_never_gets_a_terminated_group_from_a_stale_page(self):
-        """重复点中止：第二下得到一句话，而不是把原状态再写一遍。"""
+        """重复提交「已中止」：第二下得到一句话，而不是把原状态再写一遍。"""
         self.client.force_login(self.admin)
-        url = reverse("admin:projects_projectgroup_terminate", args=(self.group.pk,))
-        self.client.post(url)
+        url = reverse("admin:projects_projectgroup_set_status", args=(self.group.pk,))
+        self.client.post(url, {"status": lifecycle.TERMINATED})
 
-        response = self.client.post(url, follow=True)
+        response = self.client.post(
+            url, {"status": lifecycle.TERMINATED}, follow=True
+        )
 
         self.group.refresh_from_db()
         self.assertEqual(self.group.status, lifecycle.TERMINATED)
         self.assertContains(response, "已经处于")
 
-    def test_the_resume_message_names_the_status_it_restored(self):
-        """提示必须说服务返回的那一格：拿调用方手里的旧对象写，会说成「恢复为已中止」。"""
+    def test_the_success_message_names_the_status_it_set(self):
+        """提示必须说服务返回的那一格：拿调用方手里的旧对象写，会说成旧状态。"""
         lifecycle.transition(self.group, lifecycle.EVENT_START)
         terminate_group(group=self.group, actor=self.admin)
         self.client.force_login(self.admin)
 
         response = self.client.post(
-            reverse("admin:projects_projectgroup_resume", args=(self.group.pk,)),
+            reverse("admin:projects_projectgroup_set_status", args=(self.group.pk,)),
+            {"status": lifecycle.ACTIVE},
             follow=True,
         )
 
         self.group.refresh_from_db()
         self.assertEqual(self.group.status, lifecycle.ACTIVE)
-        self.assertContains(response, "恢复为「进行中」")
-        self.assertNotContains(response, "恢复为「已中止」")
+        self.assertContains(response, "已设为「进行中」")
+        self.assertNotContains(response, "已设为「已中止」")
 
-    def test_a_view_only_admin_account_sees_no_terminate_button(self):
-        """只读账号看得到变更页却改不了：给一个点了吃 403 的按钮是骗人。"""
+    def test_a_view_only_admin_account_sees_no_status_control(self):
+        """只读账号看得到变更页却改不了：给一个点了吃 403 的控件是骗人。"""
         from django.contrib.auth import get_user_model
         from django.contrib.auth.models import Permission
 
@@ -269,13 +311,15 @@ class TerminationTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, "中止项目")
+        self.assertNotContains(response, "项目状态操作：")
+        self.assertNotContains(response, 'id="id_set_status"')
 
-    def test_a_member_without_admin_rights_cannot_terminate(self):
+    def test_a_member_without_admin_rights_cannot_change_the_status(self):
         self.client.force_login(self.leader)
 
         response = self.client.post(
-            reverse("admin:projects_projectgroup_terminate", args=(self.group.pk,))
+            reverse("admin:projects_projectgroup_set_status", args=(self.group.pk,)),
+            {"status": lifecycle.TERMINATED},
         )
 
         self.assertIn(response.status_code, (302, 403))
@@ -290,8 +334,12 @@ class TerminationTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, 'name="status"')
+        # 模型字段不在表单里（整行保存会覆盖并发状态）；状态只走独立的下拉操作。
+        self.assertNotContains(response, 'id="id_status"')
         self.assertNotContains(response, 'name="status_before_termination"')
+        self.assertContains(response, 'id="id_set_status"')
+        for value, _label in lifecycle.STATUS_CHOICES:
+            self.assertContains(response, f'value="{value}"')
 
     def test_an_admin_save_never_clobbers_a_concurrently_changed_status(self):
         """后台整行保存会带上请求开始那一刻的旧值；两格必须从库里取回，不能被写回去。"""

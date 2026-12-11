@@ -7,7 +7,6 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.db.models import Prefetch
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _, ngettext
@@ -84,8 +83,6 @@ def _submit_message(submission):
 
 @login_required
 def group_list(request):
-    from reviews.models import ProjectSubmission
-
     keyword = request.GET.get("q", "").strip()
     mine_only = request.GET.get("mine") == "1"
     manageable_ids = set(manageable_group_ids(request.user))
@@ -105,13 +102,6 @@ def group_list(request):
         .select_related("leader__profile")
         .prefetch_related("members__profile")
         .prefetch_related("advisors")
-        .prefetch_related(
-            Prefetch(
-                "submissions",
-                queryset=ProjectSubmission.objects.order_by("-round", "-id"),
-                to_attr="ordered_submissions",
-            )
-        )
         .order_by("name", "id")
     )
     pending_ids = set(
@@ -122,7 +112,6 @@ def group_list(request):
     )
     group_rows = []
     for group in groups:
-        latest = group.ordered_submissions[0] if group.ordered_submissions else None
         group_rows.append(
             {
                 "group": group,
@@ -130,9 +119,6 @@ def group_list(request):
                 "is_member": group.pk in member_ids,
                 "has_pending": group.pk in pending_ids,
                 "can_view": is_admin(request.user) or group.pk in member_ids,
-                "status_label": latest.get_status_display() if latest else "",
-                # 语气色由模型给（见 reviews.lifecycle.STATUS_TONES），模板不再比状态字符串。
-                "status_tone": latest.status_tone if latest else "",
             }
         )
     # 申请人自己看得到那条待审申请的状态；审核入口在管理员的「评审」页，

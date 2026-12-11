@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 702platform\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 16:16+0800\n"
+"POT-Creation-Date: 2026-12-11 14:51+0800\n"
 "PO-Revision-Date: 2026-09-19 18:39\n"
 "Last-Translator: 702platform\n"
 "Language-Team: 702platform\n"
@@ -108,7 +108,7 @@ msgstr "Student ID"
 #: accounts/models.py:121 projects/forms.py:98
 #: templates/accounts/member_profile_readonly.html:52
 #: templates/projects/group_detail.html:69
-#: templates/projects/group_list.html:66
+#: templates/projects/group_list.html:61
 msgid "学院"
 msgstr "College"
 
@@ -163,7 +163,7 @@ msgstr "Administrator"
 #: accounts/roles.py:16 accounts/selectors.py:67
 #: templates/projects/group_detail.html:39
 #: templates/projects/group_detail.html:124
-#: templates/projects/group_list.html:63
+#: templates/projects/group_list.html:58
 #: templates/projects/group_manage.html:123
 msgid "项目组联系人"
 msgstr "Group contact"
@@ -245,8 +245,8 @@ msgstr[1] ""
 "%(count)s more images were not added because the gallery is full (using "
 "%(used)s / %(limit)s MB): %(names)s"
 
-#: accounts/views.py:381 accounts/views.py:402 projects/views.py:430
-#: projects/views.py:550
+#: accounts/views.py:381 accounts/views.py:402 projects/views.py:416
+#: projects/views.py:536
 msgid "未知操作"
 msgstr "Unknown action"
 
@@ -324,7 +324,7 @@ msgstr ""
 #: competitions/forms.py:40 content/forms.py:92
 #: templates/competitions/list.html:50 templates/content/awards.html:101
 #: templates/projects/group_detail.html:70
-#: templates/projects/group_list.html:69
+#: templates/projects/group_list.html:64
 msgid "指导老师"
 msgstr "Advisors"
 
@@ -1284,7 +1284,7 @@ msgstr "New contact"
 msgid "只能从当前项目组成员中选择。"
 msgstr "Only current members of this group can be chosen."
 
-#: projects/forms.py:140 projects/services.py:370
+#: projects/forms.py:140 projects/services.py:371
 msgid "新联系人必须是该项目组成员。"
 msgstr "The new contact must be a member of this project group."
 
@@ -1328,45 +1328,54 @@ msgstr "This group is not terminated, so there is nothing to resume."
 msgid "指导老师最多 %(max)s 位。"
 msgstr "A group can have at most %(max)s advisors."
 
-#: projects/services.py:74
+#: projects/services.py:75
 #, python-format
 msgid "该项目组状态为「%(status)s」，不能再修改成员、指导老师与项目信息。"
 msgstr ""
 "This group's status is “%(status)s”; its members, advisors and project "
 "information can no longer be changed."
 
-#: projects/services.py:87 projects/services.py:197
+#: projects/services.py:88 projects/services.py:198
 msgid "请先登录。"
 msgstr "Please sign in first."
 
-#: projects/services.py:89 projects/views.py:326
+#: projects/services.py:90 projects/views.py:312
 msgid "你已经是该项目组成员。"
 msgstr "You are already a member of this project group."
 
-#: projects/services.py:106
+#: projects/services.py:107
 msgid "你已经提交过申请，请等待联系人审核。"
 msgstr "You have already applied; please wait for the contact to review it."
 
-#: projects/services.py:141 projects/services.py:165 projects/services.py:254
-#: projects/services.py:303
+#: projects/services.py:142 projects/services.py:166 projects/services.py:255
+#: projects/services.py:304
 msgid "该申请已被处理。"
 msgstr "This application has already been handled."
 
-#: projects/services.py:220
+#: projects/services.py:221
 msgid "你已经提交过创建项目组的申请，请等待管理员审核。"
 msgstr ""
 "You have already applied to create a project group; please wait for an "
 "administrator to review it."
 
-#: projects/services.py:349
+#: projects/services.py:350
 msgid "不能移除项目组联系人，请先转让联系人。"
 msgstr "The group contact cannot be removed; transfer the contact role first."
+
+#: projects/services.py:504
+msgid "未知的项目状态。"
+msgstr "Unknown project status."
+
+#: projects/services.py:509
+#, python-format
+msgid "项目组已经处于「%(status)s」状态。"
+msgstr "The group is already in the “%(status)s” status."
 
 #: projects/validators.py:17 reviews/validators.py:21
 msgid "仅支持 zip、7z、tgz、tar.gz。"
 msgstr "Only zip, 7z, tgz, and tar.gz are supported."
 
-#: projects/views.py:73
+#: projects/views.py:72
 #, python-format
 msgid ""
 "已提交第 %(round)s 轮评审（%(type)s），等待初审人初审；初审通过后将由初审人指"
@@ -1383,33 +1392,33 @@ msgstr[1] ""
 "looks at it first; once it passes, the preliminary reviewer assigns "
 "%(count)s reviewers."
 
-#: projects/views.py:237
+#: projects/views.py:223
 msgid "项目资料已上传/更新。"
 msgstr "Materials uploaded/updated."
 
-#: projects/views.py:260 reviews/types.py:102
+#: projects/views.py:246 reviews/types.py:102
 #, python-format
 msgid "该项目组状态为「%(status)s」，不能再申请任何评审。"
 msgstr ""
 "This group's status is “%(status)s”; it can no longer apply for any review."
 
-#: projects/views.py:302
+#: projects/views.py:288
 msgid "该项目组尚未上传项目资料。"
 msgstr "This project group has not uploaded its materials yet."
 
-#: projects/views.py:333
+#: projects/views.py:319
 #, python-format
 msgid "该项目组状态为「%(status)s」，不再接受新成员。"
 msgstr "This group's status is “%(status)s”; it no longer accepts new members."
 
-#: projects/views.py:352
+#: projects/views.py:338
 #, python-format
 msgid "已提交加入「%(name)s」的申请，请等待联系人审核。"
 msgstr ""
 "Application to join “%(name)s” submitted; please wait for the contact to "
 "review it."
 
-#: projects/views.py:387
+#: projects/views.py:373
 msgid ""
 "已提交创建项目组的申请，等待管理员审核；任一管理员同意后项目组即刻建立，你成"
 "为项目组联系人。"
@@ -1418,39 +1427,39 @@ msgstr ""
 "will review it; the group is created as soon as one approves, and you become "
 "its contact."
 
-#: projects/views.py:419
+#: projects/views.py:405
 #, python-format
 msgid "已通过创建申请，项目组「%(name)s」已建立并出现在项目组列表中。"
 msgstr ""
 "Creation approved: project group “%(name)s” has been created and now appears "
 "in the group list."
 
-#: projects/views.py:428
+#: projects/views.py:414
 #, python-format
 msgid "已拒绝创建「%(name)s」的申请。"
 msgstr "The application to create “%(name)s” was rejected."
 
-#: projects/views.py:467
+#: projects/views.py:453
 msgid "学院与指导老师已更新。"
 msgstr "College and advisors updated."
 
-#: projects/views.py:482
+#: projects/views.py:468
 msgid "项目组介绍已更新。"
 msgstr "Group description updated."
 
-#: projects/views.py:497
+#: projects/views.py:483
 msgid "已转让项目组联系人。"
 msgstr "Group contact transferred."
 
-#: projects/views.py:541
+#: projects/views.py:527
 msgid "已通过该入组申请。"
 msgstr "The join application was approved."
 
-#: projects/views.py:548
+#: projects/views.py:534
 msgid "已拒绝该入组申请。"
 msgstr "The join application was rejected."
 
-#: projects/views.py:570
+#: projects/views.py:556
 #, python-format
 msgid "已将 %(name)s 移出项目组。"
 msgstr "%(name)s has been removed from the project group."
@@ -2028,7 +2037,9 @@ msgstr "Task availability"
 
 #: templates/accounts/member_home.html:112
 msgid "关闭后不再被分配到新的初审／评审任务，可随时重新打开。"
-msgstr "Once closed, you will not be assigned new preliminary or review tasks. You can reopen it at any time."
+msgstr ""
+"Once closed, you will not be assigned new preliminary or review tasks. You "
+"can reopen it at any time."
 
 #: templates/accounts/member_home.html:118
 msgid "接收中"
@@ -2069,7 +2080,7 @@ msgstr "Member Profile"
 #: templates/discussion/space.html:31 templates/projects/group_detail.html:43
 #: templates/projects/group_detail.html:110
 #: templates/projects/group_detail.html:126
-#: templates/projects/group_list.html:64
+#: templates/projects/group_list.html:59
 #: templates/projects/group_manage.html:109
 #: templates/projects/group_manage.html:125
 msgid "成员"
@@ -2214,6 +2225,14 @@ msgstr "Delete"
 msgid "图册还是空的，从上面选一张图开始。"
 msgstr "Your gallery is empty — start by choosing an image above."
 
+#: templates/admin/projects/projectgroup/change_form.html:26
+msgid "项目状态操作："
+msgstr "Project status:"
+
+#: templates/admin/projects/projectgroup/change_form.html:32
+msgid "应用"
+msgstr "Apply"
+
 #: templates/base.html:20
 msgid "竞赛社团平台"
 msgstr "Competition Club"
@@ -2321,7 +2340,6 @@ msgid "放弃报名"
 msgstr "Withdraw"
 
 #: templates/competitions/list.html:85
-#| msgid "报名已截止。"
 msgid "已截止。"
 msgstr "Registration has closed."
 
@@ -2491,17 +2509,17 @@ msgstr ""
 "Heilongjiang Region”, choose “Provincial” as the tier."
 
 #: templates/content/award_form.html:58
-#| msgid ""
-#| "照证书上写，如「省一等奖」「东北赛区一等奖」。这一栏只作展示，不参与判重。"
 msgid "照证书上写，如「省一等奖」「东北赛区一等奖」。"
-msgstr "Copy it from the certificate, e.g. “Provincial First Prize” or “Northeast Region First Prize”."
-"Copy the wording from the certificate, e.g. “First prize, Provincial” or "
-"“First prize, Northeast Region”. It is shown as-is and does not affect "
-"duplicate checking."
+msgstr ""
+"Copy it from the certificate, e.g. “Provincial First Prize” or “Northeast "
+"Region First Prize”.Copy the wording from the certificate, e.g. “First "
+"prize, Provincial” or “First prize, Northeast Region”. It is shown as-is and "
+"does not affect duplicate checking."
 
 #: templates/content/award_form.html:64
 msgid "多位获奖人用逗号分隔，与证书顺序保持一致。"
-msgstr "Separate multiple winners with commas, in the same order as the certificate."
+msgstr ""
+"Separate multiple winners with commas, in the same order as the certificate."
 
 #: templates/content/award_form.html:85
 msgid "添加记录"
@@ -2607,9 +2625,9 @@ msgid "暂时没有更多公开页面。"
 msgstr "No more public pages yet."
 
 #: templates/content/paper_form.html:39
-#| msgid "多位作者用顿号分隔；顺序照论文上的署名。"
 msgid "多位作者用逗号分隔，与论文中的顺序保持一致。"
-msgstr "Separate multiple authors with commas, in the same order as the paper."
+msgstr ""
+"Separate multiple authors with commas, in the same order as the paper."
 "Separate multiple authors with commas; keep the order used in the paper."
 
 #: templates/content/paper_form.html:45
@@ -2661,18 +2679,18 @@ msgid "论文分页"
 msgstr "Paper pagination"
 
 #: templates/content/patent_form.html:39
-#| msgid "多位发明人用顿号分隔；顺序照专利文件上的署名。"
 msgid "多位发明人用逗号分隔，与专利文件上的顺序保持一致。"
-msgstr "Separate multiple inventors with commas, in the same order as the patent document."
-"Separate multiple inventors with commas; keep the order used in the patent "
-"document."
+msgstr ""
+"Separate multiple inventors with commas, in the same order as the patent "
+"document.Separate multiple inventors with commas; keep the order used in the "
+"patent document."
 
 #: templates/content/patent_form.html:45
-#| msgid "已授权的填专利号，审查中的填申请号；空格会在保存时去掉。"
 msgid "已授权的填专利号，审查中的填申请号。"
-msgstr "Enter the patent number if granted, or the application number if under examination."
-"Enter the patent number once granted, or the application number while under "
-"review; spaces are removed on save."
+msgstr ""
+"Enter the patent number if granted, or the application number if under "
+"examination.Enter the patent number once granted, or the application number "
+"while under review; spaces are removed on save."
 
 #: templates/content/patent_form.html:73
 msgid "返回发明专利"
@@ -2812,10 +2830,6 @@ msgstr "Close request"
 msgid "关闭后正文与讨论都不能再修改，确定关闭吗？"
 msgstr "The text and discussion cannot be changed after closing. Close it?"
 
-#: templates/defenses/detail.html:172
-msgid "已归档"
-msgstr "Archived"
-
 #: templates/defenses/request_form.html:4
 #: templates/defenses/request_form.html:18
 #: templates/projects/group_detail.html:101
@@ -2864,7 +2878,7 @@ msgid_plural "%(counter)s 条讨论"
 msgstr[0] "1 comment"
 msgstr[1] "%(counter)s comments"
 
-#: templates/defenses/schedule.html:55 templates/projects/group_list.html:88
+#: templates/defenses/schedule.html:55 templates/projects/group_list.html:83
 msgid "查看详情"
 msgstr "View details"
 
@@ -3274,7 +3288,7 @@ msgstr[0] "Contact %(contact)s · 1 member"
 msgstr[1] "Contact %(contact)s · %(counter)s members"
 
 #: templates/projects/group_detail.html:27
-#: templates/projects/group_list.html:91
+#: templates/projects/group_list.html:86
 msgid "管理项目组"
 msgstr "Manage group"
 
@@ -3528,46 +3542,46 @@ msgstr "Search project groups"
 msgid "我的项目组"
 msgstr "My project groups"
 
-#: templates/projects/group_list.html:64
+#: templates/projects/group_list.html:59
 #, python-format
 msgid "1 人"
 msgid_plural "%(counter)s 人"
 msgstr[0] "1 member"
 msgstr[1] "%(counter)s members"
 
-#: templates/projects/group_list.html:77
+#: templates/projects/group_list.html:72
 msgid "成员名单"
 msgstr "Member list"
 
-#: templates/projects/group_list.html:82
+#: templates/projects/group_list.html:77
 msgid "暂无成员"
 msgstr "No members"
 
-#: templates/projects/group_list.html:96
+#: templates/projects/group_list.html:91
 msgid "已加入"
 msgstr "Joined"
 
-#: templates/projects/group_list.html:100
+#: templates/projects/group_list.html:95
 msgid "不再接受新成员"
 msgstr "No longer accepting members"
 
-#: templates/projects/group_list.html:102
+#: templates/projects/group_list.html:97
 msgid "申请审核中"
 msgstr "Application under review"
 
-#: templates/projects/group_list.html:104
+#: templates/projects/group_list.html:99
 msgid "申请加入"
 msgstr "Apply to join"
 
-#: templates/projects/group_list.html:111
+#: templates/projects/group_list.html:106
 msgid "没有匹配的项目组。"
 msgstr "No project groups match your search."
 
-#: templates/projects/group_list.html:113
+#: templates/projects/group_list.html:108
 msgid "你还没有加入任何项目组。"
 msgstr "You have not joined any project group yet."
 
-#: templates/projects/group_list.html:115
+#: templates/projects/group_list.html:110
 msgid "暂时没有项目组。"
 msgstr "No project groups yet."
 

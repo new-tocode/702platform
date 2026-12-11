@@ -22,9 +22,8 @@ from .models import (
 )
 from .services import (
     GroupManagementError,
-    resume_group,
+    set_group_status,
     sync_group_membership,
-    terminate_group,
 )
 
 
@@ -47,12 +46,12 @@ class ProjectAdvisorInline(admin.TabularInline):
 
 @admin.register(ProjectGroup)
 class ProjectGroupAdmin(admin.ModelAdmin):
-    """项目组后台：生命周期两格只读，中止与解除中止走各自的地址。
+    """项目组后台：生命周期两格只读，状态由独立的下拉操作修改。
 
     「项目状态」与「中止前的状态」**不在表单里**：这两格只能由
-    ``projects.lifecycle.transition`` 写，后台直接改字段会绕开迁移表（把「已中止」
-    改成「进行中」而没清掉记下的原状态，就撞上数据库那条 CHECK）。
-    所以后台给的是两个动作按钮，而不是两个下拉框。
+    ``projects.lifecycle.transition`` 或 ``projects.lifecycle.set_status`` 写，
+    后台直接改字段会绕开迁移表（把「已中止」改成「进行中」而没清掉记下的原状态，
+    就撞上数据库那条 CHECK）。所以后台在字段下面给一个状态下拉框，提交到独立地址。
     """
 
     inlines = (ProjectAdvisorInline,)
@@ -105,22 +104,17 @@ class ProjectGroupAdmin(admin.ModelAdmin):
 
         return [
             path(
-                "<int:object_id>/terminate/",
-                self.admin_site.admin_view(self.terminate_view),
-                name="projects_projectgroup_terminate",
-            ),
-            path(
-                "<int:object_id>/resume/",
-                self.admin_site.admin_view(self.resume_view),
-                name="projects_projectgroup_resume",
+                "<int:object_id>/set-status/",
+                self.admin_site.admin_view(self.set_status_view),
+                name="projects_projectgroup_set_status",
             ),
         ] + super().get_urls()
 
-    def _lifecycle_view(self, request, object_id, *, service, done):
-        """中止／解除中止的共同形状：按变更权限设防，调服务，再回到变更页。
+    def set_status_view(self, request, object_id):
+        """把状态下拉框的提交交给服务，再回到变更页。
 
-        提示文案用**服务返回的那一行**，不是这里取的那份：服务在组行锁内重新取组并改状态，
-        调用方手里的对象仍停在旧状态——解除中止时照着它写提示，会说成「恢复为已中止」。
+        按变更权限设防（模板隐藏只是展示）；提示文案用服务返回的那一行——
+        服务在组行锁内重新取组并改状态，调用方手里的对象仍停在旧状态。
         """
         if not self.has_change_permission(request):
             raise PermissionDenied
@@ -130,32 +124,27 @@ class ProjectGroupAdmin(admin.ModelAdmin):
                 reverse("admin:projects_projectgroup_change", args=(group.pk,))
             )
         try:
-            updated = service(group=group, actor=request.user, request=request)
+            updated = set_group_status(
+                group=group,
+                status=request.POST.get("status", ""),
+                actor=request.user,
+                request=request,
+            )
         except GroupManagementError as exc:
             self.message_user(request, str(exc), messages.ERROR)
         else:
-            self.message_user(request, done(updated), messages.SUCCESS)
+            self.message_user(
+                request,
+                f"「{updated.name}」的项目状态已设为「{updated.get_status_display()}」。",
+                messages.SUCCESS,
+            )
         return redirect(
             reverse("admin:projects_projectgroup_change", args=(group.pk,))
         )
 
-    def terminate_view(self, request, object_id):
-        return self._lifecycle_view(
-            request,
-            object_id,
-            service=terminate_group,
-            done=lambda group: f"已中止「{group.name}」，业务功能随之冻结。",
-        )
-
-    def resume_view(self, request, object_id):
-        return self._lifecycle_view(
-            request,
-            object_id,
-            service=resume_group,
-            done=lambda group: (
-                f"已解除中止，「{group.name}」恢复为「{group.get_status_display()}」。"
-            ),
-        )
+    def render_change_form(self, request, context, *args, **kwargs):
+        context["status_choices"] = lifecycle.STATUS_CHOICES
+        return super().render_change_form(request, context, *args, **kwargs)
 
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)

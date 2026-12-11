@@ -1,25 +1,36 @@
 {% extends "admin/change_form.html" %}
+{% load i18n %}
 
-{# 项目状态只能经 projects.lifecycle.transition 改，所以后台给的是两个动作按钮， #}
-{# 而不是两个下拉框（那两个字段已从表单里排除，见 ProjectGroupAdmin）。 #}
+{# 项目状态只能经 projects.lifecycle.set_status 写，所以后台给的是字段下面的状态 #}
+{# 下拉框，而不是模型表单里的两格（那两格已排除，见 ProjectGroupAdmin）。 #}
 {# #}
-{# 按钮按变更权限渲染：只读账号看得到变更页却改不了，给一个点了吃 403 的按钮是骗人。 #}
-{# 写侧仍由 ProjectGroupAdmin._lifecycle_view 自己判一次（模板隐藏只是展示）。 #}
-{% block object-tools-items %}
-  {% if has_change_permission %}
-    <li>
-      {% if original.status == 'terminated' %}
-        <form method="post" action="{% url 'admin:projects_projectgroup_resume' original.pk %}">
-          {% csrf_token %}
-          <button type="submit" class="button">解除中止</button>
-        </form>
-      {% else %}
-        <form method="post" action="{% url 'admin:projects_projectgroup_terminate' original.pk %}">
-          {% csrf_token %}
-          <button type="submit" class="button">中止项目</button>
-        </form>
-      {% endif %}
-    </li>
+{# 下拉框与按钮用 HTML 的 form 属性关联到主表单之外的那份状态表单：主表单是 #}
+{# ModelForm，提交到变更地址；嵌一份内层 form 会被浏览器的 HTML 解析器忽略。 #}
+{# 控件按变更权限渲染，只读账号看得到变更页却改不了，给一个点了吃 403 的下拉是骗人。 #}
+{# 写侧仍由 ProjectGroupAdmin.set_status_view 自己判一次（模板隐藏只是展示）。 #}
+{% block object-tools %}
+  {% if change and not is_popup and has_change_permission %}
+    <form id="project-status-form" method="post" hidden
+          action="{% url 'admin:projects_projectgroup_set_status' original.pk %}">
+      {% csrf_token %}
+    </form>
   {% endif %}
   {{ block.super }}
+{% endblock %}
+
+{% block after_field_sets %}
+  {{ block.super }}
+  {% if change and not is_popup and has_change_permission %}
+    <fieldset class="module aligned">
+      <div class="form-row">
+        <label for="id_set_status">{% translate "项目状态操作：" %}</label>
+        <select name="status" id="id_set_status" form="project-status-form">
+          {% for value, label in status_choices %}
+            <option value="{{ value }}"{% if original.status == value %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" form="project-status-form" class="button">{% translate "应用" %}</button>
+      </div>
+    </fieldset>
+  {% endif %}
 {% endblock %}

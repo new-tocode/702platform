@@ -1,9 +1,9 @@
 """项目组的生命周期：四个状态、迁移表，以及「哪些状态算冻结」。
 
 与 :mod:`reviews.lifecycle` 同一个形状：取值、choices、语气色、迁移表与拒绝文案
-只在这里写一份，模型上的同名常量是别名。``ProjectGroup.status`` 的**唯一**写入点是
-:func:`transition`——评审通过把项目推进到「进行中／已结题」、管理员中止与解除中止
-都走它，别处不再直接赋值。
+只在这里写一份，模型上的同名常量是别名。``ProjectGroup.status`` 的写入点只有
+:func:`transition`（评审推进、管理员中止与解除中止）与 :func:`set_status`
+（管理员在后台直接指定）——别处不再直接赋值。
 
 为什么要有「中止前的状态」这一格：中止随时可以解除，而解除要回到**中止之前**那个
 状态，不是回到某个固定值——那个值只能记下来，不能靠猜（项目可能中止于待开题、
@@ -105,7 +105,7 @@ def transition_refusal(group, event):
 
 
 def transition(group, event):
-    """**唯一**给 ``ProjectGroup.status`` 赋值的地方。
+    """给 ``ProjectGroup.status`` 赋值的写入点之一，用于评审推进与中止／解除中止。
 
     调用方先用 :func:`transition_refusal` 把话说清楚，再走到这里；真从非法状态
     撞进来属于代码错误，抛 :class:`IllegalTransition`。
@@ -124,5 +124,25 @@ def transition(group, event):
         group.status_before_termination = ""
     else:
         group.status = rule.to
+    group.save(update_fields=["status", "status_before_termination", "updated_at"])
+    return group
+
+
+def set_status(group, status):
+    """给 ``ProjectGroup.status`` 赋值的另一个写入点：管理员在后台直接指定状态。
+
+    与 :func:`transition` 不同，这里**不排出发状态**——后台下拉框允许改到任意一格，
+    包括把已结题拨回进行中。选择「已中止」时记下此刻的状态；选择其余三种状态时
+    清空「中止前的状态」，两格因此始终满足模型上的 CHECK。
+    """
+    if status not in RESUMABLE_STATUSES and status != TERMINATED:
+        raise IllegalTransition(f"未知的项目状态：{status}。")
+    if status == TERMINATED:
+        if group.status == TERMINATED:
+            raise IllegalTransition("已经处于「已中止」状态。")
+        group.status_before_termination = group.status
+    else:
+        group.status_before_termination = ""
+    group.status = status
     group.save(update_fields=["status", "status_before_termination", "updated_at"])
     return group
