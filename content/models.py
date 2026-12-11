@@ -20,7 +20,7 @@ class ContentPage(models.Model):
         MediaFile,
         blank=True,
         related_name="content_pages",
-        verbose_name="配图/视频",
+        verbose_name="附件",
     )
     updated_at = models.DateTimeField("更新时间", auto_now=True)
 
@@ -76,6 +76,8 @@ class Award(models.Model):
         blank=True,
         related_name="photo_awards",
         verbose_name="参赛图片",
+        # 参赛图片只收图片/视频：PDF 在这里没有能渲染的位置，挂上去只会静默消失。
+        limit_choices_to={"kind__in": (MediaFile.IMAGE, MediaFile.VIDEO)},
     )
     created_at = models.DateTimeField("创建时间", auto_now_add=True)
 
@@ -262,6 +264,8 @@ class Showcase(models.Model):
         blank=True,
         related_name="showcases",
         verbose_name="展示照片/视频",
+        # 模板只渲染图片和视频；PDF 在这里没有位置，挂上去只会静默消失。
+        limit_choices_to={"kind__in": (MediaFile.IMAGE, MediaFile.VIDEO)},
     )
 
     class Meta:

@@ -15,6 +15,16 @@
                     </video>
                     {% if media.caption %}<figcaption>{{ media.caption }}</figcaption>{% endif %}
                 </figure>
+            {% elif media.kind == "pdf" %}
+                <figure class="media-doc">
+                    <iframe src="{{ media.file.url }}#view=FitH" title="{{ media.caption|default:media.filename }}" loading="lazy"></iframe>
+                    <figcaption>
+                        <a href="{{ media.file.url }}" target="_blank" rel="noopener">{{ media.filename }}</a>
+                        <span class="muted">{{ media.size_in_mb }} MB</span>
+                        {% if media.caption %}<span class="muted">{{ media.caption }}</span>{% endif %}
+                        <span class="muted">{% translate "在新标签页打开" %}</span>
+                    </figcaption>
+                </figure>
             {% endif %}
         {% endfor %}
     </div>

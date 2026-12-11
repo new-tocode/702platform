@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 702platform\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 14:51+0800\n"
+"POT-Creation-Date: 2026-12-11 16:15+0800\n"
 "PO-Revision-Date: 2026-09-19 18:39\n"
 "Last-Translator: 702platform\n"
 "Language-Team: 702platform\n"
@@ -531,59 +531,59 @@ msgstr "Provincial"
 msgid "校级"
 msgstr "School"
 
-#: content/models.py:95
+#: content/models.py:97
 msgid "期刊论文"
 msgstr "Journal paper"
 
-#: content/models.py:96
+#: content/models.py:98
 msgid "会议论文"
 msgstr "Conference paper"
 
-#: content/models.py:100
+#: content/models.py:102
 msgid "SCI / EI"
 msgstr "SCI / EI"
 
-#: content/models.py:101
+#: content/models.py:103
 msgid "中文核心"
 msgstr "Chinese core journal"
 
-#: content/models.py:102
+#: content/models.py:104
 msgid "其他收录"
 msgstr "Other indexing"
 
-#: content/models.py:103
+#: content/models.py:105
 msgid "未收录"
 msgstr "Not indexed"
 
-#: content/models.py:184
+#: content/models.py:186
 msgid "见刊年卷期页码、发表日期、录用日期等"
 msgstr ""
 "Publication year/volume/issue/pages, publication date, acceptance date, etc."
 
-#: content/models.py:190 templates/content/achievements.html:57
+#: content/models.py:192 templates/content/achievements.html:57
 #: templates/content/patent_form.html:14 templates/content/patents.html:4
 #: templates/content/patents.html:14 templates/content/patents.html:18
 #: templates/includes/achievement_tabs.html:22
 msgid "发明专利"
 msgstr "Invention Patent"
 
-#: content/models.py:191
+#: content/models.py:193
 msgid "实用新型"
 msgstr "Utility model"
 
-#: content/models.py:192
+#: content/models.py:194
 msgid "外观设计"
 msgstr "Design patent"
 
-#: content/models.py:196
+#: content/models.py:198
 msgid "已授权"
 msgstr "Granted"
 
-#: content/models.py:197
+#: content/models.py:199
 msgid "审查中"
 msgstr "Under review"
 
-#: content/models.py:198
+#: content/models.py:200
 msgid "已申请"
 msgstr "Applied"
 
@@ -3162,6 +3162,10 @@ msgstr "To"
 #: templates/notices/direct_compose.html:35
 msgid "发送"
 msgstr "Send"
+
+#: templates/includes/media.html:25
+msgid "在新标签页打开"
+msgstr "Open in new tab"
 
 #: templates/notices/detail.html:18
 msgid "置顶通知"

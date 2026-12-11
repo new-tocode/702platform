@@ -5,6 +5,7 @@ from io import BytesIO
 from pathlib import Path
 import shutil
 import tempfile
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
@@ -12,6 +13,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from PIL import Image
 
+from . import validators
 from .models import MediaFile
 
 
@@ -31,6 +33,10 @@ def mp4_upload(name="club.mp4"):
         b"\x00\x00\x00\x18ftypisom\x00\x00\x00\x00" + b"video-data",
         content_type="video/mp4",
     )
+
+
+def pdf_upload(name="notice.pdf", body=b"%PDF-1.4\n%%EOF\n"):
+    return SimpleUploadedFile(name, body, content_type="application/pdf")
 
 
 @override_settings(MEDIA_ROOT=TEST_MEDIA_ROOT)
@@ -84,6 +90,86 @@ class MediaValidationAcceptanceTests(TestCase):
 
         self.assertEqual(media.kind, MediaFile.VIDEO)
         self.assertTrue(Path(media.file.path).exists())
+
+    def test_valid_pdf_is_saved(self):
+        media = MediaFile.objects.create(
+            file=pdf_upload(),
+            kind=MediaFile.PDF,
+            uploader=self.user,
+        )
+
+        self.assertEqual(media.kind, MediaFile.PDF)
+        self.assertGreater(media.file_size, 0)
+        self.assertTrue(Path(media.file.path).exists())
+
+    def test_invalid_pdf_signature_is_rejected(self):
+        media = MediaFile(
+            file=SimpleUploadedFile(
+                "fake.pdf",
+                b"this is not a real pdf",
+                content_type="application/pdf",
+            ),
+            kind=MediaFile.PDF,
+            uploader=self.user,
+        )
+
+        with self.assertRaises(ValidationError):
+            media.save()
+
+    def test_pdf_header_requires_a_version(self):
+        media = MediaFile(
+            file=pdf_upload(body=b"%PDF-\n%%EOF\n"),
+            kind=MediaFile.PDF,
+            uploader=self.user,
+        )
+
+        with self.assertRaises(ValidationError):
+            media.save()
+
+    def test_pdf_extension_must_match_selected_kind(self):
+        image_as_pdf = MediaFile(
+            file=png_upload("image.png"),
+            kind=MediaFile.PDF,
+            uploader=self.user,
+        )
+        pdf_as_image = MediaFile(
+            file=pdf_upload(),
+            kind=MediaFile.IMAGE,
+            uploader=self.user,
+        )
+
+        with self.assertRaises(ValidationError):
+            image_as_pdf.save()
+        with self.assertRaises(ValidationError):
+            pdf_as_image.save()
+
+    def test_pdf_mime_type_must_match_selected_kind(self):
+        media = MediaFile(
+            file=SimpleUploadedFile(
+                "notice.pdf",
+                b"%PDF-1.4\n%%EOF\n",
+                content_type="text/plain",
+            ),
+            kind=MediaFile.PDF,
+            uploader=self.user,
+        )
+
+        with self.assertRaises(ValidationError):
+            media.save()
+
+    def test_oversized_pdf_is_rejected(self):
+        # 真实上限 50 MB；把上限压低到 1 MB，测的是判断本身而不是写盘速度。
+        with patch.object(validators, "PDF_MAX_BYTES", 1024 * 1024):
+            media = MediaFile(
+                file=pdf_upload(body=b"%PDF-" + b"0" * (1024 * 1024)),
+                kind=MediaFile.PDF,
+                uploader=self.user,
+            )
+
+            with self.assertRaises(ValidationError) as context:
+                media.save()
+
+        self.assertIn("不能超过 1 MB", str(context.exception))
 
     def test_invalid_extension_is_rejected(self):
         media = MediaFile(

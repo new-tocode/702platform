@@ -39,7 +39,7 @@ class Notice(models.Model):
         MediaFile,
         blank=True,
         related_name="notices",
-        verbose_name="配图/视频",
+        verbose_name="附件",
     )
     published_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,

@@ -23,7 +23,7 @@
 | @ 提及「提了谁」的解析 | `discussion.mentions.extract_mentions`；本模块只按解析结果对齐消息行 |
 | 别的 app 的消息点开后的目标页 | 帖子、项目组、建组申请、线下答辩各归其主；`message_go` 只标已读 + 302。私信不在此列——它的详情页就是本模块的 `direct_detail` |
 | 任务的生命周期与历史 | `reviews`：消息只负责「有事等你」，交掉／释放／改派后待办被撤掉，历史留在评审页 |
-| 配图／视频的存储与可见性 | `media.MediaFile`：媒体库是**公开件**（落 `mediafiles/`、Nginx 直出、匿名可访问），公告附件没有权限判定 |
+| 附件的存储与可见性 | `media.MediaFile`：媒体库是**公开件**（落 `mediafiles/`、Nginx 直出、匿名可访问），公告附件（图片、视频、PDF）没有权限判定 |
 | 强制改密的拦截 | `config.middleware.ForcePasswordChangeMiddleware`；本模块只是被它拦住的页面之一 |
 | 事务边界（**分两种，别按「一律」记**） | 别的 app 发起的消息写在**调用方**（`projects` / `reviews` / `discussion` / `defenses`）的事务里，本模块不开事务；已读是单条幂等写；**私信是本模块自己发起的写**，正文与通知两行必须一起落，所以那一处自己开事务。本模块不 `select_for_update` |
 | 私信的**写** | 成员侧的三个视图是唯一的写入口；后台只有一只只读的表（无增改删），不写审计。出了争议，后台看得到「谁给谁发过什么」，但那是一条**可删**的记录——不是底账 |
@@ -80,7 +80,7 @@
 - **「internal 必须有用户组」只在后台表单把关**：数据库与模型都没有这条约束。绕过 admin 建出的
   internal 通知对所有成员都不可见；带用户组的 public / contacts 通知照常对所有人可见（用户组被忽略）。
 - **公告附件没有可见性判定**：`attachments` 指向公开媒体库，URL 由 Nginx 直出。内部通知的正文受可见集合
-  保护，配图不在这道保护里——往内部／联系人通知挂配图时要知道这一点。
+  保护，图片、视频与 PDF 都不在这道保护里——往内部／联系人通知挂附件时要知道这一点。
 - **`notify_create_request` 的收件人是申请那一刻的管理员快照**，且没有 `is_active` 过滤（被停用的管理员
   仍在收件人里）。这份内联口径与 `core.permissions.is_admin` 目前一致，但**改后者不会自动改这里**。
 - **`internal_detail` 是 GET 写库**：没有 `require_GET` / `require_POST`，POST 同样会写回执。

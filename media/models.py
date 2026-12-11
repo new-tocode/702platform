@@ -1,19 +1,21 @@
-"""Unified image and video media library."""
+"""Unified image, video and PDF media library."""
 
 from django.conf import settings
 from django.db import models
 
 from core.hashing import FileDigestMixin
 
-from .validators import IMAGE, VIDEO, validate_media_file
+from .validators import IMAGE, PDF, VIDEO, validate_media_file
 
 
 class MediaFile(FileDigestMixin, models.Model):
     IMAGE = IMAGE
     VIDEO = VIDEO
+    PDF = PDF
     KIND_CHOICES = (
         (IMAGE, "图片"),
         (VIDEO, "视频"),
+        (PDF, "PDF 文档"),
     )
 
     #: 媒体库的文件走 Nginx 直出，没有下载视图，指纹因此只在后台与数据层可见；

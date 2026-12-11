@@ -1,15 +1,20 @@
 """Stage 2 acceptance tests for public and internal notices."""
 
 from datetime import timedelta
+from pathlib import Path
+import shutil
+import tempfile
 from urllib.parse import quote
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group, Permission
-from django.test import TestCase
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
 from core.models import AuditLog
+from media.models import MediaFile
 from projects.models import ProjectGroup
 
 from .models import (
@@ -34,6 +39,7 @@ from .services import (
 
 
 User = get_user_model()
+NOTICE_TEST_MEDIA_ROOT = Path(tempfile.mkdtemp(prefix="competition-club-notices-"))
 
 
 class NoticeVisibilityAcceptanceTests(TestCase):
@@ -1517,3 +1523,51 @@ class DirectMessageAdminAcceptanceTests(TestCase):
         self.client.get(self.change)
 
         self.assertEqual(AuditLog.objects.count(), 0)
+
+
+@override_settings(MEDIA_ROOT=NOTICE_TEST_MEDIA_ROOT)
+class NoticeAttachmentRenderingTests(TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        shutil.rmtree(NOTICE_TEST_MEDIA_ROOT, ignore_errors=True)
+
+    def setUp(self):
+        self.admin = User.objects.create_superuser(
+            username="notice-media-admin",
+            password="Admin-Password-123!",
+        )
+        self.notice = Notice.objects.create(
+            title="带附件的公告",
+            content="附件见下。",
+            scope=Notice.PUBLIC,
+            published_by=self.admin,
+            published_at=timezone.now(),
+        )
+
+    def test_pdf_attachment_renders_preview_and_new_tab_link(self):
+        document = MediaFile.objects.create(
+            file=SimpleUploadedFile(
+                "notice-form.pdf",
+                b"%PDF-1.4\n%%EOF\n",
+                content_type="application/pdf",
+            ),
+            kind=MediaFile.PDF,
+            caption="报名表",
+            uploader=self.admin,
+        )
+        self.notice.attachments.add(document)
+
+        response = self.client.get(
+            reverse("notices:public_detail", args=(self.notice.pk,))
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "<iframe", html=False)
+        self.assertContains(response, f"{document.file.url}#view=FitH")
+        self.assertContains(
+            response,
+            f'<a href="{document.file.url}" target="_blank" rel="noopener">',
+            html=False,
+        )
+        self.assertContains(response, "在新标签页打开")
