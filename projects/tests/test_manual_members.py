@@ -43,6 +43,7 @@ class ManualMemberViewTests(ProjectViewTestCase):
         self.assertEqual(page.context["member_total"], 3)
         self.assertContains(page, "王五")
         self.assertContains(page, "成员（无账号）")
+        self.assertContains(page, "添加非社团成员组员姓名：")
         self.assertContains(page, "添加成员")
 
         response = self._remove(member)

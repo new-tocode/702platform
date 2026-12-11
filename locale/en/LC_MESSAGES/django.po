@@ -1277,8 +1277,8 @@ msgid "项目资料"
 msgstr "Materials"
 
 #: projects/forms.py:124
-msgid "成员姓名"
-msgstr "Member name"
+msgid "添加非社团成员组员姓名："
+msgstr "Add a non-club member name:"
 
 #: projects/forms.py:133
 msgid "新联系人"

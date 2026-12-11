@@ -121,7 +121,7 @@ class ManualMemberForm(forms.Form):
     """Add a member by name only: the name is not looked up or compared."""
 
     name = forms.CharField(
-        label=_("成员姓名"),
+        label=_("添加非社团成员组员姓名："),
         max_length=MANUAL_MEMBER_NAME_MAX_LENGTH,
     )
 
