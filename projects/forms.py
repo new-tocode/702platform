@@ -7,6 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from core.storage import ProtectedClearableFileInput
 
 from .models import (
+    MANUAL_MEMBER_NAME_MAX_LENGTH,
     MAX_ADVISORS_PER_GROUP,
     GroupCreateRequest,
     GroupJoinRequest,
@@ -114,6 +115,15 @@ class GroupMaterialsForm(forms.ModelForm):
         # （看不到当前文件名、也没有清除勾选），换成本项目那个按文件名判断的。
         widgets = {"materials": ProtectedClearableFileInput()}
         labels = {"materials": _("项目资料")}
+
+
+class ManualMemberForm(forms.Form):
+    """Add a member by name only: the name is not looked up or compared."""
+
+    name = forms.CharField(
+        label=_("成员姓名"),
+        max_length=MANUAL_MEMBER_NAME_MAX_LENGTH,
+    )
 
 
 class ContactTransferForm(forms.Form):

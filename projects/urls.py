@@ -37,4 +37,9 @@ urlpatterns = [
         views.group_member_remove,
         name="group_member_remove",
     ),
+    path(
+        "<int:pk>/manage/members/manual/<int:member_pk>/remove/",
+        views.group_manual_member_remove,
+        name="group_manual_member_remove",
+    ),
 ]

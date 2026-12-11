@@ -23,8 +23,14 @@ from .forms import (
     GroupInfoForm,
     GroupJoinRequestForm,
     GroupMaterialsForm,
+    ManualMemberForm,
 )
-from .models import GroupCreateRequest, GroupJoinRequest, ProjectGroup
+from .models import (
+    GroupCreateRequest,
+    GroupJoinRequest,
+    ProjectGroup,
+    ProjectGroupManualMember,
+)
 from .permissions import (
     can_decide_group_create_requests,
     can_manage_group,
@@ -38,6 +44,7 @@ from .services import (
     GroupCreateRequestError,
     GroupManagementError,
     JoinRequestError,
+    add_manual_member,
     apply_to_create_group,
     apply_to_group,
     approve_create_request,
@@ -45,6 +52,7 @@ from .services import (
     reject_create_request,
     reject_join_request,
     remove_group_member,
+    remove_manual_member,
     require_unfrozen,
     transfer_contact,
     update_group_description,
@@ -100,7 +108,7 @@ def group_list(request):
     groups = (
         annotate_member_count(groups)
         .select_related("leader__profile")
-        .prefetch_related("members__profile")
+        .prefetch_related("members__profile", "manual_members")
         .prefetch_related("advisors")
         .order_by("name", "id")
     )
@@ -158,7 +166,7 @@ def group_detail(request, pk):
 
     group = get_object_or_404(
         ProjectGroup.objects.select_related("leader__profile").prefetch_related(
-            "members__profile", "advisors"
+            "members__profile", "manual_members", "advisors"
         ),
         pk=pk,
     )
@@ -176,8 +184,11 @@ def group_detail(request, pk):
         .prefetch_related("tasks__reviewer__profile")
         .order_by("-round", "-id")
     )
+    manual_members = list(group.manual_members.all())
     context = {
         "group": group,
+        "manual_members": manual_members,
+        "member_total": len(group.members.all()) + len(manual_members),
         "submissions": submissions,
         "latest_submission": submissions[0] if submissions else None,
         "archived_replies": group.archived_replies.select_related("submission"),
@@ -433,10 +444,29 @@ def group_manage(request, pk):
     description_form = GroupDescriptionForm(instance=group)
     transfer_form = ContactTransferForm(group)
     info_form = GroupInfoForm(instance=group)
+    manual_member_form = ManualMemberForm()
 
     if request.method == "POST":
         action = request.POST.get("action")
-        if action == "info":
+        if action == "manual_member_add":
+            manual_member_form = ManualMemberForm(request.POST)
+            if manual_member_form.is_valid():
+                name = manual_member_form.cleaned_data["name"]
+                try:
+                    add_manual_member(
+                        group=group,
+                        name=name,
+                        actor=request.user,
+                        request=request,
+                    )
+                except GroupManagementError as exc:
+                    messages.error(request, str(exc))
+                else:
+                    messages.success(
+                        request, _("已添加成员「%(name)s」。") % {"name": name}
+                    )
+                    return redirect("projects:group_manage", pk=group.pk)
+        elif action == "info":
             info_form = GroupInfoForm(request.POST, instance=group)
             if info_form.is_valid():
                 try:
@@ -488,7 +518,8 @@ def group_manage(request, pk):
         .select_related("applicant__profile")
         .order_by("created_at", "id")
     )
-    members = group.members.select_related("profile").order_by("username")
+    members = list(group.members.select_related("profile").order_by("username"))
+    manual_members = list(group.manual_members.all())
     latest_submission = (
         group.submissions.select_related("submitted_by").order_by("-round", "-id").first()
     )
@@ -499,6 +530,9 @@ def group_manage(request, pk):
         {
             "group": group,
             "members": members,
+            "manual_members": manual_members,
+            "member_total": len(members) + len(manual_members),
+            "manual_member_form": manual_member_form,
             "join_requests": join_requests,
             "description_form": description_form,
             "transfer_form": transfer_form,
@@ -554,6 +588,29 @@ def group_member_remove(request, pk, user_pk):
             request=request,
         )
         messages.success(request, _("已将 %(name)s 移出项目组。") % {"name": member.get_username()})
+    except GroupManagementError as exc:
+        messages.error(request, str(exc))
+    return redirect("projects:group_manage", pk=group.pk)
+
+
+@login_required
+@require_POST
+def group_manual_member_remove(request, pk, member_pk):
+    group = get_object_or_404(ProjectGroup, pk=pk)
+    _require_group_manager(request, group)
+    member = get_object_or_404(
+        ProjectGroupManualMember, pk=member_pk, group=group
+    )
+    name = member.name
+
+    try:
+        remove_manual_member(
+            group=group,
+            member=member,
+            actor=request.user,
+            request=request,
+        )
+        messages.success(request, _("已将「%(name)s」移出项目组。") % {"name": name})
     except GroupManagementError as exc:
         messages.error(request, str(exc))
     return redirect("projects:group_manage", pk=group.pk)
