@@ -60,6 +60,14 @@ def video_upload(name="club.mp4"):
     )
 
 
+def pdf_upload(name="club-charter.pdf"):
+    return SimpleUploadedFile(
+        name,
+        b"%PDF-1.4\n%%EOF\n",
+        content_type="application/pdf",
+    )
+
+
 @override_settings(MEDIA_ROOT=TEST_MEDIA_ROOT)
 class PublicContentAcceptanceTests(TestCase):
     @classmethod
@@ -344,6 +352,33 @@ class PublicContentAcceptanceTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "<video", html=False)
         self.assertContains(response, video.file.url)
+
+    def test_pdf_attachment_renders_preview_and_new_tab_link(self):
+        document = MediaFile.objects.create(
+            file=pdf_upload(),
+            kind=MediaFile.PDF,
+            caption="社团章程",
+            uploader=self.admin,
+        )
+        page = ContentPage.objects.create(
+            slug="about",
+            title="章程简介",
+            content="章程见附件。",
+            is_published=True,
+        )
+        page.attachments.add(document)
+
+        response = self.client.get(reverse("content:about"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "<iframe", html=False)
+        self.assertContains(response, f"{document.file.url}#view=FitH")
+        self.assertContains(
+            response,
+            f'<a href="{document.file.url}" target="_blank" rel="noopener">',
+            html=False,
+        )
+        self.assertContains(response, "在新标签页打开")
 
     def test_awards_are_public_and_sorted_by_year(self):
         older = Award.objects.create(

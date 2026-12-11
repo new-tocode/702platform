@@ -17,7 +17,7 @@
 | 不在这里 | 落在哪 |
 |---|---|
 | 媒体文件本身：存储、`kind` / `caption` / `uploader` / `file_size` / `sha256`、上传校验实现、取件 | `media`（`MediaFile`）、`core.uploads.validate_image_upload`；本模块只 `MediaFile.objects.create(...)` 并把它挂上 M2M／FK |
-| 受保护件的取件与指纹响应头 | 本模块没有受保护件：配图一律进**公开**媒体库，页面直接用 `media.file.url`，没有取件视图 |
+| 受保护件的取件与指纹响应头 | 本模块没有受保护件：图片、视频与 PDF 附件一律进**公开**媒体库，页面直接用 `media.file.url`，没有取件视图 |
 | 论文原文与专利证书文件 | 不收：论文只存书目信息与 DOI／原文链接，专利只存专利号与文字简介——平台不托管这两类文件 |
 | 「谁能添加／下载」的判据 | `discussion.permissions.is_member`（登录 + 账号启用 + 已过首次改密）；`can_manage_awards` 只是它的业务别名，三类成果共用 |
 | 首页轮播的查询与渲染 | `accounts.views.home` 与 `templates/home.html`；本模块只建模与后台维护 |
@@ -56,11 +56,12 @@
   `tier_rules` 不 import 模型，正是为了让迁移能在历史状态上引它。
 - **`tier` / `level` / `winners` 必填只是校验层**：两列本来就是 NOT NULL（允许空串），历史行里空着的仍在。
   模板里的 `{% if award.tier %}` / `{% if award.level %}` 与判重的空值规矩因此都要保留。
-- **图片是公开件**：本模块建的 `MediaFile` 落 `MEDIA_ROOT`，页面直接用 `media.file.url`；
-  与项目资料、评审回复那类受保护件不是一回事。`|file_url` 那道护栏针对的是「受保护件取不到地址」与
-  「字段为空」，这两条在媒体库上都不成立（公开存储、`file` 必填），所以直接写 `.url` 是对的，
-  **不要顺手改成空值兜底的写法**。单张上限复用 `media.validators` 那一份（两边不一致会出现
-  后台能传、前台不能传）。
+- **附件是公开件**：本模块建的 `MediaFile` 落 `MEDIA_ROOT`，页面直接用 `media.file.url`
+  （图片、视频与 PDF 一样）；PDF 用 `<iframe>` 预览，下面另给「新标签页打开」的链接，
+  手机不内嵌 PDF 时仍能打开。与项目资料、评审回复那类受保护件不是一回事。
+  `|file_url` 那道护栏针对的是「受保护件取不到地址」与「字段为空」，这两条在媒体库上都不成立
+  （公开存储、`file` 必填），所以直接写 `.url` 是对的，**不要顺手改成空值兜底的写法**。
+  单张上限复用 `media.validators` 那一份（两边不一致会出现后台能传、前台不能传）。
 - **删媒体文件时两处行为不同**：挂在 `Showcase.photo` / `HomeSlide.image` 上的会被 `PROTECT` 挡下；
   挂在 `Award.certificates` / `photos` / `ContentPage.attachments` 上的不会——M2M 中间行跟着删，
   证书会**静默**从获奖页消失。

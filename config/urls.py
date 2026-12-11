@@ -1,9 +1,9 @@
 from config import admin as platform_admin  # noqa: F401
 from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
-from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.static import serve
 
 
 urlpatterns = [
@@ -49,8 +49,26 @@ urlpatterns += i18n_patterns(
     prefix_default_language=False,
 )
 
+def _serve_public_media(request, path):
+    """开发环境送公开媒体文件，并允许同源页面用 iframe 预览 PDF。
+
+    线上 ``/media/`` 由 Nginx 直出，不带 Django 的安全头；本地若沿用默认的
+    ``X-Frame-Options: DENY`` 与 ``frame-ancestors 'none'``，PDF 会在 iframe 里
+    被拦掉，与线上行为不一致。只豁免这一条路由的这两个头，别处不动。
+    """
+    response = serve(request, path, document_root=settings.MEDIA_ROOT)
+    response["Content-Security-Policy"] = "frame-ancestors 'self'"
+    response.xframe_options_exempt = True
+    return response
+
+
 if settings.DEBUG:
-    # 开发环境由 Django 送出媒体文件。只挂 MEDIA_ROOT（公开的媒体库配图）；
+    # 开发环境由 Django 送出媒体文件。只挂 MEDIA_ROOT（公开的媒体库配图与附件）；
     # 受保护的上传件在 PRIVATE_MEDIA_ROOT，**刻意不挂**——它们只能经视图取，
     # 本地也照这个口径走，免得「开发能直接访问、线上不能」这种差异掩盖了问题。
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += [
+        re_path(
+            rf"^{settings.MEDIA_URL.lstrip('/')}(?P<path>.*)$",
+            _serve_public_media,
+        )
+    ]

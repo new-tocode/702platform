@@ -561,6 +561,20 @@ input[type="file"] { font: inherit; font-size: 13px; color: var(--ink-2); }
   font-size: 11px; color: var(--ink-3); padding: 9px 12px;
   border-top: 1px solid var(--line);
 }
+/* PDF 占满整行：240px 的网格放不下阅读器，也不该和缩略图并排。 */
+.media-grid figure.media-doc { grid-column: 1 / -1; }
+.media-doc iframe {
+  display: block; width: 100%; height: 70vh; min-height: 360px; max-height: 760px;
+  border: 0; background: var(--surface-2);
+}
+.media-doc figcaption {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+}
+/* PDF 的文件名是这一块唯一可点的动作，别跟旁边的灰色说明混在一起。 */
+.media-doc figcaption a {
+  color: var(--blue); font-weight: 600; text-underline-offset: 2px;
+}
+.media-doc figcaption a:hover { color: var(--blue-ink); }
 
 /* --- 首页影像切换区：同一块空间内切换，绘图仪落笔式揭幕 --- */
 .reel {

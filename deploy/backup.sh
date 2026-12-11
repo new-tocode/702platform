@@ -199,7 +199,7 @@ encrypt "$DB_PLAIN"
 # 文件写进「备份完成」，读日志的人会以为媒体也备好了。
 PRODUCED=("$DB_PLAIN$SUF")
 
-# 两个上传目录都要备份：mediafiles/ 是公开的媒体库配图，protected_media/ 是
+# 两个上传目录都要备份：mediafiles/ 是公开的媒体库配图与附件（含 PDF），protected_media/ 是
 # 项目资料、评审回复、头像、图册这些受保护的文件（它们刻意不在 mediafiles/ 之下，
 # 所以只打包前者会把它们整批漏掉）。目录可能还不存在，缺一个就跳过那一个。
 MEDIA_SOURCES=()
