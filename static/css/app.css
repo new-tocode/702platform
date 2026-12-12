@@ -518,7 +518,7 @@ input[type="file"] { font: inherit; font-size: 13px; color: var(--ink-2); }
 .dl dd.mono { font-family: var(--mono); font-size: 12px; font-weight: 400; }
 
 /* --- 正文（Markdown 渲染结果） --- */
-.prose { font-size: 14px; line-height: 1.85; color: var(--ink); max-width: 68ch; }
+.prose { font-size: 14px; line-height: 1.85; color: var(--ink); }
 .prose > *:first-child { margin-top: 0; }
 .prose > *:last-child { margin-bottom: 0; }
 .prose h1, .prose h2, .prose h3 { margin: 26px 0 10px; }
@@ -544,9 +544,10 @@ input[type="file"] { font: inherit; font-size: 13px; color: var(--ink-2); }
 }
 .prose table { margin-bottom: 14px; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 8px 12px; }
+/* 全局的 tr:last-child td 去底线是给面板里的列表表格消除与容器底边的双线；
+   正文里的表格是四边有线的真表格，最后一行去线会像被截断，这里要补回来。 */
+.prose tr:last-child td { border-bottom: 1px solid var(--line); }
 .prose img { display: block; margin: 14px 0; border: 1px solid var(--line); }
-/* 预览面板跟输入框同宽；68ch 的阅读栏宽只留给正文展示。 */
-.prose.markdown-preview { max-width: none; }
 
 /* --- 媒体库 --- */
 .media-grid {
@@ -987,7 +988,7 @@ td .empty, .panel-body.tight .empty {
 .discussion-post .panel-head > .muted { flex: none; }
 .discussion-author { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 12px; }
 .discussion-author > span:first-child { color: var(--blue-ink); font-weight: 600; }
-.discussion-post-content { max-width: none; overflow-wrap: anywhere; }
+.discussion-post-content { overflow-wrap: anywhere; }
 /* 过长正文先折到一屏内（420px ≈ 16 行）。这个高度就是「多长算长」的唯一判据：
    discussion.js 不重复这个数字——它先套上 is-collapsed，再问浏览器有没有真的溢出。
    ::after 是压在下缘的渐隐，提示下面还有正文；它落在折叠框的底边上，不会被裁掉。 */
